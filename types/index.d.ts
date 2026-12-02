@@ -184,7 +184,7 @@ export interface ProgressProps { value?: number; color?: string; }
 export const Progress: React.FC<ProgressProps>;
 export interface SkeletonProps { width?: number | string; height?: number | string; radius?: number | string; style?: React.CSSProperties; }
 export const Skeleton: React.FC<SkeletonProps>;
-export interface EmptyProps { glyph?: React.ReactNode; title?: React.ReactNode; description?: React.ReactNode; action?: React.ReactNode; }
+export interface EmptyProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { glyph?: React.ReactNode; title?: React.ReactNode; description?: React.ReactNode; action?: React.ReactNode; }
 export const Empty: React.FC<EmptyProps>;
 export interface TooltipProps { content: React.ReactNode; children?: React.ReactNode; }
 export const Tooltip: React.FC<TooltipProps>;
@@ -203,6 +203,7 @@ export interface ListItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   leading?: React.ReactNode; description?: React.ReactNode; trailing?: React.ReactNode; actions?: React.ReactNode;
   selected?: boolean; disabled?: boolean;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  as?: "div" | "li"; mainProps?: Record<string, unknown>;
 }
 export const ListItem: React.FC<ListItemProps>;
 export interface SectionLabelProps extends React.HTMLAttributes<HTMLDivElement> { count?: React.ReactNode; actions?: React.ReactNode; }
@@ -221,6 +222,7 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "
   icon?: React.ReactNode; tone?: "primary" | "success" | "warning" | "danger" | "info"; selected?: boolean;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void; onRemove?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   removeLabel?: string; disabled?: boolean; size?: "sm" | "md";
+  meta?: React.ReactNode; removeProps?: Record<string, unknown>;
 }
 export const Chip: React.FC<ChipProps>;
 

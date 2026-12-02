@@ -8,8 +8,10 @@
  * @param {boolean} selected
  * @param {boolean} disabled  also hides actions
  * @param {Function} onClick  makes the row a button (whole row clickable)
+ * @param {"div"|"li"} as  tag of the root element
+ * @param {Record<string, unknown>} mainProps  spread onto .list-item-main (button or div) first; the component's own props win
  */
-export function ListItem({ leading, children, description, trailing, actions, selected = false, disabled = false, onClick, className = "", ...props }) {
+export function ListItem({ as = "div", mainProps, leading, children, description, trailing, actions, selected = false, disabled = false, onClick, className = "", ...props }) {
   const showActions = actions && !disabled;
   const cls = [
     "list-item",
@@ -29,12 +31,13 @@ export function ListItem({ leading, children, description, trailing, actions, se
     </>
   );
   const current = selected ? "true" : undefined;
+  const Root = as;
   return (
-    <div className={cls} {...props}>
+    <Root className={cls} {...props}>
       {onClick ? (
-        <button type="button" className="list-item-main" onClick={onClick} disabled={disabled} aria-current={current}>{content}</button>
+        <button {...mainProps} type="button" className="list-item-main" onClick={onClick} disabled={disabled} aria-current={current}>{content}</button>
       ) : (
-        <div className="list-item-main" aria-current={current}>{content}</div>
+        <div {...mainProps} className="list-item-main" aria-current={current}>{content}</div>
       )}
       {(trailing || showActions) && (
         <span className="list-item-end">
@@ -42,7 +45,7 @@ export function ListItem({ leading, children, description, trailing, actions, se
           {showActions && <span className="list-item-actions">{actions}</span>}
         </span>
       )}
-    </div>
+    </Root>
   );
 }
 

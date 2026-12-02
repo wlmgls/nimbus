@@ -12,11 +12,15 @@ export function Skeleton({ width = "100%", height = 12, radius, style, ...props 
   return <div className="skeleton" style={{ width, height, ...(radius ? { borderRadius: radius } : {}), ...style }} {...props} />;
 }
 
-/** Empty state. */
-export function Empty({ glyph = "📭", title, description, action }) {
+/**
+ * Empty state.
+ * @param {React.ReactNode} glyph  defaults to 📭; null or false renders no .glyph
+ * @param {string} className  appended to .empty; other props go on the root element
+ */
+export function Empty({ glyph = "📭", title, description, action, className = "", ...props }) {
   return (
-    <div className="empty">
-      <div className="glyph">{glyph}</div>
+    <div className={["empty", className].filter(Boolean).join(" ")} {...props}>
+      {glyph != null && glyph !== false && <div className="glyph">{glyph}</div>}
       {title && <h4>{title}</h4>}
       {description && <p>{description}</p>}
       {action}

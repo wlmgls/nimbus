@@ -9,6 +9,9 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Input`**: `leading` slot — an icon inside the field before the text (`.input-affix` / `.input-affix-sm` / `.input-leading`, `aria-hidden`).
 - **`Input`** and **`Textarea`**: `fieldClassName`, appended to the outer `.field` (`className` stays on the native element).
 - **`Tabs`** item fields (on the `.tab` element): `attrs` (spread before the component's own props, e.g. `data-*`, `title`, `aria-label`), `className`, per-item `closeLabel`, icon-only items (`label` empty → no `.tab-label`, `.tab-icon-only`; name via `attrs["aria-label"]`, also used by the default overflow menu) and `marker` (`.tab-marker` in the icon's top-right corner, only with `icon`). `TabItem.label` is optional.
+- **`Chip`**: `meta` slot after the label (`.chip-meta`: `--subtle`, tabular numbers, does not shrink) and `removeProps`, spread onto the remove button before its own `type` / `className` / `aria-label` / `disabled` / `onClick`.
+- **`ListItem`**: `as` (`"div"` default, or `"li"`) for the root tag, and `mainProps`, spread onto `.list-item-main` (button or div) before the component's own props.
+- **`Empty`**: `glyph={null}` (or `false`) renders no `.glyph`; `className` is appended to `.empty` and other props go on the root element.
 
 ### Changed
 - **`Input`** and **`Textarea`** render `aria-invalid` only while `error` is set (previously `aria-invalid="false"` otherwise).
