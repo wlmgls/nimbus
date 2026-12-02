@@ -13,10 +13,12 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **A11y**: native `<button>`, visible focus ring, `disabled` blocks interaction.
 
 ### Input / Textarea
-`<Input label required hint error size>` · `<Textarea …>` · classes `.field .input .input-sm` / `.textarea`
+`<Input label required hint error size fieldClassName leading>` · `<Textarea label required hint error fieldClassName …>` · classes `.field .input .input-sm .input-affix .input-affix-sm .input-leading` / `.textarea`
 - **V**: `size` md (default, `--control-md`) / sm (`.input-sm`, `--control-sm`); `size` is not forwarded to the native `<input>` · **S**: default, hover, focus, disabled, error (`.is-error`)
-- `ref` lands on the native `<input>` / `<textarea>`, not on the `.field` wrapper.
-- **A11y**: `<label>` linked by id, `aria-invalid` on error.
+- `ref` lands on the native `<input>` / `<textarea>`, not on the `.field` wrapper. `className` goes on the `<input>` / `<textarea>`; `fieldClassName` is appended to the outer `.field`.
+- **Label & required**: the label text is exactly `label` (no trailing space); with `required` it renders `{label} <span class="req">*</span>` and `required` is also set on the native element, so browser form validation applies (use `<form noValidate>` to opt out).
+- **Input `leading`**: an icon inside the field before the text. The `<input>` is wrapped in `.input-affix` (`.input-affix-sm` with `size="sm"`) and the icon sits in `.input-leading` (`aria-hidden`, `--icon-sm`, `--subtle`); the input's left padding makes room for it. Without `leading` there is no wrapper.
+- **A11y**: `<label>` linked by id; `aria-invalid="true"` only while `error` is set (no attribute otherwise).
 
 ### Select
 `<Select options value defaultValue onChange placeholder size className>` · classes `.select .select-sm .select-trigger .select-value .select-menu .select-option .select-option.is-disabled .select-ic .select-label .select-desc`

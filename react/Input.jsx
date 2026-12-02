@@ -3,10 +3,12 @@ import { forwardRef } from "react";
 /**
  * Input — labelled text field with hint/error states. Ref lands on the native <input>, not the .field wrapper.
  * @param {string} label
- * @param {boolean} required
+ * @param {boolean} required  also set on the native <input>, so browser form validation applies
  * @param {string} hint
- * @param {string} error  shows error styling + message
+ * @param {string} error  shows error styling + message; aria-invalid is rendered only while set
  * @param {"md"|"sm"} size  not forwarded: native <input size> is a character count
+ * @param {string} fieldClassName  extra class on the outer .field; className stays on the <input>
+ * @param {React.ReactNode} leading  icon inside the field before the text (aria-hidden)
  */
 const Input = forwardRef(function Input({
   label,
@@ -15,24 +17,35 @@ const Input = forwardRef(function Input({
   error,
   size = "md",
   className = "",
+  fieldClassName = "",
+  leading,
   id,
   ...props
 }, ref) {
   const inputId = id || (label ? `in-${label}` : undefined);
+  const input = (
+    <input
+      ref={ref}
+      id={inputId}
+      className={["input", size !== "md" ? `input-${size}` : "", error ? "is-error" : "", className].filter(Boolean).join(" ")}
+      required={required}
+      aria-invalid={error ? true : undefined}
+      {...props}
+    />
+  );
   return (
-    <div className="field">
+    <div className={["field", fieldClassName].filter(Boolean).join(" ")}>
       {label && (
         <label htmlFor={inputId}>
-          {label} {required && <span className="req">*</span>}
+          {label}{required && <> <span className="req">*</span></>}
         </label>
       )}
-      <input
-        ref={ref}
-        id={inputId}
-        className={["input", size !== "md" ? `input-${size}` : "", error ? "is-error" : "", className].filter(Boolean).join(" ")}
-        aria-invalid={!!error}
-        {...props}
-      />
+      {leading ? (
+        <span className={["input-affix", size === "sm" && "input-affix-sm"].filter(Boolean).join(" ")}>
+          <span className="input-leading" aria-hidden="true">{leading}</span>
+          {input}
+        </span>
+      ) : input}
       {error ? (
         <span className="error-text">{error}</span>
       ) : hint ? (

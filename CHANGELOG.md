@@ -6,9 +6,15 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 - **`Button`**, **`IconButton`**, **`Input`** and **`Textarea`** forward `ref` to the native `<button>` / `<button>` / `<input>` / `<textarea>` (not the `.field` wrapper); types are `ForwardRefExoticComponent<Props & RefAttributes<…>>`.
+- **`Input`**: `leading` slot — an icon inside the field before the text (`.input-affix` / `.input-affix-sm` / `.input-leading`, `aria-hidden`).
+- **`Input`** and **`Textarea`**: `fieldClassName`, appended to the outer `.field` (`className` stays on the native element).
+
+### Changed
+- **`Input`** and **`Textarea`** render `aria-invalid` only while `error` is set (previously `aria-invalid="false"` otherwise).
 
 ### Fixed
 - **`Button`** defaults to `type="button"` (previously no `type`, so it submitted a surrounding `<form>`); pass `type="submit"` to submit. **`Menu`** items render `type="button"` for the same reason.
+- **`Input`** and **`Textarea`**: the label no longer has a trailing space when not required (the space now sits only before the `*`), and `required` is passed to the native `<input>` / `<textarea>`.
 
 ## [1.5.0] — 2026-12
 

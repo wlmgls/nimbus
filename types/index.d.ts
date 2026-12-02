@@ -20,6 +20,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   hint?: string;
   error?: string;
   size?: "sm" | "md";
+  fieldClassName?: string;
+  leading?: React.ReactNode;
 }
 export const Input: React.ForwardRefExoticComponent<InputProps & React.RefAttributes<HTMLInputElement>>;
 
@@ -28,6 +30,7 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
   required?: boolean;
   hint?: string;
   error?: string;
+  fieldClassName?: string;
 }
 export const Textarea: React.ForwardRefExoticComponent<TextareaProps & React.RefAttributes<HTMLTextAreaElement>>;
 
