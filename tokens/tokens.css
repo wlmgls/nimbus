@@ -1,0 +1,110 @@
+/* ============================================================
+   Nimbus Design System — Design Tokens (single source of truth)
+   Light = Stripe (soft gradients) · Dark = Notion (warm-gray minimal)
+   Toggle theme via:  <html data-theme="light">  or  data-theme="dark"
+   ============================================================ */
+
+:root {
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 26px;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --lh-tight: 1.25; --lh-normal: 1.5; --lh-prose: 1.72;
+
+  /* Spacing (4pt grid) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  /* Motion */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --dur: .16s;
+
+  /* Fixed surfaces (theme-agnostic) */
+  --switch-thumb: #fff;   /* knob stays white across all themes */
+
+  /* Layout — breakpoints (also readable from JS), container widths, z-index scale */
+  --bp-sm: 640px; --bp-md: 768px; --bp-lg: 1024px; --bp-xl: 1280px;
+  --container-sm: 640px; --container-md: 768px; --container-lg: 960px; --container-xl: 1200px;
+  --z-base: 0; --z-raised: 1; --z-dropdown: 10; --z-sticky: 50; --z-overlay: 100; --z-toast: 200;
+
+  /* Icon sizes */
+  --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px;
+
+  /* Data-viz categorical palette (theme-agnostic, works on light & dark) */
+  --chart-1: #635bff; --chart-2: #15be53; --chart-3: #f5a623; --chart-4: #e84a8a;
+  --chart-5: #3a8bfd; --chart-6: #8b5cf6; --chart-7: #14b8a6; --chart-8: #f97316;
+}
+
+/* -------- Light theme : Stripe -------- */
+[data-theme="light"] {
+  --bg: #f6f9fc; --bg-subtle: #eef3f8; --bg-elev: #ffffff; --bg-muted: #eef3f9;
+  --border: #e6ebf1; --border-strong: #d8e0ea;
+  --text-strong: #0a2540; --text: #3c4a5e; --muted: #697386; --subtle: #9aa6b8;
+  --primary: #635bff; --primary-hover: #5249e0; --primary-active: #4a41cc; --on-primary: #fff;
+  --primary-bg: linear-gradient(180deg, #7a73ff, #635bff);
+  --primary-soft: #eef0ff; --primary-soft-text: #5249e0; --ring: rgba(99, 91, 255, .28);
+  --success: #15be53; --warning: #f5a623; --danger: #df1b41; --info: #3a8bfd;
+  --success-soft: #e6f9ee; --warning-soft: #fef6e7; --danger-soft: #fdecef; --info-soft: #eaf2ff;
+  --success-text: #0e7a3a; --warning-text: #8a5a00; --danger-text: #c01030; --info-text: #1257a8;
+  --radius: 8px; --radius-lg: 12px; --radius-xl: 16px;
+  --shadow-card: 0 2px 5px rgba(60, 66, 87, .08), 0 1px 1px rgba(0, 0, 0, .04);
+  --shadow-pop: 0 15px 35px rgba(60, 66, 87, .18), 0 5px 15px rgba(0, 0, 0, .1);
+  --shadow-input: 0 2px 10px rgba(60, 66, 87, .10);
+  --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
+}
+
+/* -------- Dark theme : Notion -------- */
+[data-theme="dark"] {
+  --bg: #191919; --bg-subtle: #1f1f1f; --bg-elev: #232323; --bg-muted: #2c2c2c;
+  --border: #333333; --border-strong: #414141;
+  --text-strong: #e9e9e7; --text: #c5c4c0; --muted: #979791; --subtle: #6a6a64;
+  --primary: #2f80ed; --primary-hover: #4691f0; --primary-active: #2872d4; --on-primary: #fff;
+  --primary-bg: #2f80ed;
+  --primary-soft: rgba(47, 128, 237, .16); --primary-soft-text: #79b1f5; --ring: rgba(47, 128, 237, .3);
+  --success: #4f9d6e; --warning: #e08a36; --danger: #e0605b; --info: #4596be;
+  --success-soft: rgba(79, 157, 110, .15); --warning-soft: rgba(224, 138, 54, .15);
+  --danger-soft: rgba(224, 96, 91, .15); --info-soft: rgba(69, 150, 190, .15);
+  --success-text: #7bc79a; --warning-text: #eaa668; --danger-text: #ec8783; --info-text: #7bbcd8;
+  --radius: 6px; --radius-lg: 8px; --radius-xl: 16px;
+  --shadow-card: none;
+  --shadow-pop: 0 14px 38px rgba(0, 0, 0, .55);
+  --shadow-input: 0 2px 12px rgba(0, 0, 0, .4);
+  --btn-secondary-bg: transparent; --btn-secondary-border: var(--border-strong);
+}
+
+/* -------- Pink theme : soft rose (light) -------- */
+[data-theme="pink"] {
+  --bg: #fff5f8; --bg-subtle: #fdeef3; --bg-elev: #ffffff; --bg-muted: #fce7ef;
+  --border: #f6dde6; --border-strong: #f0c9d7;
+  --text-strong: #4a1d2f; --text: #6e4152; --muted: #8a6070; --subtle: #c9a3b0;
+  --primary: #e84a8a; --primary-hover: #d63b7a; --primary-active: #c22e6b; --on-primary: #fff;
+  --primary-bg: linear-gradient(180deg, #f56aa0, #e84a8a);
+  --primary-soft: #fde4ee; --primary-soft-text: #c22e6b; --ring: rgba(232, 74, 138, .28);
+  --success: #15be53; --warning: #f5a623; --danger: #e11d48; --info: #3a8bfd;
+  --success-soft: #e6f9ee; --warning-soft: #fef6e7; --danger-soft: #fdecef; --info-soft: #eaf2ff;
+  --success-text: #0e7a3a; --warning-text: #8a5a00; --danger-text: #c01030; --info-text: #1257a8;
+  --radius: 10px; --radius-lg: 14px; --radius-xl: 20px;
+  --shadow-card: 0 2px 6px rgba(200, 60, 120, .10), 0 1px 2px rgba(0, 0, 0, .04);
+  --shadow-pop: 0 15px 35px rgba(200, 60, 120, .20), 0 5px 15px rgba(0, 0, 0, .08);
+  --shadow-input: 0 2px 10px rgba(200, 60, 120, .12);
+  --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
+}
+
+/* -------- Neutral theme : minimal white -------- */
+[data-theme="neutral"] {
+  --bg: #ffffff; --bg-subtle: #fafafa; --bg-elev: #ffffff; --bg-muted: #f4f4f5;
+  --border: #ececec; --border-strong: #dcdcdc;
+  --text-strong: #18181b; --text: #3f3f46; --muted: #71717a; --subtle: #a1a1aa;
+  --primary: #18181b; --primary-hover: #333336; --primary-active: #000000; --on-primary: #fff;
+  --primary-bg: #18181b;
+  --primary-soft: #f4f4f5; --primary-soft-text: #18181b; --ring: rgba(0, 0, 0, .15);
+  --success: #16a34a; --warning: #d97706; --danger: #dc2626; --info: #2563eb;
+  --success-soft: #ecfdf3; --warning-soft: #fffbeb; --danger-soft: #fef2f2; --info-soft: #eff6ff;
+  --success-text: #0e7a3a; --warning-text: #8a5a00; --danger-text: #c01030; --info-text: #1257a8;
+  --radius: 6px; --radius-lg: 8px; --radius-xl: 12px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .05);
+  --shadow-pop: 0 8px 30px rgba(0, 0, 0, .12);
+  --shadow-input: 0 2px 8px rgba(0, 0, 0, .06);
+  --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
+}

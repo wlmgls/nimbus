@@ -1,0 +1,38 @@
+/** Progress bar. @param {number} value 0-100 */
+export function Progress({ value = 0, color }) {
+  return (
+    <div className="progress">
+      <div className="bar" style={{ width: `${Math.max(0, Math.min(100, value))}%`, ...(color ? { background: color } : {}) }} />
+    </div>
+  );
+}
+
+/** Skeleton placeholder. */
+export function Skeleton({ width = "100%", height = 12, radius, style, ...props }) {
+  return <div className="skeleton" style={{ width, height, ...(radius ? { borderRadius: radius } : {}), ...style }} {...props} />;
+}
+
+/** Empty state. */
+export function Empty({ glyph = "📭", title, description, action }) {
+  return (
+    <div className="empty">
+      <div className="glyph">{glyph}</div>
+      {title && <h4>{title}</h4>}
+      {description && <p>{description}</p>}
+      {action}
+    </div>
+  );
+}
+
+/** Tooltip. @param {string} content */
+export function Tooltip({ content, children }) {
+  return (
+    <span className="tooltip">
+      {children}
+      <span className="bubble" role="tooltip">{content}</span>
+    </span>
+  );
+}
+
+/** Spinner. */
+export function Spinner() { return <span className="spinner" style={{ borderTopColor: "var(--primary)" }} aria-label="加载中" />; }

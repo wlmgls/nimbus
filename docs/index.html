@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nimbus Design System · 文档</title>
+<!-- 设计系统的两层：token（来源） + nimbus（组件库） -->
+<link rel="stylesheet" href="../tokens/tokens.css" />
+<link rel="stylesheet" href="../css/nimbus.css" />
+<style>
+  /* 仅页面排版，不含任何组件样式（组件样式全在 nimbus.css） */
+  .topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;justify-content:space-between;
+    padding:var(--sp-3) var(--sp-6);background:var(--bg-elev);border-bottom:1px solid var(--border);}
+  .topbar .brand{display:flex;align-items:center;gap:var(--sp-2);}
+  .topbar .brand .logo{width:28px;height:28px;border-radius:8px;background:var(--primary-bg);display:grid;place-items:center;color:#fff;font-weight:700;font-size:var(--fs-sm);}
+  .topbar .brand b{color:var(--text-strong);}
+  .theme-seg{display:inline-flex;background:var(--bg-muted);border-radius:var(--radius-lg);padding:3px;gap:2px;}
+  .theme-seg button{border:none;background:transparent;font-family:inherit;font-size:var(--fs-sm);font-weight:500;color:var(--muted);
+    padding:5px 12px;border-radius:calc(var(--radius-lg) - 2px);cursor:pointer;transition:all var(--dur) var(--ease);display:inline-flex;align-items:center;gap:6px;}
+  .theme-seg button:hover{color:var(--text-strong);}
+  .theme-seg button.active{background:var(--bg-elev);color:var(--text-strong);box-shadow:var(--shadow-card);}
+  .theme-seg button .sw{width:10px;height:10px;border-radius:50%;}
+  .wrap{max-width:960px;margin:0 auto;padding:var(--sp-8) var(--sp-6);}
+  .lead h1{font-size:var(--fs-2xl);color:var(--text-strong);margin:0 0 var(--sp-2);font-weight:700;letter-spacing:-.02em;}
+  .lead p{color:var(--muted);margin:0 0 var(--sp-8);}
+  section{margin-bottom:var(--sp-10);}
+  section>h2{font-size:var(--fs-xl);color:var(--text-strong);margin:0 0 var(--sp-1);font-weight:600;}
+  section>p.sub{color:var(--muted);font-size:var(--fs-sm);margin:0 0 var(--sp-4);}
+  .demo{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-6);box-shadow:var(--shadow-card);}
+  .lab{font-size:var(--fs-xs);font-weight:600;color:var(--subtle);text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--sp-4);}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;}
+  .row+.lab{margin-top:var(--sp-6);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start;}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--sp-3);}
+  .sw{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+  .sw .chip{height:46px;} .sw .m{padding:6px 10px;font-size:var(--fs-xs);} .sw .m b{display:block;color:var(--text-strong);}
+  .sw .m span{color:var(--subtle);font-family:var(--font-mono);}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><div class="logo">N</div><b>Nimbus Design System</b>&nbsp;<span class="badge badge-success"><span class="dot"></span>v1.4</span></div>
+    <div class="theme-seg" id="themeSeg">
+      <button data-theme="light" class="active"><span class="sw" style="background:#635bff"></span>Stripe</button>
+      <button data-theme="dark"><span class="sw" style="background:#2f80ed"></span>Notion</button>
+      <button data-theme="pink"><span class="sw" style="background:#e84a8a"></span>Pink</button>
+      <button data-theme="neutral"><span class="sw" style="background:#18181b"></span>Neutral</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="lead">
+      <h1>组件文档</h1>
+      <p>4 套主题:<code>Stripe</code>(紫渐变) · <code>Notion</code>(暖灰暗) · <code>Pink</code>(粉嫩) · <code>Neutral</code>(极简白)。本页只写页面排版，所有组件样式都来自 <code>css/nimbus.css</code>，主题取值来自 <code>tokens/tokens.css</code>。右上角切换主题,整页实时换肤。</p>
+    </div>
+
+    <section>
+      <h2>调色板 Palette</h2>
+      <p class="sub">当前主题取值，切换时整页换肤。</p>
+      <div class="demo"><div class="swatches">
+        <div class="sw"><div class="chip" style="background:var(--primary)"></div><div class="m"><b>primary</b><span>主色</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--success)"></div><div class="m"><b>success</b><span>成功</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--warning)"></div><div class="m"><b>warning</b><span>警示</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--danger)"></div><div class="m"><b>danger</b><span>危险</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--text-strong)"></div><div class="m"><b>text</b><span>文字</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--border-strong)"></div><div class="m"><b>border</b><span>边框</span></div></div>
+      </div></div>
+    </section>
+
+    <section>
+      <h2>布局 Layout</h2>
+      <p class="sub">布局机制(flex/grid)不 tokenize,但间距、断点、容器宽度、层级都走 token。以下是布局原语工具类,可用 <code>--gap</code> / <code>--grid-min</code> 覆盖。</p>
+      <div class="demo">
+        <div class="lab">.cluster — 横向换行</div>
+        <div class="cluster">
+          <span class="badge badge-primary">标签一</span><span class="badge badge-success">标签二</span>
+          <span class="badge badge-warning">标签三</span><button class="btn btn-secondary btn-sm">按钮</button>
+        </div>
+        <div class="lab">.grid-auto — 自适应网格(窄屏自动换行,无需媒体查询)</div>
+        <div class="grid-auto" style="--grid-min:160px">
+          <div class="card"><div class="card-body">卡片 A</div></div>
+          <div class="card"><div class="card-body">卡片 B</div></div>
+          <div class="card"><div class="card-body">卡片 C</div></div>
+          <div class="card"><div class="card-body">卡片 D</div></div>
+        </div>
+        <div class="lab">.grid-2 — 两列,≤768px 塌成一列</div>
+        <div class="grid-2">
+          <div class="card"><div class="card-body">左列</div></div>
+          <div class="card"><div class="card-body">右列</div></div>
+        </div>
+        <div class="lab">z-index 刻度</div>
+        <div class="cluster" style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--muted)">
+          <span>--z-dropdown: 10</span><span>--z-sticky: 50</span><span>--z-overlay: 100</span><span>--z-toast: 200</span>
+        </div>
+      </div>
+
+      <h2>按钮 Button</h2>
+      <p class="sub">变体 · 尺寸 · 状态。</p>
+      <div class="demo">
+        <div class="lab">变体</div>
+        <div class="row">
+          <button class="btn btn-primary">主要</button><button class="btn btn-secondary">次要</button>
+          <button class="btn btn-ghost">文字</button><button class="btn btn-danger">危险</button>
+        </div>
+        <div class="lab">尺寸</div>
+        <div class="row"><button class="btn btn-primary btn-sm">Small</button><button class="btn btn-primary">Medium</button><button class="btn btn-primary btn-lg">Large</button></div>
+        <div class="lab">状态</div>
+        <div class="row"><button class="btn btn-primary" disabled>禁用</button><button class="btn btn-primary"><span class="spinner"></span>加载中</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>表单 Form</h2>
+      <p class="sub">输入框与自定义下拉。</p>
+      <div class="demo grid2">
+        <div class="field"><label>邮箱 <span class="req">*</span></label><input class="input" placeholder="you@company.com" /><span class="hint">用于登录和通知</span></div>
+        <div class="field"><label>团队</label>
+          <div class="select" id="sel">
+            <button type="button" class="select-trigger"><span class="select-value">产品团队</span>
+              <svg class="select-caret" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5L6 7.5L9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="select-menu" role="listbox">
+              <li class="select-option" role="option">工程团队</li>
+              <li class="select-option" role="option">设计团队</li>
+              <li class="select-option is-selected" role="option" aria-selected="true">产品团队</li>
+            </ul>
+          </div>
+        </div>
+        <div class="field"><label>密码 <span class="req">*</span></label><input class="input is-error" type="password" value="123" /><span class="error-text">至少 8 位，含字母和数字</span></div>
+        <div class="field"><label>编号</label><input class="input" value="EMP-2024-001" disabled /><span class="hint">系统生成</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>选择 · 开关 · 标签</h2>
+      <div class="demo">
+        <div class="lab">复选 / 单选 / 开关</div>
+        <div class="row" style="gap:var(--sp-6)">
+          <label class="check"><input type="checkbox" checked /> 产品更新</label>
+          <label class="check"><input type="radio" name="p" checked /> 月付</label>
+          <label class="check"><input type="radio" name="p" /> 年付</label>
+          <div class="switch on" role="switch" aria-checked="true" tabindex="0"
+            onclick="this.classList.toggle('on');this.setAttribute('aria-checked',this.classList.contains('on'))"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><span class="track"><span class="thumb"></span></span>双重验证</div>
+        </div>
+        <div class="lab">Badge</div>
+        <div class="row">
+          <span class="badge badge-neutral"><span class="dot"></span>草稿</span>
+          <span class="badge badge-primary"><span class="dot"></span>进行中</span>
+          <span class="badge badge-success"><span class="dot"></span>已上线</span>
+          <span class="badge badge-warning"><span class="dot"></span>待审核</span>
+          <span class="badge badge-danger"><span class="dot"></span>已驳回</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>卡片 · 标签页</h2>
+      <div class="demo grid2">
+        <div class="card">
+          <div class="card-head"><h4>团队用量</h4><span class="badge badge-primary">本月</span></div>
+          <div class="card-body">已使用 12,480 / 20,000 次调用。</div>
+          <div class="card-foot"><button class="btn btn-ghost btn-sm">详情</button><button class="btn btn-primary btn-sm">升级</button></div>
+        </div>
+        <div>
+          <div class="tabs" role="tablist"><div class="tab active" role="tab" tabindex="0" data-tab="t1">概览</div><div class="tab" role="tab" tabindex="0" data-tab="t2">成员</div><div class="tab" role="tab" tabindex="0" data-tab="t3">设置</div></div>
+          <div class="tab-panel" data-panel="t1">概览：核心指标与动态。</div>
+          <div class="tab-panel" data-panel="t2" hidden>成员：团队与权限。</div>
+          <div class="tab-panel" data-panel="t3" hidden>设置：通知与安全。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>反馈 Feedback</h2>
+      <div class="demo" style="display:flex;flex-direction:column;gap:var(--sp-3)">
+        <div class="alert alert-info"><span class="ico">ℹ</span><div><b>提示</b>新版本组件库已发布。</div></div>
+        <div class="alert alert-success"><span class="ico">✓</span><div><b>成功</b>配置已保存。</div></div>
+        <div class="alert alert-warning"><span class="ico">⚠</span><div><b>注意</b>额度已使用 85%。</div></div>
+        <div class="alert alert-danger"><span class="ico">✕</span><div><b>错误</b>无法连接数据库。</div></div>
+        <div class="row" style="margin-top:var(--sp-1)">
+          <button class="btn btn-primary" onclick="document.getElementById('ov').classList.add('open')">打开弹窗</button>
+          <button class="btn btn-secondary" onclick="toast('操作已完成')">触发 Toast</button>
+          <span class="tooltip"><button class="btn btn-ghost">悬停看提示<span class="bubble">这是 Tooltip</span></button></span>
+        </div>
+        <div class="progress" style="max-width:320px"><div class="bar" style="width:64%"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>表格 Table</h2>
+      <div class="demo">
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>成员</th><th>角色</th><th>状态</th><th>最近活跃</th></tr></thead>
+          <tbody>
+            <tr><td>李明</td><td>管理员</td><td><span class="badge badge-success"><span class="dot"></span>活跃</span></td><td>2 分钟前</td></tr>
+            <tr><td>王芳</td><td>编辑者</td><td><span class="badge badge-warning"><span class="dot"></span>离开</span></td><td>1 小时前</td></tr>
+            <tr><td>张伟</td><td>访客</td><td><span class="badge badge-neutral"><span class="dot"></span>离线</span></td><td>3 天前</td></tr>
+          </tbody>
+        </table></div>
+        <div class="lab" style="margin-top:var(--sp-6)">头像 · 分页</div>
+        <div class="row" style="justify-content:space-between">
+          <div class="avatar-group">
+            <div class="avatar" style="background:#635bff">李</div><div class="avatar" style="background:#15be53">王</div><div class="avatar" style="background:#f5a623">张</div><div class="avatar" style="background:var(--subtle)">+5</div>
+          </div>
+          <div class="pagination" id="pager">
+            <button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">…</button><button class="page-btn">12</button><button class="page-btn">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>更多组件 More components</h2>
+      <p class="sub">class 驱动组件的现场演示。DatePicker / Combobox / RichEditor 等强 React 逻辑组件请在 Storybook 体验(<code>npm run storybook</code>)。</p>
+      <div class="demo">
+        <div class="lab">Textarea · Slider</div>
+        <div class="grid2">
+          <textarea class="textarea" placeholder="多行输入…"></textarea>
+          <div class="slider"><label style="font-size:var(--fs-sm);font-weight:500;color:var(--text-strong)">音量</label>
+            <div class="slider-row"><input type="range" min="0" max="100" value="60" oninput="this.closest('.slider').querySelector('.slider-val').textContent=this.value"><span class="slider-val">60</span></div></div>
+        </div>
+
+        <div class="lab">Accordion</div>
+        <div class="accordion" id="acc">
+          <div class="acc-item open"><button class="acc-head">如何切换主题？<svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="acc-body">设置 <code>data-theme</code> 或调用 <code>setTheme()</code>。</div></div>
+          <div class="acc-item"><button class="acc-head">如何自定义品牌色？<svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="acc-body" hidden>改 <code>tokens.css</code> 里的 <code>--primary</code> 相关变量即可。</div></div>
+        </div>
+
+        <div class="lab">Drawer · Menu · Popover</div>
+        <div class="row">
+          <button class="btn btn-secondary" onclick="document.getElementById('dw').classList.add('open');document.getElementById('dws').classList.add('open')">打开抽屉</button>
+          <div class="menu-wrap"><button class="btn btn-secondary" id="menuBtn">操作菜单 ▾</button>
+            <div class="menu" id="menu"><button class="menu-item">编辑</button><button class="menu-item">复制</button><div class="menu-sep"></div><button class="menu-item danger">删除</button></div></div>
+          <div class="popover-wrap"><button class="btn btn-secondary" id="popBtn">Popover</button>
+            <div class="popover start" id="pop"><b style="color:var(--text-strong)">提示</b><div style="margin-top:4px">浮层内容,点击外部关闭。</div></div></div>
+        </div>
+
+        <div class="lab">DataTable — 点表头排序 + 搜索</div>
+        <div class="datatable">
+          <div class="datatable-toolbar"><input class="input" placeholder="搜索…" id="dtq"><span class="datatable-count" id="dtc"></span></div>
+          <div class="table-wrap"><table class="data" id="dtt"><thead><tr>
+            <th class="sortable" data-k="name">成员 <span class="sort-caret">↕</span></th>
+            <th class="sortable" data-k="team">团队 <span class="sort-caret">↕</span></th>
+            <th class="sortable" data-k="score">评分 <span class="sort-caret">↕</span></th>
+          </tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="lab">Tree</div>
+        <div class="tree" id="tree"></div>
+
+        <div class="lab">VirtualList — 一万行虚拟滚动</div>
+        <div class="vlist" id="vl" style="height:240px"><div class="vlist-inner" id="vli"></div></div>
+
+        <div class="lab">CommandPalette — 按 ⌘K / Ctrl+K</div>
+        <div class="row"><button class="btn btn-primary" onclick="openCmdk()">打开命令面板</button></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Drawer -->
+  <div class="drawer-scrim" id="dws" onclick="this.classList.remove('open');document.getElementById('dw').classList.remove('open')"></div>
+  <aside class="drawer right" id="dw" role="dialog" aria-modal="true">
+    <div class="drawer-head"><h3>筛选条件</h3></div>
+    <div class="drawer-body">抽屉内容 —— 从右侧滑入,点遮罩关闭。</div>
+    <div class="drawer-foot"><button class="btn btn-primary" onclick="document.getElementById('dw').classList.remove('open');document.getElementById('dws').classList.remove('open')">应用</button></div>
+  </aside>
+
+  <!-- Command palette -->
+  <div class="cmdk-overlay" id="cmdk" onclick="if(event.target===this)closeCmdk()">
+    <div class="cmdk" role="dialog" aria-modal="true">
+      <input class="cmdk-input" id="cmdkInput" placeholder="输入命令…" />
+      <div class="cmdk-list" id="cmdkList"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal"><div class="modal-head"><h3>删除项目？</h3></div>
+      <div class="modal-body">此操作不可撤销。</div>
+      <div class="modal-foot"><button class="btn btn-secondary" onclick="document.getElementById('ov').classList.remove('open')">取消</button><button class="btn btn-danger" onclick="document.getElementById('ov').classList.remove('open');toast('已删除')">确认删除</button></div>
+    </div>
+  </div>
+  <div class="toast-wrap" id="tw"></div>
+
+<script>
+  var root=document.documentElement;
+  document.querySelectorAll('#themeSeg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      root.setAttribute('data-theme',b.dataset.theme);
+      document.querySelectorAll('#themeSeg button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.tab').forEach(function(t){
+    function activate(){
+      t.parentElement.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');});
+      t.classList.add('active');t.setAttribute('aria-selected','true');
+      document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=(p.dataset.panel!==t.dataset.tab);});
+    }
+    t.addEventListener('click',activate);
+    t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+  });
+  (function(){var s=document.getElementById('sel');var tr=s.querySelector('.select-trigger');var v=s.querySelector('.select-value');
+    tr.addEventListener('click',function(e){e.stopPropagation();s.classList.toggle('open');});
+    s.querySelectorAll('.select-option').forEach(function(o){o.addEventListener('click',function(){
+      s.querySelectorAll('.select-option').forEach(function(x){x.classList.remove('is-selected');});o.classList.add('is-selected');v.textContent=o.textContent;s.classList.remove('open');});});
+    document.addEventListener('click',function(){s.classList.remove('open');});
+  })();
+  var pager=document.getElementById('pager');
+  pager.querySelectorAll('.page-btn').forEach(function(b){b.addEventListener('click',function(){
+    var x=b.textContent;if(b.disabled||x==='…'||x==='‹'||x==='›')return;
+    pager.querySelectorAll('.page-btn').forEach(function(y){y.classList.remove('active');});b.classList.add('active');});});
+  function toast(msg){var w=document.getElementById('tw');var el=document.createElement('div');el.className='toast';
+    el.innerHTML='<span class="dot"></span>'+msg;w.appendChild(el);
+    setTimeout(function(){el.style.transition='opacity .3s,transform .3s';el.style.opacity='0';el.style.transform='translateX(16px)';setTimeout(function(){el.remove();},300);},2600);}
+
+  /* ---- 更多组件 现场演示 ---- */
+  // Accordion
+  document.querySelectorAll('#acc .acc-head').forEach(function(h){h.addEventListener('click',function(){
+    var it=h.parentElement; it.classList.toggle('open'); var b=it.querySelector('.acc-body'); b.hidden=!it.classList.contains('open');
+  });});
+  // Menu
+  (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');
+    b.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('open');});
+    m.querySelectorAll('.menu-item').forEach(function(i){i.addEventListener('click',function(){m.classList.remove('open');});});
+    document.addEventListener('click',function(){m.classList.remove('open');});})();
+  // Popover
+  (function(){var b=document.getElementById('popBtn'),p=document.getElementById('pop');
+    b.addEventListener('click',function(e){e.stopPropagation();p.classList.toggle('open');});
+    document.addEventListener('click',function(){p.classList.remove('open');});})();
+  // DataTable (sort + filter)
+  (function(){
+    var data=[{name:'李明',team:'工程',score:92},{name:'王芳',team:'设计',score:78},{name:'张伟',team:'产品',score:65},{name:'刘洋',team:'工程',score:88},{name:'陈静',team:'市场',score:71},{name:'赵磊',team:'运营',score:95}];
+    var sortK=null,dir='asc',q='';
+    var tb=document.querySelector('#dtt tbody'),count=document.getElementById('dtc');
+    function tone(s){return s>=85?'success':s>=70?'warning':'danger';}
+    function render(){
+      var rows=data.filter(function(r){return !q||[r.name,r.team,String(r.score)].some(function(v){return v.toLowerCase().includes(q);});});
+      if(sortK) rows.sort(function(a,b){var x=a[sortK],y=b[sortK];var r=(typeof x==='number')?x-y:String(x).localeCompare(String(y),'zh');return dir==='asc'?r:-r;});
+      tb.innerHTML=rows.map(function(r){return '<tr><td>'+r.name+'</td><td>'+r.team+'</td><td><span class="badge badge-'+tone(r.score)+'">'+r.score+'</span></td></tr>';}).join('');
+      count.textContent='共 '+rows.length+' 条';
+      document.querySelectorAll('#dtt th').forEach(function(th){var k=th.dataset.k;th.setAttribute('aria-sort', k===sortK?(dir==='asc'?'ascending':'descending'):'none');
+        var c=th.querySelector('.sort-caret'); if(c)c.textContent=k===sortK?(dir==='asc'?'▲':'▼'):'↕';});
+    }
+    document.querySelectorAll('#dtt th.sortable').forEach(function(th){th.addEventListener('click',function(){var k=th.dataset.k;if(sortK===k)dir=dir==='asc'?'desc':'asc';else{sortK=k;dir='asc';}render();});});
+    document.getElementById('dtq').addEventListener('input',function(e){q=e.target.value.toLowerCase();render();});
+    render();
+  })();
+  // Tree
+  (function(){
+    var tree=[{id:'src',label:'src',children:[{id:'comp',label:'components',children:[{id:'b',label:'Button.jsx'},{id:'t',label:'Table.jsx'}]},{id:'i',label:'index.js'}]},{id:'docs',label:'docs',children:[{id:'r',label:'README.md'}]},{id:'p',label:'package.json'}];
+    var open={src:1,comp:1},root=document.getElementById('tree');
+    var chev='<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function draw(){root.innerHTML='';(function walk(nodes,depth){nodes.forEach(function(n){
+      var has=n.children&&n.children.length,op=open[n.id];
+      var row=document.createElement('div');row.className='tree-row';row.style.paddingLeft=(depth*16+6)+'px';
+      row.innerHTML='<span class="tree-toggle'+(has?(op?' open':''):' leaf')+'">'+chev+'</span><span class="tree-label">'+n.label+'</span>';
+      row.addEventListener('click',function(){if(has){open[n.id]=!op;draw();}});
+      root.appendChild(row);
+      if(has&&op)walk(n.children,depth+1);
+    });})(tree,0);}
+    draw();
+  })();
+  // VirtualList (10k rows, fixed height windowing)
+  (function(){
+    var N=10000,H=44,box=document.getElementById('vl'),inner=document.getElementById('vli');
+    inner.style.height=(N*H)+'px';
+    function render(){var top=box.scrollTop,vh=box.clientHeight;var s=Math.max(0,Math.floor(top/H)-4),e=Math.min(N,Math.ceil((top+vh)/H)+4);
+      var html='';for(var i=s;i<e;i++){html+='<div class="vlist-item" style="top:'+(i*H)+'px;height:'+H+'px">第 '+(i+1)+' 行 · 只渲染可视区</div>';}inner.innerHTML=html;}
+    box.addEventListener('scroll',render);render();
+  })();
+  // CommandPalette (⌘K)
+  var CMDS=[{label:'切换到暗色主题',k:'⌘D',run:function(){root.setAttribute('data-theme','dark');document.getElementById('thi').textContent='🌙';}},
+    {label:'切换到浅色主题',k:'⌘L',run:function(){root.setAttribute('data-theme','light');document.getElementById('thi').textContent='☀️';}},
+    {label:'切换到 Pink 主题',run:function(){root.setAttribute('data-theme','pink');}},
+    {label:'切换到 Neutral 主题',run:function(){root.setAttribute('data-theme','neutral');}},
+    {label:'触发 Toast',run:function(){toast('命令已执行');}}];
+  var cmdkActive=0;
+  function drawCmdk(q){var list=document.getElementById('cmdkList');var f=CMDS.filter(function(c){return !q||c.label.toLowerCase().includes(q.toLowerCase());});
+    if(cmdkActive>=f.length)cmdkActive=0;
+    list.innerHTML=f.length?f.map(function(c,i){return '<div class="cmdk-item'+(i===cmdkActive?' active':'')+'" data-i="'+i+'"><span>'+c.label+'</span>'+(c.k?'<span class="k">'+c.k+'</span>':'')+'</div>';}).join(''):'<div class="cmdk-empty">无匹配命令</div>';
+    list._f=f;
+    list.querySelectorAll('.cmdk-item').forEach(function(el){el.addEventListener('click',function(){f[+el.dataset.i].run();closeCmdk();});});}
+  function openCmdk(){document.getElementById('cmdk').classList.add('open');var inp=document.getElementById('cmdkInput');inp.value='';cmdkActive=0;drawCmdk('');setTimeout(function(){inp.focus();},0);}
+  function closeCmdk(){document.getElementById('cmdk').classList.remove('open');}
+  document.getElementById('cmdkInput').addEventListener('input',function(e){cmdkActive=0;drawCmdk(e.target.value);});
+  document.getElementById('cmdkInput').addEventListener('keydown',function(e){var list=document.getElementById('cmdkList'),f=list._f||[];
+    if(e.key==='ArrowDown'){e.preventDefault();cmdkActive=Math.min(f.length-1,cmdkActive+1);drawCmdk(this.value);}
+    else if(e.key==='ArrowUp'){e.preventDefault();cmdkActive=Math.max(0,cmdkActive-1);drawCmdk(this.value);}
+    else if(e.key==='Enter'){e.preventDefault();if(f[cmdkActive]){f[cmdkActive].run();closeCmdk();}}
+    else if(e.key==='Escape'){closeCmdk();}});
+  document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmdk();}});
+</script>
+</body>
+</html>

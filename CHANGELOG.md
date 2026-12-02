@@ -1,0 +1,44 @@
+# Changelog
+
+All notable changes to the Nimbus Design System. Follows [Semantic Versioning](https://semver.org/).
+
+## [1.4.0] — 2026-07
+
+### Changed
+- **`RichEditor`** now runs on the **Tiptap (ProseMirror)** kernel instead of `execCommand` — robust selection/undo/paste, strike + code + code-block added. Tiptap packages are optional peer deps.
+- **`VirtualList`** now supports **variable-height rows** (measured mode via binary-search offsets) in addition to the fixed-height fast path.
+
+## [1.3.0] — 2026-07
+
+### Added
+- **`VirtualList`** — windowed rendering for very long lists (10k+ rows).
+- **`RichEditor`** — dependency-free WYSIWYG editor (toolbar + contentEditable, `.prose` output).
+
+## [1.2.0] — 2026-07
+
+### Added
+- **Storybook** playground with a 4-theme toolbar and stories for Foundations / Inputs / Data / Overlays / Advanced.
+- **Heavy components**: `DatePicker`, `Combobox`, `DataTable` (sort + filter + paginate), `Tree`, `CommandPalette` (⌘K).
+
+## [1.1.0] — 2026-07
+
+### Added
+- **Packaging**: `package.json` with `exports` map, publishable as `nimbus-ds`; TypeScript declarations in `types/index.d.ts`.
+- **Layout tokens**: breakpoints (`--bp-*`), container widths (`--container-*`), z-index scale (`--z-*`).
+- **Layout primitives**: `.container`, `.stack`, `.cluster`, `.grid-auto`, `.grid-2`.
+- **New components**: `Textarea`, `Drawer`, `Popover`, `Menu`, `Accordion`, `Slider`, `Icon`.
+- **Chart palette**: 8 categorical colors (`--chart-1…--chart-8`) + icon size tokens (`--icon-sm|md|lg`).
+- **Accessibility**: `prefers-reduced-motion` support, Modal focus trap + focus restore, Select keyboard navigation, visible focus rings on all interactive elements.
+- **Docs**: per-component reference (`docs/components.md`), Figma / Tokens Studio sync guide (`docs/figma-sync.md`), `CONTRIBUTING.md`.
+
+### Changed
+- Tokenized all hardcoded `z-index` values.
+- Switch knob color moved to `--switch-thumb` token.
+
+## [1.0.0] — 2026-07
+
+### Added
+- Token layer (`tokens.css` + `tokens.json`) with 4 themes: light (Stripe), dark (Notion), pink, neutral.
+- Component library (`css/nimbus.css`): 20+ components + rich-text `.prose`.
+- React components (`react/`).
+- Documentation site, chat example app, installable skill.

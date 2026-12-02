@@ -1,0 +1,8 @@
+docs/
+examples/
+stories/
+.storybook/
+storybook-static/
+CONTRIBUTING.md
+CHANGELOG.md
+.npmignore

@@ -1,0 +1,34 @@
+// Nimbus Design System — React component barrel
+// Usage:  import { Button, Select, Table } from "nimbus/react";
+//         (remember to import the stylesheet once: import "nimbus/css/nimbus.css")
+
+export { default as Button } from "./Button.jsx";
+export { default as Input } from "./Input.jsx";
+export { default as Textarea } from "./Textarea.jsx";
+export { default as Select } from "./Select.jsx";
+export { default as Combobox } from "./Combobox.jsx";
+export { default as DatePicker } from "./DatePicker.jsx";
+export { Checkbox, Radio, Switch } from "./Toggle.jsx";
+export { default as Slider } from "./Slider.jsx";
+export { default as Badge } from "./Badge.jsx";
+export { default as Card } from "./Card.jsx";
+export { default as Tabs } from "./Tabs.jsx";
+export { default as Accordion } from "./Accordion.jsx";
+export { default as Alert } from "./Alert.jsx";
+export { default as Modal } from "./Modal.jsx";
+export { default as Drawer } from "./Drawer.jsx";
+export { default as Popover } from "./Popover.jsx";
+export { default as Menu } from "./Menu.jsx";
+export { default as Table } from "./Table.jsx";
+export { default as DataTable } from "./DataTable.jsx";
+export { default as Tree } from "./Tree.jsx";
+export { default as CommandPalette } from "./CommandPalette.jsx";
+export { default as VirtualList } from "./VirtualList.jsx";
+export { default as RichEditor } from "./RichEditor.jsx";
+export { Avatar, AvatarGroup } from "./Avatar.jsx";
+export { default as Pagination } from "./Pagination.jsx";
+export { default as Icon } from "./Icon.jsx";
+export { Progress, Skeleton, Empty, Tooltip, Spinner } from "./Feedback.jsx";
+
+// theme helpers
+export { setTheme, getTheme, toggleTheme, default as tokens } from "./tokens.js";

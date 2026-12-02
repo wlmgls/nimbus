@@ -1,0 +1,168 @@
+// Nimbus Design System — React component type declarations.
+import * as React from "react";
+
+export type Variant = "primary" | "secondary" | "ghost" | "danger";
+export type Size = "sm" | "md" | "lg";
+export type Tone = "neutral" | "primary" | "success" | "warning" | "danger";
+export type AlertTone = "info" | "success" | "warning" | "danger";
+export type ThemeName = "light" | "dark" | "pink" | "neutral";
+
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: Variant;
+  size?: Size;
+  loading?: boolean;
+}
+export const Button: React.FC<ButtonProps>;
+
+export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+}
+export const Input: React.FC<InputProps>;
+
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+}
+export const Textarea: React.FC<TextareaProps>;
+
+export interface SelectProps {
+  options: string[];
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  placeholder?: string;
+}
+export const Select: React.FC<SelectProps>;
+
+export interface ComboboxProps {
+  options: string[];
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  placeholder?: string;
+}
+export const Combobox: React.FC<ComboboxProps>;
+
+export interface DatePickerProps {
+  value?: Date | string;
+  defaultValue?: Date | string;
+  onChange?: (isoDate: string, date: Date) => void;
+  placeholder?: string;
+}
+export const DatePicker: React.FC<DatePickerProps>;
+
+export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; }
+export const Checkbox: React.FC<CheckboxProps>;
+export interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; name?: string; }
+export const Radio: React.FC<RadioProps>;
+export interface SwitchProps { checked?: boolean; defaultChecked?: boolean; onChange?: (v: boolean) => void; label?: React.ReactNode; }
+export const Switch: React.FC<SwitchProps>;
+
+export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange"> {
+  label?: string;
+  value?: number;
+  onChange?: (v: number) => void;
+  showValue?: boolean;
+}
+export const Slider: React.FC<SliderProps>;
+
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> { tone?: Tone; dot?: boolean; }
+export const Badge: React.FC<BadgeProps>;
+
+export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  title?: React.ReactNode; headerExtra?: React.ReactNode; footer?: React.ReactNode;
+}
+export const Card: React.FC<CardProps>;
+
+export interface TabItem { key: string; label: React.ReactNode; content: React.ReactNode; }
+export interface TabsProps { items: TabItem[]; defaultActive?: string; }
+export const Tabs: React.FC<TabsProps>;
+
+export interface AccordionItem { key: string; title: React.ReactNode; content: React.ReactNode; }
+export interface AccordionProps { items: AccordionItem[]; defaultOpen?: string[]; multiple?: boolean; }
+export const Accordion: React.FC<AccordionProps>;
+
+export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: AlertTone; title?: React.ReactNode; }
+export const Alert: React.FC<AlertProps>;
+
+export interface ModalProps { open: boolean; onClose?: () => void; title?: React.ReactNode; footer?: React.ReactNode; children?: React.ReactNode; }
+export const Modal: React.FC<ModalProps>;
+
+export interface DrawerProps { open: boolean; onClose?: () => void; side?: "right" | "left"; title?: React.ReactNode; footer?: React.ReactNode; children?: React.ReactNode; }
+export const Drawer: React.FC<DrawerProps>;
+
+export interface PopoverProps { trigger: React.ReactNode; children?: React.ReactNode; align?: "start" | "center" | "end"; }
+export const Popover: React.FC<PopoverProps>;
+
+export interface MenuItemDef { label: React.ReactNode; onSelect?: () => void; danger?: boolean; disabled?: boolean; }
+export interface MenuProps { trigger: React.ReactNode; items: MenuItemDef[]; }
+export const Menu: React.FC<MenuProps>;
+
+export interface TableColumn<T = any> { key: string; header: React.ReactNode; render?: (row: T) => React.ReactNode; }
+export interface TableProps<T = any> { columns: TableColumn<T>[]; rows: T[]; className?: string; }
+export const Table: React.FC<TableProps>;
+
+export interface DataTableColumn<T = any> extends TableColumn<T> { sortable?: boolean; }
+export interface DataTableProps<T = any> { columns: DataTableColumn<T>[]; rows: T[]; searchable?: boolean; pageSize?: number; }
+export const DataTable: React.FC<DataTableProps>;
+
+export interface TreeNode { id: string; label: React.ReactNode; children?: TreeNode[]; }
+export interface TreeProps { data: TreeNode[]; defaultExpanded?: string[]; onSelect?: (node: TreeNode) => void; }
+export const Tree: React.FC<TreeProps>;
+
+export interface Command { id?: string; label: string; shortcut?: string; icon?: React.ReactNode; onRun?: () => void; }
+export interface CommandPaletteProps { open: boolean; onClose?: () => void; onOpen?: () => void; commands: Command[]; placeholder?: string; }
+export const CommandPalette: React.FC<CommandPaletteProps>;
+
+export interface VirtualListProps<T = any> {
+  items: T[];
+  /** Fixed row height (px). Omit to enable measured variable-height mode. */
+  itemHeight?: number;
+  /** Starting guess for variable-height mode. */
+  estimateHeight?: number;
+  height?: number;
+  overscan?: number;
+  renderItem?: (item: T, index: number) => React.ReactNode;
+  className?: string;
+}
+export const VirtualList: React.FC<VirtualListProps>;
+
+export interface RichEditorProps {
+  defaultValue?: string;
+  onChange?: (html: string) => void;
+  placeholder?: string;
+}
+export const RichEditor: React.FC<RichEditorProps>;
+
+export interface AvatarProps extends React.HTMLAttributes<HTMLElement> { initials?: string; src?: string; size?: "md" | "lg"; color?: string; }
+export const Avatar: React.FC<AvatarProps>;
+export const AvatarGroup: React.FC<React.HTMLAttributes<HTMLDivElement>>;
+
+export interface PaginationProps { total: number; page: number; onChange?: (p: number) => void; }
+export const Pagination: React.FC<PaginationProps>;
+
+export interface ProgressProps { value?: number; color?: string; }
+export const Progress: React.FC<ProgressProps>;
+export interface SkeletonProps { width?: number | string; height?: number | string; radius?: number | string; style?: React.CSSProperties; }
+export const Skeleton: React.FC<SkeletonProps>;
+export interface EmptyProps { glyph?: React.ReactNode; title?: React.ReactNode; description?: React.ReactNode; action?: React.ReactNode; }
+export const Empty: React.FC<EmptyProps>;
+export interface TooltipProps { content: React.ReactNode; children?: React.ReactNode; }
+export const Tooltip: React.FC<TooltipProps>;
+export const Spinner: React.FC;
+
+export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; }
+export type IconName = "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external";
+export const Icon: React.FC<IconProps>;
+
+// theme helpers
+export function setTheme(name: ThemeName): void;
+export function getTheme(): ThemeName;
+export function toggleTheme(): ThemeName;
+declare const tokens: Record<string, any>;
+export { tokens };

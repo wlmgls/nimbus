@@ -1,0 +1,63 @@
+import { useState } from "react";
+import { Button, Modal, Drawer, Popover, Menu, Alert, Tooltip } from "../react/index.js";
+
+export default { title: "Overlays/Feedback", tags: ["autodocs"] };
+
+export const Modals = {
+  render: () => {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>打开弹窗</Button>
+        <Modal open={open} onClose={() => setOpen(false)} title="删除项目？"
+          footer={<><Button variant="secondary" onClick={() => setOpen(false)}>取消</Button><Button variant="danger" onClick={() => setOpen(false)}>确认删除</Button></>}>
+          此操作不可撤销。项目及其全部数据将被永久删除。
+        </Modal>
+      </>
+    );
+  },
+};
+
+export const Drawers = {
+  render: () => {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>打开抽屉</Button>
+        <Drawer open={open} onClose={() => setOpen(false)} title="筛选条件"
+          footer={<Button onClick={() => setOpen(false)}>应用</Button>}>
+          抽屉内容 —— 焦点会被限制在此，关闭后归位。
+        </Drawer>
+      </>
+    );
+  },
+};
+
+export const PopoverAndMenu = {
+  render: () => (
+    <div style={{ display: "flex", gap: 16 }}>
+      <Popover trigger={<Button variant="secondary">Popover</Button>}>
+        <div style={{ fontWeight: 600, color: "var(--text-strong)", marginBottom: 6 }}>提示</div>
+        浮层内容，点击外部或 Esc 关闭。
+      </Popover>
+      <Menu trigger={<Button variant="secondary">操作菜单 ▾</Button>} items={[
+        { label: "编辑", onSelect: () => {} },
+        { label: "复制", onSelect: () => {} },
+        { separator: true },
+        { label: "删除", danger: true, onSelect: () => {} },
+      ]} />
+      <Tooltip content="这是一条 Tooltip"><Button variant="ghost">悬停看提示</Button></Tooltip>
+    </div>
+  ),
+};
+
+export const Alerts = {
+  render: () => (
+    <div style={{ display: "grid", gap: 12, maxWidth: 520 }}>
+      <Alert tone="info" title="提示">新版本组件库已发布。</Alert>
+      <Alert tone="success" title="成功">配置已保存并同步。</Alert>
+      <Alert tone="warning" title="注意">额度已使用 85%。</Alert>
+      <Alert tone="danger" title="错误">无法连接数据库。</Alert>
+    </div>
+  ),
+};
