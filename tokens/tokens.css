@@ -28,6 +28,8 @@
   --bp-sm: 640px; --bp-md: 768px; --bp-lg: 1024px; --bp-xl: 1280px;
   --container-sm: 640px; --container-md: 768px; --container-lg: 960px; --container-xl: 1200px;
   --z-base: 0; --z-raised: 1; --z-dropdown: 10; --z-sticky: 50; --z-overlay: 100; --z-toast: 200;
+  --control-sm: 28px; --control-md: 36px; --control-lg: 44px;   /* 按钮、输入框、选择器共用的高度 */
+  --modal-sm: 360px; --modal-md: 420px; --modal-lg: 600px;   /* 对话框宽度 */
 
   /* Icon sizes */
   --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px;

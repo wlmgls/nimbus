@@ -11,7 +11,7 @@
 | Radius / Shadow (per theme) | `[data-theme]` | `--radius-xs`, `--radius(-lg/-xl)`, `--radius-full`, `--shadow-card/pop/input/seg/composer`, `--shadow-focus(-sm)` (focus rings) |
 | Overlay | `:root` | `--scrim` |
 | Motion | `:root` | `--ease`, `--dur` |
-| Layout | `:root` | `--bp-*`, `--container-*`, `--z-*` |
+| Layout | `:root` | `--bp-*`, `--container-*`, `--z-*`, `--control-sm/md/lg` (button / input / select height), `--modal-sm/md/lg` (dialog width) |
 | Icon | `:root` | `--icon-sm/md/lg` |
 | Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
 

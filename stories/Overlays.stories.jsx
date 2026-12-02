@@ -18,6 +18,24 @@ export const Modals = {
   },
 };
 
+export const ModalSizes = {
+  render: () => {
+    const [size, setSize] = useState(null);
+    return (
+      <>
+        <div style={{ display: "flex", gap: 12 }}>
+          <Button variant="secondary" onClick={() => setSize("sm")}>sm 弹窗</Button>
+          <Button variant="secondary" onClick={() => setSize("lg")}>lg 弹窗</Button>
+        </div>
+        <Modal open={size !== null} size={size ?? "md"} onClose={() => setSize(null)} title={`size="${size ?? "md"}"`}
+          footer={<Button onClick={() => setSize(null)}>关闭</Button>}>
+          宽度取自 --modal-sm / --modal-md / --modal-lg。
+        </Modal>
+      </>
+    );
+  },
+};
+
 export const Drawers = {
   render: () => {
     const [open, setOpen] = useState(false);
@@ -58,6 +76,17 @@ export const Alerts = {
       <Alert tone="success" title="成功">配置已保存并同步。</Alert>
       <Alert tone="warning" title="注意">额度已使用 85%。</Alert>
       <Alert tone="danger" title="错误">无法连接数据库。</Alert>
+    </div>
+  ),
+};
+
+export const AlertVariants = {
+  render: () => (
+    <div style={{ display: "grid", gap: 12, maxWidth: 520 }}>
+      <Alert tone="info" size="sm">紧凑提示：单行、小字号。</Alert>
+      <Alert tone="warning" size="sm" icon={false}>不带图标的紧凑提示。</Alert>
+      <Alert tone="success" icon={<svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>} title="自定义图标">图标节点替换默认字符。</Alert>
+      <Alert tone="danger" size="sm" action={<Button size="sm" variant="secondary">重试</Button>}>同步失败。</Alert>
     </div>
   ),
 };

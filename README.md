@@ -121,7 +121,7 @@ npm run build-storybook  # 构建静态站
 | 发送键不可用底色 | `--send-disabled` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
 | 分段选中项投影 / 输入框投影 | `--shadow-seg` / `--shadow-composer` | 同 `--shadow-card` / 同 `--shadow-input` | `0 1px 2px rgba(0,0,0,.4)` / `0 8px 28px rgba(0,0,0,.45)` |
 | 遮罩 / 焦点环 / 小圆角 / 整圆角 / 小字号 / 紧行高 | `--scrim` / `--shadow-focus` / `--shadow-focus-sm` / `--radius-xs` / `--radius-full` / `--fs-2xs` / `--lh-none` | `rgba(5,5,12,.55)` / `0 0 0 3px var(--ring)` / `0 0 0 2px var(--ring)` / `4px` / `999px` / `11px` / `1` | 同左(`--radius-xs` 在 pink 为 `6px`;`--scrim`、`--fs-2xs`、`--lh-none` 为全局) |
-| 布局 | `--bp-*` 断点 · `--container-*` 容器宽 · `--z-*` 层级 | 主题无关(全局) | 同左 |
+| 布局 | `--bp-*` 断点 · `--container-*` 容器宽 · `--z-*` 层级 · `--control-sm/md/lg` 控件高(按钮、输入框、选择器) · `--modal-sm/md/lg` 对话框宽 | 主题无关(全局) | 同左 |
 
 完整定义见 `tokens/tokens.json` 与 `tokens/tokens.css`。
 
@@ -136,7 +136,7 @@ npm run build-storybook  # 构建静态站
 | Button | `.btn .btn-*` | `<Button>` | primary / secondary / ghost / danger · sm/md/lg · loading |
 | Input | `.field .input` | `<Input>` | 默认 / 聚焦 / 禁用 / 错误 + hint |
 | Select | `.select` | `<Select>` | 自定义下拉,取代原生 select |
-| Checkbox/Radio/Switch | `.check` `.switch` | `<Checkbox> <Radio> <Switch>` | 受控 / 非受控 |
+| Checkbox/Radio/RadioGroup/Switch | `.check` `.radio-group` `.switch` | `<Checkbox> <Radio> <RadioGroup> <Switch>` | 受控 / 非受控 |
 | Badge | `.badge .badge-*` | `<Badge>` | neutral / primary / success / warning / danger |
 | Card | `.card` | `<Card>` | 头/体/脚插槽 |
 | Tabs | `.tabs .tab` | `<Tabs>` | 受控切换 |

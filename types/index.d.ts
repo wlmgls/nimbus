@@ -3,7 +3,7 @@ import * as React from "react";
 
 export type Variant = "primary" | "secondary" | "ghost" | "danger";
 export type Size = "sm" | "md" | "lg";
-export type Tone = "neutral" | "primary" | "success" | "warning" | "danger";
+export type Tone = "neutral" | "primary" | "success" | "warning" | "danger" | "info";
 export type AlertTone = "info" | "success" | "warning" | "danger";
 export type ThemeName = "light" | "dark" | "pink" | "neutral";
 
@@ -14,11 +14,12 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 export const Button: React.FC<ButtonProps>;
 
-export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label?: string;
   required?: boolean;
   hint?: string;
   error?: string;
+  size?: "sm" | "md";
 }
 export const Input: React.FC<InputProps>;
 
@@ -56,10 +57,22 @@ export interface DatePickerProps {
 }
 export const DatePicker: React.FC<DatePickerProps>;
 
-export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; }
+export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; variant?: "default" | "button" | "card"; description?: React.ReactNode; }
 export const Checkbox: React.FC<CheckboxProps>;
-export interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; name?: string; }
+export interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; name?: string; variant?: "default" | "button" | "card"; description?: React.ReactNode; }
 export const Radio: React.FC<RadioProps>;
+export interface RadioOption<V = any> { value: V; label: React.ReactNode; description?: React.ReactNode; disabled?: boolean; }
+export interface RadioGroupProps<V = any> {
+  name?: string;
+  options?: (string | RadioOption<V>)[];
+  value?: V;
+  defaultValue?: V;
+  onChange?: (value: V) => void;
+  variant?: "default" | "button" | "card";
+  className?: string;
+  "aria-label"?: string;
+}
+export const RadioGroup: React.FC<RadioGroupProps>;
 export interface SwitchProps { checked?: boolean; defaultChecked?: boolean; onChange?: (v: boolean) => void; label?: React.ReactNode; }
 export const Switch: React.FC<SwitchProps>;
 
@@ -71,11 +84,11 @@ export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
 }
 export const Slider: React.FC<SliderProps>;
 
-export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> { tone?: Tone; dot?: boolean; }
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> { tone?: Tone; dot?: boolean; shape?: "pill" | "rect"; size?: "sm" | "md"; icon?: React.ReactNode; }
 export const Badge: React.FC<BadgeProps>;
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  title?: React.ReactNode; headerExtra?: React.ReactNode; footer?: React.ReactNode;
+  title?: React.ReactNode; headerExtra?: React.ReactNode; footer?: React.ReactNode; variant?: "default" | "flat";
 }
 export const Card: React.FC<CardProps>;
 
@@ -87,10 +100,10 @@ export interface AccordionItem { key: string; title: React.ReactNode; content: R
 export interface AccordionProps { items: AccordionItem[]; defaultOpen?: string[]; multiple?: boolean; }
 export const Accordion: React.FC<AccordionProps>;
 
-export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: AlertTone; title?: React.ReactNode; }
+export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: AlertTone; title?: React.ReactNode; size?: "sm" | "md"; icon?: React.ReactNode | false; action?: React.ReactNode; }
 export const Alert: React.FC<AlertProps>;
 
-export interface ModalProps { open: boolean; onClose?: () => void; title?: React.ReactNode; footer?: React.ReactNode; children?: React.ReactNode; }
+export interface ModalProps { open: boolean; onClose?: () => void; title?: React.ReactNode; footer?: React.ReactNode; size?: Size; children?: React.ReactNode; }
 export const Modal: React.FC<ModalProps>;
 
 export interface DrawerProps { open: boolean; onClose?: () => void; side?: "right" | "left"; title?: React.ReactNode; footer?: React.ReactNode; children?: React.ReactNode; }
@@ -104,11 +117,11 @@ export interface MenuProps { trigger: React.ReactNode; items: MenuItemDef[]; }
 export const Menu: React.FC<MenuProps>;
 
 export interface TableColumn<T = any> { key: string; header: React.ReactNode; render?: (row: T) => React.ReactNode; }
-export interface TableProps<T = any> { columns: TableColumn<T>[]; rows: T[]; className?: string; }
+export interface TableProps<T = any> { columns: TableColumn<T>[]; rows: T[]; variant?: "default" | "plain"; className?: string; }
 export const Table: React.FC<TableProps>;
 
 export interface DataTableColumn<T = any> extends TableColumn<T> { sortable?: boolean; }
-export interface DataTableProps<T = any> { columns: DataTableColumn<T>[]; rows: T[]; searchable?: boolean; pageSize?: number; }
+export interface DataTableProps<T = any> { columns: DataTableColumn<T>[]; rows: T[]; searchable?: boolean; pageSize?: number; variant?: "default" | "plain"; }
 export const DataTable: React.FC<DataTableProps>;
 
 export interface TreeNode { id: string; label: React.ReactNode; children?: TreeNode[]; }

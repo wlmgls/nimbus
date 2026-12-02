@@ -7,8 +7,9 @@ import Pagination from "./Pagination.jsx";
  * @param {object[]} rows
  * @param {boolean} searchable
  * @param {number} pageSize  enables pagination when > 0
+ * @param {"default"|"plain"} variant  plain: quiet header, no zebra / hover fill
  */
-export default function DataTable({ columns = [], rows = [], searchable = true, pageSize = 0 }) {
+export default function DataTable({ columns = [], rows = [], searchable = true, pageSize = 0, variant = "default" }) {
   const [sortKey, setSortKey] = useState(null);
   const [dir, setDir] = useState("asc");
   const [q, setQ] = useState("");
@@ -52,8 +53,8 @@ export default function DataTable({ columns = [], rows = [], searchable = true, 
           <span className="datatable-count">共 {sorted.length} 条</span>
         </div>
       )}
-      <div className="table-wrap">
-        <table className="data">
+      <div className={variant === "plain" ? "table-wrap table-wrap-plain" : "table-wrap"}>
+        <table className={variant === "plain" ? "data data-plain" : "data"}>
           <thead>
             <tr>
               {columns.map((c) => {

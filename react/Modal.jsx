@@ -6,8 +6,9 @@ import { useEffect, useRef } from "react";
  * @param {()=>void} onClose
  * @param {React.ReactNode} title
  * @param {React.ReactNode} footer
+ * @param {"sm"|"md"|"lg"} size  dialog width from --modal-sm|md|lg
  */
-export default function Modal({ open, onClose, title, footer, children }) {
+export default function Modal({ open, onClose, title, footer, size = "md", children }) {
   const dialog = useRef(null);
   const prev = useRef(null);
   useEffect(() => {
@@ -31,7 +32,7 @@ export default function Modal({ open, onClose, title, footer, children }) {
 
   return (
     <div className={`overlay${open ? " open" : ""}`} onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
-      <div className="modal" role="dialog" aria-modal="true"
+      <div className={size !== "md" ? `modal modal-${size}` : "modal"} role="dialog" aria-modal="true"
         aria-label={typeof title === "string" ? title : undefined} ref={dialog} tabIndex={-1}>
         {title && <div className="modal-head"><h3>{title}</h3></div>}
         <div className="modal-body">{children}</div>

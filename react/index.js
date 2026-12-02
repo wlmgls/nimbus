@@ -8,7 +8,7 @@ export { default as Textarea } from "./Textarea.jsx";
 export { default as Select } from "./Select.jsx";
 export { default as Combobox } from "./Combobox.jsx";
 export { default as DatePicker } from "./DatePicker.jsx";
-export { Checkbox, Radio, Switch } from "./Toggle.jsx";
+export { Checkbox, Radio, RadioGroup, Switch } from "./Toggle.jsx";
 export { default as Slider } from "./Slider.jsx";
 export { default as Badge } from "./Badge.jsx";
 export { default as Card } from "./Card.jsx";

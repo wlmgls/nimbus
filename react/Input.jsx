@@ -4,12 +4,14 @@
  * @param {boolean} required
  * @param {string} hint
  * @param {string} error  shows error styling + message
+ * @param {"md"|"sm"} size  not forwarded: native <input size> is a character count
  */
 export default function Input({
   label,
   required = false,
   hint,
   error,
+  size = "md",
   className = "",
   id,
   ...props
@@ -24,7 +26,7 @@ export default function Input({
       )}
       <input
         id={inputId}
-        className={["input", error ? "is-error" : "", className].filter(Boolean).join(" ")}
+        className={["input", size !== "md" ? `input-${size}` : "", error ? "is-error" : "", className].filter(Boolean).join(" ")}
         aria-invalid={!!error}
         {...props}
       />

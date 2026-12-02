@@ -8,9 +8,13 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **Themes**: `dark`, `pink` and `neutral` have new palettes; new primary colors are `#4c7df5` (`dark`), `#e0528c` (`pink`) and `#2f6beb` (`neutral`).
 - **Chart palette**: `:root` `--chart-1…--chart-4` have new values.
 - The `dark` theme is now called **Dark** throughout the docs.
+- **Control and dialog sizes use tokens**: `Button` heights (`.btn` / `.btn-sm` / `.btn-lg`), `Input` (`.input`) and `Select` (`.select-trigger`) heights read `--control-md` / `--control-sm` / `--control-lg`; `Modal` width reads `--modal-md`. Rendered sizes are unchanged.
 - **`nimbus.css` uses tokens** for the previously hardcoded overlay scrim (`--scrim`), focus rings (`--shadow-focus` / `--shadow-focus-sm`), pill radius (`--radius-full`) and button line height (`--lh-none`). The small radius of inline code, the code-block copy button and command-palette shortcut keys is unified from 5px/4px to `--radius-xs`.
 
 ### Added
+- **Control height & dialog width tokens** in `:root`: `--control-sm/md/lg` (28 / 36 / 44px, shared by buttons, inputs and selects) and `--modal-sm/md/lg` (360 / 420 / 600px); `tokens.json` gains `global.layout.control` and `global.layout.modal`.
+- **Component variants**: `Card variant="flat"`; `Badge` `tone="info"`, `shape="rect"`, `size="sm"`, `icon`; `Alert` `size="sm"`, `icon` (node or `false`), `action`; `Table` / `DataTable` `variant="plain"`; `Modal` `size="sm|lg"`; `Input` `size="sm"`; `Checkbox` / `Radio` `variant="button|card"` and `description`.
+- **`RadioGroup`** — controlled (`value`) or uncontrolled (`defaultValue`) radio set with string or `{value, label, description?, disabled?}` options and default / button / card layouts.
 - **State & surface tokens** (all four themes): `--shadow-seg`, `--shadow-composer`, `--status-running`, `--status-unread`, `--status-attention`, `--status-attention-halo`, `--status-error`, `--status-paused`, `--status-done`, `--status-done-halo`, `--divider`, `--bg-hover`, `--bg-selected`, `--text-prose`, `--bg-inset`, `--seg-on`, `--timeline-tick`, `--send-disabled`.
 - **Chart ink tokens**: `--chart-ink-1…--chart-ink-4` in `:root`.
 - **Dark chart overrides**: the `dark` theme defines its own `--chart-1…--chart-4` and `--chart-ink-1…--chart-ink-4`.

@@ -2,11 +2,13 @@
  * Table — data table with primary-colored header.
  * @param {{key:string,header:string,render?:(row)=>any}[]} columns
  * @param {object[]} rows
+ * @param {"default"|"plain"} variant  plain: quiet header, no zebra / hover fill
  */
-export default function Table({ columns = [], rows = [], className = "", ...props }) {
+export default function Table({ columns = [], rows = [], variant = "default", className = "", ...props }) {
+  const plain = variant === "plain";
   return (
-    <div className="table-wrap">
-      <table className={["data", className].filter(Boolean).join(" ")} {...props}>
+    <div className={["table-wrap", plain ? "table-wrap-plain" : ""].filter(Boolean).join(" ")}>
+      <table className={["data", plain ? "data-plain" : "", className].filter(Boolean).join(" ")} {...props}>
         <thead>
           <tr>{columns.map((c) => <th key={c.key}>{c.header}</th>)}</tr>
         </thead>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Table, Avatar, AvatarGroup, Pagination, Accordion, Tabs } from "../react/index.js";
+import { Badge, Table, Card, Avatar, AvatarGroup, Pagination, Accordion, Tabs } from "../react/index.js";
 
 export default { title: "Data/Display", tags: ["autodocs"] };
 
@@ -11,6 +11,17 @@ export const Badges = {
       <Badge tone="success" dot>已上线</Badge>
       <Badge tone="warning" dot>待审核</Badge>
       <Badge tone="danger" dot>已驳回</Badge>
+    </div>
+  ),
+};
+
+export const BadgeVariants = {
+  render: () => (
+    <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+      <Badge tone="info" dot>同步中</Badge>
+      <Badge tone="info" shape="rect">rect</Badge>
+      <Badge tone="success" size="sm">sm</Badge>
+      <Badge tone="primary" shape="rect" size="sm" icon={<svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>}>已校验</Badge>
     </div>
   ),
 };
@@ -30,6 +41,34 @@ export const DataTable = {
         { id: 3, name: "张伟", role: "访客", status: "离线", tone: "neutral", active: "3 天前" },
       ]}
     />
+  ),
+};
+
+export const PlainTable = {
+  render: () => (
+    <Table
+      variant="plain"
+      columns={[
+        { key: "name", header: "成员" },
+        { key: "role", header: "角色" },
+        { key: "active", header: "最近活跃" },
+      ]}
+      rows={[
+        { id: 1, name: "李明", role: "管理员", active: "2 分钟前" },
+        { id: 2, name: "王芳", role: "编辑者", active: "1 小时前" },
+        { id: 3, name: "张伟", role: "访客", active: "3 天前" },
+      ]}
+    />
+  ),
+};
+
+export const FlatCard = {
+  render: () => (
+    <div style={{ maxWidth: 360 }}>
+      <Card variant="flat" title="今日概览" headerExtra={<Badge tone="info" size="sm">实时</Badge>} footer="更新于 2 分钟前">
+        平铺卡片：无阴影、大圆角、紧凑的头部与页脚。
+      </Card>
+    </div>
   ),
 };
 

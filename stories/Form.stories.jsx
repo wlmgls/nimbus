@@ -1,4 +1,4 @@
-import { Input, Textarea, Select, Combobox, DatePicker, Slider, Checkbox, Radio, Switch } from "../react/index.js";
+import { Input, Textarea, Select, Combobox, DatePicker, Slider, Checkbox, Radio, RadioGroup, Switch } from "../react/index.js";
 
 export default { title: "Inputs/Form", tags: ["autodocs"] };
 
@@ -11,6 +11,14 @@ export const TextFields = {
       <Input label="邮箱" required placeholder="you@company.com" hint="用于登录和通知" />
       <Input label="密码" required type="password" defaultValue="123" error="至少 8 位，含字母和数字" />
       <Textarea label="备注" placeholder="写点什么…" hint="支持多行" />
+    </div>
+  ),
+};
+
+export const SmallInput = {
+  render: () => (
+    <div style={{ maxWidth: 240 }}>
+      <Input size="sm" placeholder="搜索…" aria-label="搜索" />
     </div>
   ),
 };
@@ -38,6 +46,34 @@ export const Controls = {
         <Radio name="p" label="年付" />
       </div>
       <Switch label="双重验证" defaultChecked />
+    </div>
+  ),
+};
+
+export const CheckVariants = {
+  render: () => (
+    <div style={{ display: "grid", gap: 16, maxWidth: 420 }}>
+      <div style={{ display: "flex", gap: 8 }}>
+        <Radio name="bv" variant="button" label="月付" defaultChecked />
+        <Radio name="bv" variant="button" label="年付" />
+        <Checkbox variant="button" label="自动续费" />
+      </div>
+      <Radio name="cv" variant="card" label="标准版" description="适合小团队，最多 10 人" defaultChecked />
+      <Checkbox variant="card" label="接收周报" description="每周一早上发送到邮箱" />
+    </div>
+  ),
+};
+
+export const RadioGroups = {
+  render: () => (
+    <div style={{ display: "grid", gap: 20, maxWidth: 520 }}>
+      <RadioGroup aria-label="计费周期" options={["月付", "年付"]} defaultValue="月付" />
+      <RadioGroup aria-label="视图" variant="button" options={["列表", "看板", "日历"]} defaultValue="看板" />
+      <RadioGroup aria-label="套餐" variant="card" defaultValue="pro" options={[
+        { value: "free", label: "免费版", description: "个人使用" },
+        { value: "pro", label: "专业版", description: "小团队协作" },
+        { value: "ent", label: "企业版", description: "联系销售", disabled: true },
+      ]} />
     </div>
   ),
 };
