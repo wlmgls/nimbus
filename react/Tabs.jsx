@@ -4,7 +4,15 @@ import Menu from "./Menu.jsx";
 
 /**
  * Tabs — underline (default) or pill tab bar, optionally closable and overflow-aware.
- * @param {{key:string,label:React.ReactNode,content?:React.ReactNode,icon?:React.ReactNode,closable?:boolean}[]} items
+ * @param {{key:string,label?:React.ReactNode,content?:React.ReactNode,icon?:React.ReactNode,closable?:boolean,attrs?:Record<string,unknown>,className?:string,closeLabel?:string,marker?:React.ReactNode}[]} items
+ *   Per-item fields that apply to the `.tab` element only:
+ *   - attrs: spread onto `.tab` first (data-*, title, aria-label…); role, aria-selected, tabIndex, className and handlers stay the component's.
+ *   - className: appended to `.tab`.
+ *   - closeLabel: aria-label of this item's close button; falls back to the Tabs `closeLabel`.
+ *   - label null / undefined / "": icon-only tab — no `.tab-label`, `.tab` gets `tab-icon-only` (a hook, no CSS).
+ *     Give it an accessible name via `attrs["aria-label"]`; the default overflow menu also uses that as its text.
+ *   - marker: rendered after the icon inside `.tab-ic` as `.tab-marker`, only when `icon` is set. `.tab-ic` is
+ *     aria-hidden, so the marker is never read out: put its meaning in `attrs.title` or `attrs["aria-label"]`.
  * @param {string} defaultActive  uncontrolled initial key
  * @param {string} value  controlled active key
  * @param {(key:string)=>void} onChange
@@ -57,7 +65,7 @@ export default function Tabs({ items = [], defaultActive, value, onChange, varia
       : (
         <Menu align="end"
           trigger={<button type="button" className="tabs-more" aria-label={`还有 ${count} 个标签页`}>+{count}</button>}
-          items={items.map((it) => ({ label: it.label, icon: it.icon, selected: it.key === current, onSelect: () => select(it.key) }))} />
+          items={items.map((it) => ({ label: it.label || it.attrs?.["aria-label"], icon: it.icon, selected: it.key === current, onSelect: () => select(it.key) }))} />
       );
   }
 
@@ -69,9 +77,10 @@ export default function Tabs({ items = [], defaultActive, value, onChange, varia
           className={["tabs", variant === "pill" && "tabs-pill", size === "sm" && "tabs-sm", overflow && "tabs-overflow"].filter(Boolean).join(" ")}>
           {items.map((it) => {
             const closable = !!(it.closable && onClose);
+            const iconOnly = it.label == null || it.label === "";
             return (
-              <div key={it.key} role="tab" aria-selected={current === it.key} tabIndex={0}
-                className={["tab", current === it.key && "active", closable && "tab-closable", clipped.includes(it.key) && "tab-clipped"].filter(Boolean).join(" ")}
+              <div {...it.attrs} key={it.key} role="tab" aria-selected={current === it.key} tabIndex={0}
+                className={["tab", current === it.key && "active", closable && "tab-closable", iconOnly && "tab-icon-only", clipped.includes(it.key) && "tab-clipped", it.className].filter(Boolean).join(" ")}
                 onClick={() => select(it.key)}
                 onKeyDown={(e) => {
                   // Keys pressed on the close button bubble here; preventDefault on its Enter would cancel its click.
@@ -79,10 +88,15 @@ export default function Tabs({ items = [], defaultActive, value, onChange, varia
                   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(it.key); }
                   else if (e.key === "Delete" && closable) onClose(it.key);
                 }}>
-                {it.icon && <span className="tab-ic" aria-hidden="true">{it.icon}</span>}
-                <span className="tab-label">{it.label}</span>
+                {it.icon && (
+                  <span className="tab-ic" aria-hidden="true">
+                    {it.icon}
+                    {it.marker && <span className="tab-marker">{it.marker}</span>}
+                  </span>
+                )}
+                {!iconOnly && <span className="tab-label">{it.label}</span>}
                 {closable && (
-                  <button type="button" className="tab-close" aria-label={closeLabel}
+                  <button type="button" className="tab-close" aria-label={it.closeLabel ?? closeLabel}
                     onClick={(e) => { e.stopPropagation(); onClose(it.key); }}>
                     <Icon name="close" className="icon-sm" />
                   </button>

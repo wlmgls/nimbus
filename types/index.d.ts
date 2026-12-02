@@ -93,7 +93,17 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 export const Card: React.FC<CardProps>;
 
-export interface TabItem { key: string; label: React.ReactNode; content?: React.ReactNode; icon?: React.ReactNode; closable?: boolean; }
+export interface TabItem {
+  key: string; label?: React.ReactNode; content?: React.ReactNode; icon?: React.ReactNode; closable?: boolean;
+  /** Spread onto `.tab` before the component's own props (data-*, title, aria-label…). */
+  attrs?: Record<string, unknown>;
+  /** Appended to `.tab`. */
+  className?: string;
+  /** aria-label of this item's close button; falls back to `TabsProps.closeLabel`. */
+  closeLabel?: string;
+  /** Rendered inside `.tab-ic` after the icon, only when `icon` is set; not read out — put its meaning in `attrs`. */
+  marker?: React.ReactNode;
+}
 export interface TabsOverflowContext { count: number; hiddenKeys: string[]; items: TabItem[]; value: string | undefined; select: (key: string) => void; }
 export interface TabsProps {
   items?: TabItem[]; defaultActive?: string; value?: string; onChange?: (key: string) => void;

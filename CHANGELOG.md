@@ -8,9 +8,11 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Button`**, **`IconButton`**, **`Input`** and **`Textarea`** forward `ref` to the native `<button>` / `<button>` / `<input>` / `<textarea>` (not the `.field` wrapper); types are `ForwardRefExoticComponent<Props & RefAttributes<…>>`.
 - **`Input`**: `leading` slot — an icon inside the field before the text (`.input-affix` / `.input-affix-sm` / `.input-leading`, `aria-hidden`).
 - **`Input`** and **`Textarea`**: `fieldClassName`, appended to the outer `.field` (`className` stays on the native element).
+- **`Tabs`** item fields (on the `.tab` element): `attrs` (spread before the component's own props, e.g. `data-*`, `title`, `aria-label`), `className`, per-item `closeLabel`, icon-only items (`label` empty → no `.tab-label`, `.tab-icon-only`; name via `attrs["aria-label"]`, also used by the default overflow menu) and `marker` (`.tab-marker` in the icon's top-right corner, only with `icon`). `TabItem.label` is optional.
 
 ### Changed
 - **`Input`** and **`Textarea`** render `aria-invalid` only while `error` is set (previously `aria-invalid="false"` otherwise).
+- **`Tabs`**: in `.tabs-bar` the pill tablist sizes to its content (`flex: 0 1 auto`) instead of filling the row, so `trailing` follows the last tab; it still shrinks to 0 and overflow is unchanged. The underline tablist still fills the row.
 
 ### Fixed
 - **`Button`** defaults to `type="button"` (previously no `type`, so it submitted a surrounding `<form>`); pass `type="submit"` to submit. **`Menu`** items render `type="button"` for the same reason.
