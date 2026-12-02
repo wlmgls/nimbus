@@ -14,12 +14,7 @@
   .topbar .brand{display:flex;align-items:center;gap:var(--sp-2);}
   .topbar .brand .logo{width:28px;height:28px;border-radius:8px;background:var(--primary-bg);display:grid;place-items:center;color:#fff;font-weight:700;font-size:var(--fs-sm);}
   .topbar .brand b{color:var(--text-strong);}
-  .theme-seg{display:inline-flex;background:var(--bg-muted);border-radius:var(--radius-lg);padding:3px;gap:2px;}
-  .theme-seg button{border:none;background:transparent;font-family:inherit;font-size:var(--fs-sm);font-weight:500;color:var(--muted);
-    padding:5px 12px;border-radius:calc(var(--radius-lg) - 2px);cursor:pointer;transition:all var(--dur) var(--ease);display:inline-flex;align-items:center;gap:6px;}
-  .theme-seg button:hover{color:var(--text-strong);}
-  .theme-seg button.active{background:var(--bg-elev);color:var(--text-strong);box-shadow:var(--shadow-card);}
-  .theme-seg button .sw{width:10px;height:10px;border-radius:50%;}
+  .theme-dot{width:10px;height:10px;border-radius:var(--radius-full);margin:auto;}
   .wrap{max-width:960px;margin:0 auto;padding:var(--sp-8) var(--sp-6);}
   .lead h1{font-size:var(--fs-2xl);color:var(--text-strong);margin:0 0 var(--sp-2);font-weight:700;letter-spacing:-.02em;}
   .lead p{color:var(--muted);margin:0 0 var(--sp-8);}
@@ -35,16 +30,18 @@
   .sw{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
   .sw .sw-color{height:46px;} .sw .m{padding:6px 10px;font-size:var(--fs-xs);} .sw .m b{display:block;color:var(--text-strong);}
   .sw .m span{color:var(--subtle);font-family:var(--font-mono);}
+  .menu-demo .menu{position:static;}
+  .menu-demo+.lab{margin-top:var(--sp-6);}
 </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="brand"><div class="logo">N</div><b>Nimbus Design System</b>&nbsp;<span class="badge badge-success"><span class="dot"></span>v1.4</span></div>
-    <div class="theme-seg" id="themeSeg">
-      <button data-theme="light" class="active"><span class="sw" style="background:#635bff"></span>Stripe</button>
-      <button data-theme="dark"><span class="sw" style="background:#4c7df5"></span>Dark</button>
-      <button data-theme="pink"><span class="sw" style="background:#e0528c"></span>Pink</button>
-      <button data-theme="neutral"><span class="sw" style="background:#2f6beb"></span>Neutral</button>
+    <div class="brand"><div class="logo">N</div><b>Nimbus Design System</b>&nbsp;<span class="badge badge-success"><span class="dot"></span>v1.5</span></div>
+    <div class="segmented segmented-sm" id="themeSeg" role="group" aria-label="主题">
+      <button type="button" class="segmented-item active" aria-pressed="true" data-set-theme="light"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#635bff"></span></span>Stripe</button>
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="dark"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#4c7df5"></span></span>Dark</button>
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="pink"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#e0528c"></span></span>Pink</button>
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="neutral"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#2f6beb"></span></span>Neutral</button>
     </div>
   </div>
 
@@ -127,6 +124,31 @@
         </div>
         <div class="field"><label>密码 <span class="req">*</span></label><input class="input is-error" type="password" value="123" /><span class="error-text">至少 8 位，含字母和数字</span></div>
         <div class="field"><label>编号</label><input class="input" value="EMP-2024-001" disabled /><span class="hint">系统生成</span></div>
+        <div style="grid-column:1/-1">
+          <div class="lab">小号输入 · 选择</div>
+          <div class="grid2">
+            <div class="field"><input class="input input-sm" aria-invalid="false" placeholder="小号输入"/></div>
+            <div class="select select-sm"><button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="select-value">产品团队</span><svg class="select-caret" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5L6 7.5L9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><ul class="select-menu" role="listbox"><li role="option" aria-selected="false" class="select-option"><span class="select-label">工程团队</span></li><li role="option" aria-selected="false" class="select-option"><span class="select-label">设计团队</span></li><li role="option" aria-selected="true" class="select-option is-selected"><span class="select-label">产品团队</span></li></ul></div>
+          </div>
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="lab">说明文字</div>
+          <div class="grid2">
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+              <p class="hint"><span class="hint-text">默认说明：用于登录和通知。</span></p>
+              <p class="hint hint-warning"><span class="hint-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 2.5l6 11H2z M8 6.5v3.2M8 11.5v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="hint-text">修改后需要重新登录。</span></p>
+              <p class="hint hint-success"><span class="hint-text">邮箱已验证。</span></p>
+            </div>
+            <div class="field"><label for="demo-optional">备注 <small>（可选）</small> </label><input id="demo-optional" class="input" aria-invalid="false" placeholder="补充说明"/></div>
+          </div>
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="lab">按钮式 · 卡片式单选</div>
+          <div style="display:flex;flex-direction:column;gap:var(--sp-3)">
+            <div role="radiogroup" class="radio-group radio-group-button"><label class="check check-button"><input type="radio" name="nb-radio-1" checked="" value="月付"/>月付</label><label class="check check-button"><input type="radio" name="nb-radio-1" value="季付"/>季付</label><label class="check check-button"><input type="radio" name="nb-radio-1" value="年付"/>年付</label></div>
+            <div role="radiogroup" class="radio-group radio-group-card"><label class="check check-card"><input type="radio" name="nb-radio-2" checked="" value="team"/><span class="check-text"><span class="check-label">团队版</span><span class="check-desc">最多 20 人，共享额度</span></span></label><label class="check check-card"><input type="radio" name="nb-radio-2" value="ent"/><span class="check-text"><span class="check-label">企业版</span><span class="check-desc">不限人数，专属支持</span></span></label></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -150,11 +172,43 @@
           <span class="badge badge-warning"><span class="dot"></span>待审核</span>
           <span class="badge badge-danger"><span class="dot"></span>已驳回</span>
         </div>
+        <div class="lab">Badge 变体</div>
+        <div class="row">
+          <span class="badge badge-info">信息</span>
+          <span class="badge badge-primary badge-rect">方角</span>
+          <span class="badge badge-success badge-sm">小号</span>
+          <span class="badge badge-warning"><span class="badge-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 2.5l6 11H2z M8 6.5v3.2M8 11.5v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>带图标</span>
+        </div>
+        <div class="lab">Chip</div>
+        <div class="row">
+          <span class="chip"><span class="chip-main"><span class="chip-label">默认</span></span></span>
+          <span class="chip is-clickable"><button type="button" class="chip-main"><span class="chip-label">可点</span></button></span>
+          <span class="chip is-selected is-clickable"><button type="button" class="chip-main" aria-pressed="true"><span class="chip-label">已选</span></button></span>
+          <span class="chip"><span class="chip-main"><span class="chip-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="chip-label">带图标</span></span></span>
+          <span class="chip"><span class="chip-main"><span class="chip-label">可移除</span></span><button type="button" class="chip-remove" aria-label="移除"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-sm"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></span>
+          <span class="chip chip-primary"><span class="chip-main"><span class="chip-label">primary</span></span></span>
+          <span class="chip chip-success"><span class="chip-main"><span class="chip-label">success</span></span></span>
+          <span class="chip chip-warning"><span class="chip-main"><span class="chip-label">warning</span></span></span>
+          <span class="chip chip-danger"><span class="chip-main"><span class="chip-label">danger</span></span></span>
+          <span class="chip chip-info"><span class="chip-main"><span class="chip-label">info</span></span></span>
+          <span class="chip chip-sm"><span class="chip-main"><span class="chip-label">小号</span></span></span>
+          <span class="chip is-clickable is-disabled"><button type="button" class="chip-main" disabled=""><span class="chip-label">禁用</span></button></span>
+        </div>
+        <div class="lab">分段</div>
+        <div class="row">
+          <div class="segmented" role="group" aria-label="视图"><button type="button" class="segmented-item active" aria-pressed="true">列表</button><button type="button" class="segmented-item" aria-pressed="false">看板</button><button type="button" class="segmented-item" aria-pressed="false">日历</button></div>
+          <div class="segmented segmented-sm" role="group" aria-label="视图（小号）"><button type="button" class="segmented-item active" aria-pressed="true">列表</button><button type="button" class="segmented-item" aria-pressed="false">看板</button><button type="button" class="segmented-item" aria-pressed="false">日历</button></div>
+          <div class="segmented segmented-icon-only" role="group" aria-label="图标视图"><button type="button" class="segmented-item active" aria-pressed="true" aria-label="列表视图" title="列表视图"><span class="segmented-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><button type="button" class="segmented-item" aria-pressed="false" aria-label="搜索" title="搜索"><span class="segmented-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button></div>
+        </div>
+        <div style="max-width:360px;margin-top:var(--sp-3)">
+          <div class="segmented segmented-block" role="group" aria-label="视图（撑满）"><button type="button" class="segmented-item active" aria-pressed="true">列表</button><button type="button" class="segmented-item" aria-pressed="false">看板</button><button type="button" class="segmented-item" aria-pressed="false">日历</button></div>
+        </div>
       </div>
     </section>
 
     <section>
       <h2>卡片 · 标签页</h2>
+      <p class="sub">胶囊与小号标签页只展示静态状态，交互请在 Storybook 里看。</p>
       <div class="demo grid2">
         <div class="card">
           <div class="card-head"><h4>团队用量</h4><span class="badge badge-primary">本月</span></div>
@@ -166,6 +220,48 @@
           <div class="tab-panel" data-panel="t1">概览：核心指标与动态。</div>
           <div class="tab-panel" data-panel="t2" hidden>成员：团队与权限。</div>
           <div class="tab-panel" data-panel="t3" hidden>设置：通知与安全。</div>
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="lab">平面卡片</div>
+          <div style="max-width:420px">
+            <div class="card card-flat"><div class="card-head"><h4>平面卡片</h4><span class="badge badge-neutral">flat</span></div><div class="card-body">无阴影、圆角更大，头尾更紧凑。</div><div class="card-foot"><button class="btn btn-ghost btn-sm">详情</button></div></div>
+          </div>
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="lab">胶囊标签页</div>
+          <div class="tabs-root"><div class="tabs-bar"><div role="tablist" class="tabs tabs-pill"><div role="tab" aria-selected="true" tabindex="0" class="tab active tab-closable"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="tab-label">搜索</span><button type="button" class="tab-close" aria-label="关闭"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-sm"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div role="tab" aria-selected="false" tabindex="0" class="tab tab-closable"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="tab-label">列表</span><button type="button" class="tab-close" aria-label="关闭"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-sm"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div role="tab" aria-selected="false" tabindex="0" class="tab"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 7.5v4M8 4.6v.01 M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="tab-label">说明</span></div><div role="tab" aria-selected="false" tabindex="0" class="tab"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M6 3.5H3.5v9h9V10 M9.5 3.5H13V7 M13 3.5l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="tab-label">外链</span></div></div></div></div>
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="lab">小号标签页</div>
+          <div class="tabs-root"><div class="tabs-bar"><div role="tablist" class="tabs tabs-sm"><div role="tab" aria-selected="true" tabindex="0" class="tab active"><span class="tab-label">概览</span></div><div role="tab" aria-selected="false" tabindex="0" class="tab"><span class="tab-label">成员</span></div><div role="tab" aria-selected="false" tabindex="0" class="tab"><span class="tab-label">设置</span></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>列表 · 图标按钮</h2>
+      <p class="sub">只展示静态状态，悬停操作、选中切换等交互请在 Storybook 里看。</p>
+      <div class="demo">
+        <div class="lab">图标按钮</div>
+        <div class="row">
+          <button type="button" class="icon-btn icon-btn-xs" aria-label="xs" title="xs"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn icon-btn-sm" aria-label="sm" title="sm"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn" aria-label="md" title="md"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn icon-btn-lg" aria-label="lg" title="lg"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn" aria-label="ghost" title="ghost"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn icon-btn-outline" aria-label="outline" title="outline"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn icon-btn-primary" aria-label="primary" title="primary"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn icon-btn-outline icon-btn-circle" aria-label="circle" title="circle"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn active" aria-label="active" title="active" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="icon-btn" aria-label="disabled" title="disabled" disabled=""><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        </div>
+        <div class="lab">列表</div>
+        <div style="max-width:280px">
+          <div class="section-label"><span class="section-label-text">对话</span><span class="section-label-count">4</span><span class="section-label-actions"><button type="button" class="icon-btn icon-btn-xs" aria-label="新建" title="新建"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></span></div>
+          <div class="list-item"><div class="list-item-main"><span class="list-item-body"><span class="list-item-title">普通行</span></span></div></div>
+          <div class="list-item is-selected"><div class="list-item-main" aria-current="true"><span class="list-item-body"><span class="list-item-title">选中行</span></span></div></div>
+          <div class="list-item"><div class="list-item-main"><span class="list-item-body"><span class="list-item-title">带说明</span><span class="list-item-desc">第二行是说明文字</span></span></div></div>
+          <div class="list-item has-actions"><div class="list-item-main"><span class="list-item-body"><span class="list-item-title">带状态与操作</span></span></div><span class="list-item-end"><span class="list-item-trailing"><span class="status-dot status-dot-running" aria-hidden="true"></span></span><span class="list-item-actions"><button type="button" class="icon-btn icon-btn-xs" aria-label="外链" title="外链"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M6 3.5H3.5v9h9V10 M9.5 3.5H13V7 M13 3.5l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" class="icon-btn icon-btn-xs" aria-label="关闭" title="关闭"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></span></span></div>
         </div>
       </div>
     </section>
@@ -183,6 +279,28 @@
           <span class="tooltip"><button class="btn btn-ghost">悬停看提示<span class="bubble">这是 Tooltip</span></button></span>
         </div>
         <div class="progress" style="max-width:320px"><div class="bar" style="width:64%"></div></div>
+        <div class="lab" style="margin-top:var(--sp-3)">小号提示条</div>
+        <div class="alert alert-info alert-sm" role="status"><span class="ico" aria-hidden="true">ℹ</span><div>新版本组件库已发布。</div><div class="alert-action"><button class="btn btn-secondary btn-sm">查看</button></div></div>
+        <div class="alert alert-warning alert-sm" role="status"><div>额度已使用 85%。</div></div>
+        <div class="lab" style="margin-top:var(--sp-3)">状态点</div>
+        <div class="row">
+          <span class="status-dot status-dot-running" role="img" aria-label="running" title="running"></span>
+          <span class="status-dot status-dot-unread" role="img" aria-label="unread" title="unread"></span>
+          <span class="status-dot status-dot-attention" role="img" aria-label="attention" title="attention"></span>
+          <span class="status-dot status-dot-error" role="img" aria-label="error" title="error"></span>
+          <span class="status-dot status-dot-paused" role="img" aria-label="paused" title="paused"></span>
+          <span class="status-dot status-dot-done" role="img" aria-label="done" title="done"></span>
+          <span class="status-dot status-dot-neutral" role="img" aria-label="neutral" title="neutral"></span>
+        </div>
+        <div class="row">
+          <span class="status-dot status-dot-running status-dot-md" role="img" aria-label="running md" title="running md"></span>
+          <span class="status-dot status-dot-running status-dot-lg" role="img" aria-label="running lg" title="running lg"></span>
+          <span class="status-dot status-dot-attention status-dot-ring" role="img" aria-label="attention ring" title="attention ring"></span>
+          <span class="status-dot status-dot-running status-dot-spin" role="img" aria-label="running spin" title="running spin"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="status-dot-track" cx="8" cy="8" r="6" fill="none" stroke-width="2"></circle><path class="status-dot-arc" d="M8 2a6 6 0 0 1 6 6" fill="none" stroke-width="2" stroke-linecap="round"></path></svg></span>
+          <span class="status-dot status-dot-done status-dot-md status-dot-halo" role="img" aria-label="done halo" title="done halo"></span>
+          <span class="status-dot status-dot-attention status-dot-md status-dot-halo" role="img" aria-label="attention halo" title="attention halo"></span>
+          <span class="status-dot status-dot-error status-dot-md status-dot-halo" role="img" aria-label="error halo" title="error halo"></span>
+        </div>
       </div>
     </section>
 
@@ -206,12 +324,14 @@
             <button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">…</button><button class="page-btn">12</button><button class="page-btn">›</button>
           </div>
         </div>
+        <div class="lab">素表头</div>
+        <div class="table-wrap table-wrap-plain"><table class="data data-plain"><thead><tr><th>成员</th><th>角色</th><th>最近活跃</th></tr></thead><tbody><tr><td>李明</td><td>管理员</td><td>2 分钟前</td></tr><tr><td>王芳</td><td>编辑者</td><td>1 小时前</td></tr><tr><td>张伟</td><td>访客</td><td>3 天前</td></tr></tbody></table></div>
       </div>
     </section>
 
     <section>
       <h2>更多组件 More components</h2>
-      <p class="sub">class 驱动组件的现场演示。DatePicker / Combobox / RichEditor 等强 React 逻辑组件请在 Storybook 体验(<code>npm run storybook</code>)。</p>
+      <p class="sub">class 驱动组件的现场演示。DatePicker / Combobox / RichEditor 等强 React 逻辑组件请在 Storybook 体验(<code>npm run storybook</code>)。下方静态展开的菜单只展示样式，右键菜单等交互请在 Storybook 里看。</p>
       <div class="demo">
         <div class="lab">Textarea · Slider</div>
         <div class="grid2">
@@ -233,6 +353,10 @@
             <div class="menu" id="menu"><button class="menu-item">编辑</button><button class="menu-item">复制</button><div class="menu-sep"></div><button class="menu-item danger">删除</button></div></div>
           <div class="popover-wrap"><button class="btn btn-secondary" id="popBtn">Popover</button>
             <div class="popover start" id="pop"><b style="color:var(--text-strong)">提示</b><div style="margin-top:4px">浮层内容,点击外部关闭。</div></div></div>
+        </div>
+        <div class="lab">菜单（静态展开）</div>
+        <div class="menu-demo">
+          <div class="menu-wrap"><div role="menu" class="menu open"><button role="menuitem" class="menu-item"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>编辑</button><button role="menuitem" aria-current="true" class="menu-item is-selected"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M6 3.5H3.5v9h9V10 M9.5 3.5H13V7 M13 3.5l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>复制链接</button><button role="menuitem" class="menu-item"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>新建副本</button><div class="menu-sep"></div><button role="menuitem" class="menu-item danger"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>删除</button></div></div>
         </div>
 
         <div class="lab">DataTable — 点表头排序 + 搜索</div>
@@ -283,14 +407,17 @@
 
 <script>
   var root=document.documentElement;
-  document.querySelectorAll('#themeSeg button').forEach(function(b){
-    b.addEventListener('click',function(){
-      root.setAttribute('data-theme',b.dataset.theme);
-      document.querySelectorAll('#themeSeg button').forEach(function(x){x.classList.remove('active');});
-      b.classList.add('active');
+  function applyTheme(name){
+    root.setAttribute('data-theme',name);
+    document.querySelectorAll('#themeSeg .segmented-item').forEach(function(b){
+      var on=b.dataset.setTheme===name;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
     });
+  }
+  document.querySelectorAll('#themeSeg .segmented-item').forEach(function(b){
+    b.addEventListener('click',function(){applyTheme(b.dataset.setTheme);});
   });
-  document.querySelectorAll('.tab').forEach(function(t){
+  document.querySelectorAll('.tab[data-tab]').forEach(function(t){
     function activate(){
       t.parentElement.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');});
       t.classList.add('active');t.setAttribute('aria-selected','true');
@@ -369,10 +496,10 @@
     box.addEventListener('scroll',render);render();
   })();
   // CommandPalette (⌘K)
-  var CMDS=[{label:'切换到暗色主题',k:'⌘D',run:function(){root.setAttribute('data-theme','dark');document.getElementById('thi').textContent='🌙';}},
-    {label:'切换到浅色主题',k:'⌘L',run:function(){root.setAttribute('data-theme','light');document.getElementById('thi').textContent='☀️';}},
-    {label:'切换到 Pink 主题',run:function(){root.setAttribute('data-theme','pink');}},
-    {label:'切换到 Neutral 主题',run:function(){root.setAttribute('data-theme','neutral');}},
+  var CMDS=[{label:'切换到暗色主题',k:'⌘D',run:function(){applyTheme('dark');}},
+    {label:'切换到浅色主题',k:'⌘L',run:function(){applyTheme('light');}},
+    {label:'切换到 Pink 主题',run:function(){applyTheme('pink');}},
+    {label:'切换到 Neutral 主题',run:function(){applyTheme('neutral');}},
     {label:'触发 Toast',run:function(){toast('命令已执行');}}];
   var cmdkActive=0;
   function drawCmdk(q){var list=document.getElementById('cmdkList');var f=CMDS.filter(function(c){return !q||c.label.toLowerCase().includes(q.toLowerCase());});

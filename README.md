@@ -203,4 +203,4 @@ npm run build-storybook  # 构建静态站
 
 ---
 
-_Nimbus DS v1.0 · 单一来源 token + 组件样式库 + React 封装 + 文档 + 示例。_
+_Nimbus DS v1.5 · 单一来源 token + 组件样式库 + React 封装 + 文档 + 示例。_

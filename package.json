@@ -1,6 +1,6 @@
 {
   "name": "nimbus-ds",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Nimbus Design System — token-driven CSS + React components with 4 themes (Stripe / Dark / Pink / Neutral).",
   "type": "module",
   "sideEffects": [

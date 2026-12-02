@@ -4,6 +4,8 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12
+
 ### Changed
 - **Themes**: `dark`, `pink` and `neutral` have new palettes; new primary colors are `#4c7df5` (`dark`), `#e0528c` (`pink`) and `#2f6beb` (`neutral`).
 - **Chart palette**: `:root` `--chart-1…--chart-4` have new values.
@@ -12,6 +14,9 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`nimbus.css` uses tokens** for the previously hardcoded overlay scrim (`--scrim`), focus rings (`--shadow-focus` / `--shadow-focus-sm`), pill radius (`--radius-full`) and button line height (`--lh-none`). The small radius of inline code, the code-block copy button and command-palette shortcut keys is unified from 5px/4px to `--radius-xs`.
 - **`Menu`** attaches its document `click` / `keydown` listeners only while open (previously on mount, open or not).
 - **Types**: `TabItem.content`, `TabsProps.items`, `MenuProps.trigger`, `MenuProps.items`, `MenuItemDef.label` and `SelectProps.options` are optional; `MenuItemDef` gains `separator`; `Select` is generic (`Select<V = string>`, `SelectProps<V>`) so `value` / `onChange` follow the option value type.
+- **`tokens.json`** `version` is now `1.1.0`.
+- **`examples/chat.html`** links `tokens/tokens.css` instead of defining its own variables; the light/dark toggle uses `data-theme`, and dark mode uses the **Dark** theme palette.
+- **`docs/index.html`** demos the variants and components added in 1.5; the top-bar theme switcher uses `.segmented`.
 
 ### Added
 - **`IconButton`** — icon-only button: `size` xs/sm/md/lg, `variant` ghost/outline/primary, `shape` square/circle, `active` (`aria-pressed`); `label` is used as both `aria-label` and `title`.
