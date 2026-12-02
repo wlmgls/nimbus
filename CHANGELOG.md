@@ -4,6 +4,8 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12
+
 ### Added
 - **`Button`**, **`IconButton`**, **`Input`** and **`Textarea`** forward `ref` to the native `<button>` / `<button>` / `<input>` / `<textarea>` (not the `.field` wrapper); types are `ForwardRefExoticComponent<Props & RefAttributes<…>>`.
 - **`Input`**: `leading` slot — an icon inside the field before the text (`.input-affix` / `.input-affix-sm` / `.input-leading`, `aria-hidden`).
@@ -25,6 +27,13 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ### Fixed
 - **`Button`** defaults to `type="button"` (previously no `type`, so it submitted a surrounding `<form>`); pass `type="submit"` to submit. **`Menu`** items render `type="button"` for the same reason.
 - **`Input`** and **`Textarea`**: the label no longer has a trailing space when not required (the space now sits only before the `*`), and `required` is passed to the native `<input>` / `<textarea>`.
+
+### Migration
+- **`Button` in forms**: a Button that relied on the browser default to submit its `<form>` now renders `type="button"`; add `type="submit"` explicitly.
+- **`Input` / `Textarea` with `required`**: the native element now carries `required`, so the browser's form validation runs — an empty value blocks `<form>` submission and shows the browser's prompt. If you do not want native validation, add `noValidate` to the `<form>`, or drop `required` and validate yourself.
+- **`aria-invalid`**: `Input` / `Textarea` no longer render `aria-invalid="false"`; styles or tests that depend on it must change (e.g. match `:not([aria-invalid="true"])`).
+- **`Alert` body**: `title` and children now sit in `div.alert-body`; selectors that relied on the body being a bare `div` (e.g. `.alert > div:not(.alert-action)`) must change — target `.alert-body`.
+- **Pill tabs in `.tabs-bar`**: the pill tablist no longer fills the row; layouts that relied on that to push `trailing` to the right edge should give the trailing element `margin-left: auto`.
 
 ## [1.5.0] — 2026-12
 
