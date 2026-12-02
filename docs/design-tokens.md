@@ -6,9 +6,10 @@
 |----------|-------|----------|
 | Color (per theme) | `[data-theme]` | `--bg`, `--text-strong`, `--primary`, `--success`, `*-soft` |
 | State & surfaces (per theme) | `[data-theme]` | `--status-*`, `--divider`, `--bg-hover`, `--bg-selected`, `--bg-inset`, `--seg-on`, `--text-prose`, `--timeline-tick`, `--send-disabled` |
-| Typography | `:root` | `--font-sans/mono`, `--fs-xs…2xl`, `--fw-*`, `--lh-*` |
+| Typography | `:root` | `--font-sans/mono`, `--fs-2xs`, `--fs-xs…2xl`, `--fw-*`, `--lh-none`, `--lh-*` |
 | Spacing | `:root` | `--sp-1 … --sp-12` (4pt grid) |
-| Radius / Shadow (per theme) | `[data-theme]` | `--radius(-lg/-xl)`, `--shadow-card/pop/input/seg/composer` |
+| Radius / Shadow (per theme) | `[data-theme]` | `--radius-xs`, `--radius(-lg/-xl)`, `--radius-full`, `--shadow-card/pop/input/seg/composer`, `--shadow-focus(-sm)` (focus rings) |
+| Overlay | `:root` | `--scrim` |
 | Motion | `:root` | `--ease`, `--dur` |
 | Layout | `:root` | `--bp-*`, `--container-*`, `--z-*` |
 | Icon | `:root` | `--icon-sm/md/lg` |

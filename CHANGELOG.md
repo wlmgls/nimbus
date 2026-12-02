@@ -8,11 +8,16 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **Themes**: `dark`, `pink` and `neutral` have new palettes; new primary colors are `#4c7df5` (`dark`), `#e0528c` (`pink`) and `#2f6beb` (`neutral`).
 - **Chart palette**: `:root` `--chart-1…--chart-4` have new values.
 - The `dark` theme is now called **Dark** throughout the docs.
+- **`nimbus.css` uses tokens** for the previously hardcoded overlay scrim (`--scrim`), focus rings (`--shadow-focus` / `--shadow-focus-sm`), pill radius (`--radius-full`) and button line height (`--lh-none`). The small radius of inline code, the code-block copy button and command-palette shortcut keys is unified from 5px/4px to `--radius-xs`.
 
 ### Added
 - **State & surface tokens** (all four themes): `--shadow-seg`, `--shadow-composer`, `--status-running`, `--status-unread`, `--status-attention`, `--status-attention-halo`, `--status-error`, `--status-paused`, `--status-done`, `--status-done-halo`, `--divider`, `--bg-hover`, `--bg-selected`, `--text-prose`, `--bg-inset`, `--seg-on`, `--timeline-tick`, `--send-disabled`.
 - **Chart ink tokens**: `--chart-ink-1…--chart-ink-4` in `:root`.
 - **Dark chart overrides**: the `dark` theme defines its own `--chart-1…--chart-4` and `--chart-ink-1…--chart-ink-4`.
+- **Overlay, focus, radius & type tokens**: `--scrim` and `--fs-2xs` (11px) and `--lh-none` (1) in `:root`; `--shadow-focus`, `--shadow-focus-sm`, `--radius-xs` (4px; `pink` 6px) and `--radius-full` (999px) in all four themes. `tokens.json` gains the matching keys plus the `btnSecondaryBg`, `btnSecondaryBorder` and `*Soft` colors that `tokens.css` already had.
+
+### Fixed
+- **`setTheme`** now accepts all four themes (`light`, `dark`, `pink`, `neutral`); any other name still falls back to `light`.
 
 ## [1.4.0] — 2026-07
 
