@@ -5,13 +5,14 @@
 | Category | Where | Examples |
 |----------|-------|----------|
 | Color (per theme) | `[data-theme]` | `--bg`, `--text-strong`, `--primary`, `--success`, `*-soft` |
+| State & surfaces (per theme) | `[data-theme]` | `--status-*`, `--divider`, `--bg-hover`, `--bg-selected`, `--bg-inset`, `--seg-on`, `--text-prose`, `--timeline-tick`, `--send-disabled` |
 | Typography | `:root` | `--font-sans/mono`, `--fs-xs…2xl`, `--fw-*`, `--lh-*` |
 | Spacing | `:root` | `--sp-1 … --sp-12` (4pt grid) |
-| Radius / Shadow (per theme) | `[data-theme]` | `--radius(-lg/-xl)`, `--shadow-card/pop/input` |
+| Radius / Shadow (per theme) | `[data-theme]` | `--radius(-lg/-xl)`, `--shadow-card/pop/input/seg/composer` |
 | Motion | `:root` | `--ease`, `--dur` |
 | Layout | `:root` | `--bp-*`, `--container-*`, `--z-*` |
 | Icon | `:root` | `--icon-sm/md/lg` |
-| Data-viz | `:root` | `--chart-1 … --chart-8` |
+| Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
 
 Source of truth: `tokens/tokens.css` (consumed by CSS) mirrored in `tokens/tokens.json` (machine-readable). Keep them in sync.
 
@@ -45,12 +46,8 @@ Components keep using `--primary`; only the semantic layer references primitives
 
 > Colors, spacing, radius, and shadows map cleanly to Figma variables. Gradients (`primaryGradient`) and shadow strings are stored as raw values Figma reads as strings.
 
-## Contrast (verified)
+## Contrast
 
-Checked across all four themes:
-
-- **Reading text passes AA (≥ 4.5:1)** — body (`--text`), headings (`--text-strong`), secondary (`--muted`) on all surfaces.
-- **Status labels pass AA** — badge/alert text uses dedicated darker `--{tone}-text` tokens (not the vivid `--{tone}` fill color), so success/warning/danger/info labels on their soft tints all measure ≥ 4.9:1. The vivid `--{tone}` is reserved for fills, dots, and borders.
-- **Colored primary buttons**: white-on-`--primary` meets AA in `light` (4.7) and `neutral` (17.7); in `dark` (3.9) and `pink` (3.6) it clears the **WCAG 1.4.11 non-text UI threshold (≥ 3:1)** but is just under the 4.5 text bar — an intentional brand trade-off. For strict AA text on primary actions, use the `neutral` or `light` theme, or darken the theme's `--primary`.
+Text contrast is checked against WCAG AA for normal text (4.5:1); see the README paragraph starting「文字对比度按 WCAG AA 普通字号 4.5:1 核算」for results and the combinations that fall below it.
 
 Re-run the contrast check after changing any color token (see `CONTRIBUTING.md`). A reference audit script is kept with the project.

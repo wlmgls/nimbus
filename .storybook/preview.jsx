@@ -12,7 +12,7 @@ export const globalTypes = {
       dynamicTitle: true,
       items: [
         { value: "light", title: "Stripe (light)" },
-        { value: "dark", title: "Notion (dark)" },
+        { value: "dark", title: "Dark" },
         { value: "pink", title: "Pink" },
         { value: "neutral", title: "Neutral" },
       ],

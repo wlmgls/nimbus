@@ -1,6 +1,6 @@
 # Nimbus Design System
 
-一套多主题设计系统,内置 4 套配色:**Stripe**(紫渐变亮) · **Notion**(暖灰暗) · **Pink**(粉嫩) · **Neutral**(极简白)。单一来源的 token 驱动一份组件样式库和一套 React 组件,任何页面引入即用,切换主题只需改 `data-theme` 一个属性。
+一套多主题设计系统,内置 4 套配色:**Stripe**(紫渐变亮) · **Dark**(暖灰暗) · **Pink**(粉嫩) · **Neutral**(暖灰浅色)。单一来源的 token 驱动一份组件样式库和一套 React 组件,任何页面引入即用,切换主题只需改 `data-theme` 一个属性。
 
 ---
 
@@ -74,7 +74,7 @@ export default function App() {
 
 ### 切换主题
 
-主题由 `<html data-theme="...">` 控制,可选值:`light`(Stripe)、`dark`(Notion)、`pink`、`neutral`。JS 端:
+主题由 `<html data-theme="...">` 控制,可选值:`light`(Stripe)、`dark`(暖灰暗)、`pink`、`neutral`。JS 端:
 
 ```js
 import { setTheme, toggleTheme } from "nimbus/react";
@@ -105,15 +105,21 @@ npm run build-storybook  # 构建静态站
 
 ## Token 速查
 
-| 类别 | 关键变量 | 浅色(Stripe) | 暗色(Notion) |
+| 类别 | 关键变量 | 浅色(Stripe) | 暗色(dark) |
 |------|----------|--------------|--------------|
-| 主色 | `--primary` | `#635bff`(渐变) | `#2f80ed` |
-| 背景 | `--bg` / `--bg-elev` | `#f6f9fc` / `#fff` | `#191919` / `#232323` |
-| 文字 | `--text-strong` / `--text` | `#0a2540` / `#3c4a5e` | `#e9e9e7` / `#c5c4c0` |
-| 边框 | `--border` | `#e6ebf1` | `#333333` |
+| 主色 | `--primary` | `#635bff`(渐变) | `#4c7df5` |
+| 背景 | `--bg` / `--bg-elev` | `#f6f9fc` / `#fff` | `#1e1e1d` / `#1e1e1d` |
+| 文字 | `--text-strong` / `--text` | `#0a2540` / `#3c4a5e` | `#ececea` / `#c9c9c4` |
+| 边框 | `--border` | `#e6ebf1` | `#2e2e2c` |
 | 圆角 | `--radius` / `--radius-lg` | `8 / 12px` | `6 / 8px` |
 | 阴影 | `--shadow-card` | 柔和多层 | 无(靠边框) |
 | 语义 | `--success/warning/danger/info` | — | — |
+| 状态 | `--status-running/unread/attention/attention-halo/error/paused/done` | `var(--primary)` / `#0f9d8a` / `#c98a1b` / `#f6e7cc` / `#d93b3b` / `#8a8a83` / `#2e9e5b` | `var(--primary)` / `#2cc4ae` / `#d9a03a` / `#3a2f1c` / `#f07068` / `#85857e` / `#3fb871` |
+| 状态光晕 / 分隔 / 行态 | `--status-done-halo` / `--divider` / `--bg-hover` / `--bg-selected` | `#d7eedf` / `#ededea` / `#f4f4f2` / `#f0f0ee` | `#1f3a2a` / `#2a2a28` / `#262624` / `#2a2a28` |
+| 助手正文 / 卡内嵌底 / 分段选中项 | `--text-prose` / `--bg-inset` / `--seg-on` | `#3c4a5e` / `#eef3f8` / `#ffffff` | `#d6d6d1` / `#2a2a28` / `#3a3a38` |
+| 对话时间线刻度 | `--timeline-tick` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
+| 发送键不可用底色 | `--send-disabled` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
+| 分段选中项投影 / 输入框投影 | `--shadow-seg` / `--shadow-composer` | 同 `--shadow-card` / 同 `--shadow-input` | `0 1px 2px rgba(0,0,0,.4)` / `0 8px 28px rgba(0,0,0,.45)` |
 | 布局 | `--bp-*` 断点 · `--container-*` 容器宽 · `--z-*` 层级 | 主题无关(全局) | 同左 |
 
 完整定义见 `tokens/tokens.json` 与 `tokens/tokens.css`。
@@ -154,7 +160,27 @@ npm run build-storybook  # 构建静态站
 | RichEditor | `.editor` | `<RichEditor>` | 富文本编辑器(工具栏) |
 | Prose | `.prose` | — | Markdown / 富文本 / 多媒体排版 |
 
-完整 API 见 [`docs/components.md`](docs/components.md);token 与 Figma 同步见 [`docs/design-tokens.md`](docs/design-tokens.md)。所有交互组件均带可见焦点环、键盘操作,Modal/Drawer 有焦点陷阱,动画尊重 `prefers-reduced-motion`。四主题文字对比度经 WCAG AA 核验。
+完整 API 见 [`docs/components.md`](docs/components.md);token 与 Figma 同步见 [`docs/design-tokens.md`](docs/design-tokens.md)。所有交互组件均带可见焦点环、键盘操作,Modal/Drawer 有焦点陷阱,动画尊重 `prefers-reduced-motion`。
+
+文字对比度按 WCAG AA 普通字号 4.5:1 核算:`--text-strong` / `--text` 在四个主题的 `--bg` / `--bg-subtle` / `--bg-elev` / `--bg-muted` 上均达标。低于 4.5 的组合如下(`--subtle` 用于占位与禁用态,不计入):
+
+| 主题 | 组合 | 对比度 |
+|------|------|--------|
+| `light` | `--muted` / `--bg-subtle`、`--muted` / `--bg-muted` | 4.28 |
+| `light` | `--primary` / `--bg` | 4.45 |
+| `light` | `--primary` / `--bg-subtle`、`--primary` / `--bg-muted` | 4.21 |
+| `neutral` | `--muted` / `--bg-muted` | 3.99 |
+| `neutral` | `--primary` / `--bg-subtle` | 4.24 |
+| `neutral` | `--primary` / `--bg-muted` | 3.69 |
+| `neutral` | `--primary-soft-text` / `--primary-soft` | 4.27 |
+| `dark` | `--primary` / `--bg`、`--primary` / `--bg-elev` | 4.42 |
+| `dark` | `--primary` / `--bg-muted` | 3.70 |
+| `dark` | `--on-primary` / `--primary` | 3.78 |
+| `pink` | `--muted` / `--bg-muted` | 3.99 |
+| `pink` | `--primary` / `--bg`、`--primary` / `--bg-elev` | 3.65 |
+| `pink` | `--primary` / `--bg-subtle` | 3.26 |
+| `pink` | `--primary` / `--bg-muted` | 2.74 |
+| `pink` | `--on-primary` / `--primary` | 3.65 |
 
 ---
 
@@ -163,9 +189,9 @@ npm run build-storybook  # 构建静态站
 | `data-theme` | 气质 | 主色 | 圆角 | 阴影 |
 |--------------|------|------|------|------|
 | `light` (Stripe) | 紫渐变、精致、温暖 | `#635bff` 渐变 | 8–16px | 柔和多层 |
-| `dark` (Notion) | 暖灰、低对比、朴素 | `#2f80ed` 纯色 | 6–8px | 几乎无 |
-| `pink` | 粉嫩、柔和、可爱 | `#e84a8a` 玫红渐变 | 10–20px | 粉调柔和 |
-| `neutral` | 中性、极简、克制 | `#18181b` 近黑 | 6–12px | 极轻 |
+| `dark` | 暖灰、低对比、朴素 | `#4c7df5` 纯色 | 6–8px | 几乎无 |
+| `pink` | 粉嫩、柔和、可爱 | `#e0528c` 玫红渐变 | 10–20px | 粉调柔和 |
+| `neutral` | 暖灰画布、极简、克制 | `#2f6beb` 蓝 | 6–12px | 极轻 |
 
 ---
 

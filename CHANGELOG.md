@@ -2,6 +2,18 @@
 
 All notable changes to the Nimbus Design System. Follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **Themes**: `dark`, `pink` and `neutral` have new palettes; new primary colors are `#4c7df5` (`dark`), `#e0528c` (`pink`) and `#2f6beb` (`neutral`).
+- **Chart palette**: `:root` `--chart-1…--chart-4` have new values.
+- The `dark` theme is now called **Dark** throughout the docs.
+
+### Added
+- **State & surface tokens** (all four themes): `--shadow-seg`, `--shadow-composer`, `--status-running`, `--status-unread`, `--status-attention`, `--status-attention-halo`, `--status-error`, `--status-paused`, `--status-done`, `--status-done-halo`, `--divider`, `--bg-hover`, `--bg-selected`, `--text-prose`, `--bg-inset`, `--seg-on`, `--timeline-tick`, `--send-disabled`.
+- **Chart ink tokens**: `--chart-ink-1…--chart-ink-4` in `:root`.
+- **Dark chart overrides**: the `dark` theme defines its own `--chart-1…--chart-4` and `--chart-ink-1…--chart-ink-4`.
+
 ## [1.4.0] — 2026-07
 
 ### Changed
