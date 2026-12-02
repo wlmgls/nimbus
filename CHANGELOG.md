@@ -14,6 +14,14 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **Types**: `TabItem.content`, `TabsProps.items`, `MenuProps.trigger`, `MenuProps.items`, `MenuItemDef.label` and `SelectProps.options` are optional; `MenuItemDef` gains `separator`; `Select` is generic (`Select<V = string>`, `SelectProps<V>`) so `value` / `onChange` follow the option value type.
 
 ### Added
+- **`IconButton`** — icon-only button: `size` xs/sm/md/lg, `variant` ghost/outline/primary, `shape` square/circle, `active` (`aria-pressed`); `label` is used as both `aria-label` and `title`.
+- **`ListItem`** and **`SectionLabel`** — list row with `leading` / `description` / `trailing` slots, hover `actions` sharing the trailing cell (no width jump), `selected`, `disabled`, whole-row `onClick`; section heading with `count` and hover `actions`.
+- **`StatusDot`** — seven statuses (running / unread / attention / error / paused / done / neutral), `variant` solid/ring/spin, `size` sm/md/lg, `halo`.
+- **`Hint`** — small explanatory line with `icon` and `tone`; `.field label small` styles secondary text in field labels.
+- **`Chip`** — clickable (`onClick`) and removable (`onRemove`) chip with `tone`, `selected`, `disabled`, `size="sm"`.
+- **`SegmentedControl`** — controlled (`value`) or uncontrolled (`defaultValue`) segmented choice, `size` sm/md, `block`, `iconOnly`.
+- **Status dot size tokens** in `:root`: `--dot-sm/md/lg` (6 / 8 / 10px); `tokens.json` gains `global.dotSize`.
+- **`--status-error-halo`** in all four themes (`statusErrorHalo` in `tokens.json`).
 - **Control height & dialog width tokens** in `:root`: `--control-sm/md/lg` (28 / 36 / 44px, shared by buttons, inputs and selects) and `--modal-sm/md/lg` (360 / 420 / 600px); `tokens.json` gains `global.layout.control` and `global.layout.modal`.
 - **Component variants**: `Card variant="flat"`; `Badge` `tone="info"`, `shape="rect"`, `size="sm"`, `icon`; `Alert` `size="sm"`, `icon` (node or `false`), `action`; `Table` / `DataTable` `variant="plain"`; `Modal` `size="sm|lg"`; `Input` `size="sm"`; `Checkbox` / `Radio` `variant="button|card"` and `description`.
 - **`RadioGroup`** — controlled (`value`) or uncontrolled (`defaultValue`) radio set with string or `{value, label, description?, disabled?}` options and default / button / card layouts.

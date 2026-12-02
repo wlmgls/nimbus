@@ -181,6 +181,43 @@ export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: Ic
 export type IconName = "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external";
 export const Icon: React.FC<IconProps>;
 
+export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  size?: "xs" | "sm" | "md" | "lg"; variant?: "ghost" | "outline" | "primary"; shape?: "square" | "circle"; active?: boolean; label?: string;
+}
+export const IconButton: React.FC<IconButtonProps>;
+
+export interface ListItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"> {
+  leading?: React.ReactNode; description?: React.ReactNode; trailing?: React.ReactNode; actions?: React.ReactNode;
+  selected?: boolean; disabled?: boolean;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+}
+export const ListItem: React.FC<ListItemProps>;
+export interface SectionLabelProps extends React.HTMLAttributes<HTMLDivElement> { count?: React.ReactNode; actions?: React.ReactNode; }
+export const SectionLabel: React.FC<SectionLabelProps>;
+
+export type DotStatus = "running" | "unread" | "attention" | "error" | "paused" | "done" | "neutral";
+export interface StatusDotProps extends React.HTMLAttributes<HTMLSpanElement> {
+  status?: DotStatus; variant?: "solid" | "ring" | "spin"; size?: "sm" | "md" | "lg"; halo?: boolean; label?: string;
+}
+export const StatusDot: React.FC<StatusDotProps>;
+
+export interface HintProps extends React.HTMLAttributes<HTMLParagraphElement> { icon?: React.ReactNode; tone?: "default" | "warning" | "danger" | "success"; }
+export const Hint: React.FC<HintProps>;
+
+export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "onClick"> {
+  icon?: React.ReactNode; tone?: "primary" | "success" | "warning" | "danger" | "info"; selected?: boolean;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void; onRemove?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  removeLabel?: string; disabled?: boolean; size?: "sm" | "md";
+}
+export const Chip: React.FC<ChipProps>;
+
+export interface SegmentedOption<V = string> { value: V; label: string; icon?: React.ReactNode; disabled?: boolean; }
+export interface SegmentedControlProps<V = string> {
+  options?: SegmentedOption<V>[]; value?: V; defaultValue?: V; onChange?: (value: V) => void;
+  size?: "sm" | "md"; block?: boolean; iconOnly?: boolean; label?: string; className?: string;
+}
+export function SegmentedControl<V = string>(props: SegmentedControlProps<V>): React.ReactElement;
+
 // theme helpers
 export function setTheme(name: ThemeName): void;
 export function getTheme(): ThemeName;

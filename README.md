@@ -115,13 +115,13 @@ npm run build-storybook  # 构建静态站
 | 阴影 | `--shadow-card` | 柔和多层 | 无(靠边框) |
 | 语义 | `--success/warning/danger/info` | — | — |
 | 状态 | `--status-running/unread/attention/attention-halo/error/paused/done` | `var(--primary)` / `#0f9d8a` / `#c98a1b` / `#f6e7cc` / `#d93b3b` / `#8a8a83` / `#2e9e5b` | `var(--primary)` / `#2cc4ae` / `#d9a03a` / `#3a2f1c` / `#f07068` / `#85857e` / `#3fb871` |
-| 状态光晕 / 分隔 / 行态 | `--status-done-halo` / `--divider` / `--bg-hover` / `--bg-selected` | `#d7eedf` / `#ededea` / `#f4f4f2` / `#f0f0ee` | `#1f3a2a` / `#2a2a28` / `#262624` / `#2a2a28` |
+| 状态光晕 / 分隔 / 行态 | `--status-done-halo` / `--status-error-halo` / `--divider` / `--bg-hover` / `--bg-selected` | `#d7eedf` / `#f6d5d5` / `#ededea` / `#f4f4f2` / `#f0f0ee` | `#1f3a2a` / `#3d2020` / `#2a2a28` / `#262624` / `#2a2a28` |
 | 助手正文 / 卡内嵌底 / 分段选中项 | `--text-prose` / `--bg-inset` / `--seg-on` | `#3c4a5e` / `#eef3f8` / `#ffffff` | `#d6d6d1` / `#2a2a28` / `#3a3a38` |
 | 对话时间线刻度 | `--timeline-tick` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
 | 发送键不可用底色 | `--send-disabled` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
 | 分段选中项投影 / 输入框投影 | `--shadow-seg` / `--shadow-composer` | 同 `--shadow-card` / 同 `--shadow-input` | `0 1px 2px rgba(0,0,0,.4)` / `0 8px 28px rgba(0,0,0,.45)` |
 | 遮罩 / 焦点环 / 小圆角 / 整圆角 / 小字号 / 紧行高 | `--scrim` / `--shadow-focus` / `--shadow-focus-sm` / `--radius-xs` / `--radius-full` / `--fs-2xs` / `--lh-none` | `rgba(5,5,12,.55)` / `0 0 0 3px var(--ring)` / `0 0 0 2px var(--ring)` / `4px` / `999px` / `11px` / `1` | 同左(`--radius-xs` 在 pink 为 `6px`;`--scrim`、`--fs-2xs`、`--lh-none` 为全局) |
-| 布局 | `--bp-*` 断点 · `--container-*` 容器宽 · `--z-*` 层级 · `--control-sm/md/lg` 控件高(按钮、输入框、选择器) · `--modal-sm/md/lg` 对话框宽 | 主题无关(全局) | 同左 |
+| 布局 | `--bp-*` 断点 · `--container-*` 容器宽 · `--z-*` 层级 · `--control-sm/md/lg` 控件高(按钮、输入框、选择器) · `--modal-sm/md/lg` 对话框宽 · `--dot-sm/md/lg` 状态点尺寸 | 主题无关(全局) | 同左 |
 
 完整定义见 `tokens/tokens.json` 与 `tokens/tokens.css`。
 
@@ -160,6 +160,13 @@ npm run build-storybook  # 构建静态站
 | VirtualList | `.vlist` | `<VirtualList>` | 长列表虚拟滚动(万级) |
 | RichEditor | `.editor` | `<RichEditor>` | 富文本编辑器(工具栏) |
 | Prose | `.prose` | — | Markdown / 富文本 / 多媒体排版 |
+| IconButton | `.icon-btn .icon-btn-*` | `<IconButton>` | 纯图标按钮 · xs/sm/md/lg · ghost / outline / primary · 方 / 圆 · active(aria-pressed) |
+| ListItem | `.list-item` | `<ListItem>` | 列表行:前后插槽、副文本、悬停操作区、选中 / 禁用,整行可点 |
+| SectionLabel | `.section-label` | `<SectionLabel>` | 列表分组标题,计数 + 悬停操作区 |
+| StatusDot | `.status-dot .status-dot-*` | `<StatusDot>` | 七种状态 · 实心 / 空心 / 转圈 · sm/md/lg · 光晕 |
+| Hint | `.hint .hint-*` | `<Hint>` | 小号说明行,图标 + default / warning / danger / success |
+| Chip | `.chip .chip-*` | `<Chip>` | 可点 / 可移除 · tone · selected · sm/md |
+| SegmentedControl | `.segmented` | `<SegmentedControl>` | 分段单选,受控 / 非受控 · sm/md · block · iconOnly |
 
 完整 API 见 [`docs/components.md`](docs/components.md);token 与 Figma 同步见 [`docs/design-tokens.md`](docs/design-tokens.md)。所有交互组件均带可见焦点环、键盘操作,Modal/Drawer 有焦点陷阱,动画尊重 `prefers-reduced-motion`。
 

@@ -33,7 +33,7 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start;}
   .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--sp-3);}
   .sw{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-  .sw .chip{height:46px;} .sw .m{padding:6px 10px;font-size:var(--fs-xs);} .sw .m b{display:block;color:var(--text-strong);}
+  .sw .sw-color{height:46px;} .sw .m{padding:6px 10px;font-size:var(--fs-xs);} .sw .m b{display:block;color:var(--text-strong);}
   .sw .m span{color:var(--subtle);font-family:var(--font-mono);}
 </style>
 </head>
@@ -58,12 +58,12 @@
       <h2>调色板 Palette</h2>
       <p class="sub">当前主题取值，切换时整页换肤。</p>
       <div class="demo"><div class="swatches">
-        <div class="sw"><div class="chip" style="background:var(--primary)"></div><div class="m"><b>primary</b><span>主色</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--success)"></div><div class="m"><b>success</b><span>成功</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--warning)"></div><div class="m"><b>warning</b><span>警示</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--danger)"></div><div class="m"><b>danger</b><span>危险</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--text-strong)"></div><div class="m"><b>text</b><span>文字</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--border-strong)"></div><div class="m"><b>border</b><span>边框</span></div></div>
+        <div class="sw"><div class="sw-color" style="background:var(--primary)"></div><div class="m"><b>primary</b><span>主色</span></div></div>
+        <div class="sw"><div class="sw-color" style="background:var(--success)"></div><div class="m"><b>success</b><span>成功</span></div></div>
+        <div class="sw"><div class="sw-color" style="background:var(--warning)"></div><div class="m"><b>warning</b><span>警示</span></div></div>
+        <div class="sw"><div class="sw-color" style="background:var(--danger)"></div><div class="m"><b>danger</b><span>危险</span></div></div>
+        <div class="sw"><div class="sw-color" style="background:var(--text-strong)"></div><div class="m"><b>text</b><span>文字</span></div></div>
+        <div class="sw"><div class="sw-color" style="background:var(--border-strong)"></div><div class="m"><b>border</b><span>边框</span></div></div>
       </div></div>
     </section>
 

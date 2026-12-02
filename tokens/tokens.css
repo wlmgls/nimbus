@@ -33,6 +33,7 @@
 
   /* Icon sizes */
   --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px;
+  --dot-sm: 6px; --dot-md: 8px; --dot-lg: 10px;   /* 状态点尺寸 */
 
   /* Data-viz categorical palette (theme-agnostic, works on light & dark) */
   --chart-1: #2a78d6; --chart-2: #eb6834; --chart-3: #1baf7a; --chart-4: #eda100;
@@ -60,7 +61,7 @@
   --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
   --status-error: #d93b3b; --status-paused: #8a8a83; --status-done: #2e9e5b;
-  --divider: #ededea; --bg-hover: #f4f4f2; --bg-selected: #f0f0ee; --status-done-halo: #d7eedf;
+  --divider: #ededea; --bg-hover: #f4f4f2; --bg-selected: #f0f0ee; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
   --text-prose: #3c4a5e; --bg-inset: #eef3f8; --seg-on: #ffffff; --timeline-tick: #d8e0ea; --send-disabled: #d8e0ea;
 }
 
@@ -85,7 +86,7 @@
   --btn-secondary-bg: transparent; --btn-secondary-border: var(--border-strong);
   --status-running: var(--primary); --status-unread: #2cc4ae; --status-attention: #d9a03a; --status-attention-halo: #3a2f1c;
   --status-error: #f07068; --status-paused: #85857e; --status-done: #3fb871;
-  --divider: #2a2a28; --bg-hover: #262624; --bg-selected: #2a2a28; --status-done-halo: #1f3a2a;
+  --divider: #2a2a28; --bg-hover: #262624; --bg-selected: #2a2a28; --status-done-halo: #1f3a2a; --status-error-halo: #3d2020;
   --text-prose: #d6d6d1; --bg-inset: #2a2a28; --seg-on: #3a3a38; --timeline-tick: #3a3a38; --send-disabled: #3a3a38;
   /* 深色主题的图表分类色与图元墨色(设计稿 05 / 11) */
   --chart-1: #3987e5; --chart-2: #d95926; --chart-3: #199e70; --chart-4: #c98500;
@@ -112,7 +113,7 @@
   --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
   --status-running: var(--primary); --status-unread: #9b6bda; --status-attention: #e39a3b; --status-attention-halo: #fbe3cc;
   --status-error: #c42b3e; --status-paused: #9a7584; --status-done: #2e9e6b;
-  --divider: #f5e4eb; --bg-hover: #fdf0f5; --bg-selected: #fce8f0; --status-done-halo: #d7eedf;
+  --divider: #f5e4eb; --bg-hover: #fdf0f5; --bg-selected: #fce8f0; --status-done-halo: #d7eedf; --status-error-halo: #f6d3da;
   --text-prose: #4a2a38; --bg-inset: #fce8f0; --seg-on: #ffffff; --timeline-tick: #ebc8d6; --send-disabled: #ebc8d6;
 }
 
@@ -136,6 +137,6 @@
   --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
   --status-error: #d93b3b; --status-paused: #8a8a83; --status-done: #2e9e5b;
-  --divider: #ededea; --bg-hover: #f4f4f2; --bg-selected: #f0f0ee; --status-done-halo: #d7eedf;
+  --divider: #ededea; --bg-hover: #f4f4f2; --bg-selected: #f0f0ee; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
   --text-prose: #2a2a28; --bg-inset: #f2f2f0; --seg-on: #ffffff; --timeline-tick: #d6d6d2; --send-disabled: #d6d6d2;
 }

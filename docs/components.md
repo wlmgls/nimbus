@@ -35,6 +35,22 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **RadioGroup**: `options` are strings or `{value, label, description?, disabled?}`; controlled via `value` or uncontrolled via `defaultValue`; values compared with `===`, `onChange` gets the original value, the input submits `String(value)`. `name` is optional — omitted, a module-unique `nb-radio-N` is generated (not `useId`, so with SSR + hydration pass `name`). Layout: default stacks vertically, button wraps in a row, card is an auto-fit grid (`--grid-min`).
 - **A11y**: RadioGroup is `role="radiogroup"` (pass `aria-label`) over native radios, so arrow-key movement is native. Switch has `role="switch"`, `aria-checked`, keyboard Enter/Space, focus ring on track. Slider uses native range + `aria-valuenow/min/max`.
 
+### IconButton
+`<IconButton size variant shape active label type>` · classes `.icon-btn .icon-btn-{xs|sm|lg} .icon-btn-{outline|primary} .icon-btn-circle .icon-btn.active`
+- **V**: `size` xs (24px) / sm (`--control-sm`) / md (default, 32px) / lg (40px, `--radius-lg`), icon size `--icon-sm|md|lg`; `variant` ghost (default) / outline / primary; `shape` square (default) / circle. `children` is the icon. · **S**: default, hover, active (`active`: `.active`, kept on hover), disabled, focus-visible.
+- **A11y**: native `<button type="button">`; `label` becomes both `aria-label` and `title`, so always pass it. `active` renders `aria-pressed` only when passed (`true` / `false`), so a plain button has no `aria-pressed`.
+
+### SegmentedControl
+`<SegmentedControl options value defaultValue onChange size block iconOnly label className>` · classes `.segmented .segmented-sm .segmented-block .segmented-icon-only .segmented-item .segmented-item.active .segmented-ic`
+- **V**: `size` md (default, outer height `--control-md`) / sm (`.segmented-sm`, outer height `--control-sm`); `block` stretches to full width with equal segments; `iconOnly` hides the labels. Options are `{value, label, icon?, disabled?}` (`label` is a string); `icon` renders in `.segmented-ic` (`aria-hidden`). · **S**: default, hover, selected (`.active`), disabled, focus-visible (also on the selected segment).
+- **Selection**: controlled via `value`, uncontrolled via `defaultValue`; with neither nothing is selected. Values are compared with `===`; `onChange` gets the option's original value (a number stays a number) and is not called for a disabled segment or the current one.
+- **A11y**: `role="group"` with `aria-label={label}`; each segment is a native `<button>` with `aria-pressed`. With `iconOnly` each button gets its label as `aria-label` and `title`.
+
+### Chip
+`<Chip icon tone selected onClick onRemove removeLabel disabled size>` · classes `.chip .chip-sm .chip-{primary|success|warning|danger|info} .chip.is-selected .chip.is-clickable .chip.is-disabled .chip-main .chip-ic .chip-label .chip-remove`
+- **V**: `size` md (default, `--control-sm` high) / sm (24px); `tone` primary / success / warning / danger / info (soft fill, no border); `icon` renders in `.chip-ic` (`aria-hidden`); the label ellipsizes. With `onClick` the body (`.chip-main`) is a button and the chip gets `.is-clickable`; with `onRemove` a `.chip-remove` button with a close icon follows the body. · **S**: default, hover (clickable chips without tone / selection), selected (`.is-selected`), disabled (`.is-disabled`, body and remove button both disabled), focus-visible on body and remove button.
+- **A11y**: body and remove button are sibling native `<button>`s (no nesting); `selected` renders `aria-pressed` on the body only when passed; the remove button is labelled `removeLabel` (default 移除).
+
 ## Display
 
 ### Badge / Avatar / Table / Pagination
@@ -68,6 +84,16 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 `<Icon name size>` · class `.icon .icon-{sm|lg}` · sizes from `--icon-sm|md|lg`
 - Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external. `aria-hidden` by default.
 
+### StatusDot
+`<StatusDot status variant size halo label>` · classes `.status-dot .status-dot-{running|unread|attention|error|paused|done|neutral} .status-dot-{md|lg} .status-dot-ring .status-dot-spin .status-dot-halo`
+- **V**: `status` running / unread / attention / error / paused / done / neutral (default, `--subtle`), colors from `--status-*`; `variant` solid (default) / ring (outlined) / spin (rotating arc, `.status-dot-track` + `.status-dot-arc` svg). `size` sm (default, `--dot-sm`) / md / lg applies to solid only: ring is always `--dot-lg`, spin always `--icon-sm`. `halo` adds a 3px ring of `--status-done-halo` / `--status-attention-halo` / `--status-error-halo` for done / attention / error only, and never for spin.
+- **A11y**: with `label` the dot is `role="img"` + `aria-label`; without it, `aria-hidden="true"`. The spin animation stops under `prefers-reduced-motion`.
+
+### Hint
+`<Hint icon tone>` · classes `.hint .hint-{warning|danger|success} .hint-ic .hint-text`
+- **V**: `tone` default (`--subtle`) / warning / danger / success; `icon` renders in `.hint-ic` (`aria-hidden`, sized 1em). Renders a `<p>`; children sit in `.hint-text`.
+- Field labels: secondary text in a `.field label` goes in `<small>` (`.field label small`: `--fs-xs`, regular weight, `--subtle`).
+
 ## Containers & navigation
 
 ### Card / Tabs / Accordion
@@ -78,6 +104,14 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **Tabs closing**: items with `closable` get a `.tab-close` button (label `closeLabel`, default 关闭) when `onClose` is passed; it is visible on hover, on the active tab and while focus is inside the tab. Clicking it or pressing Delete on the tab calls `onClose(key)` and does not change the selection. Tabs does not pick a neighbour after a close — use closable tabs controlled: remove the item and pass the new `value` yourself.
 - **Tabs overflow**: `overflow` measures the tablist after every render and on resize (`ResizeObserver`); tabs past its right edge get `.tab-clipped` (hidden, still in layout) and a `+N` button (`.tabs-more`) opens a Menu (`align="end"`) listing all tabs with the current one selected. `renderOverflow({count, hiddenKeys, items, value, select})` replaces that control. Known limits: the active tab can itself be clipped and is then only reachable from the overflow list; tabs cannot be closed from the default list — build that with `renderOverflow`.
 - **A11y**: Tabs `role="tablist/tab/tabpanel"`, `aria-selected`, tabIndex + Enter/Space, Delete closes a closable tab, focus ring (inset ring under `overflow`, where an outer ring would be clipped); the close button is a native `<button>` with `aria-label`. Accordion header `aria-expanded`, body `hidden`.
+
+### ListItem / SectionLabel
+`<ListItem leading description trailing actions selected disabled onClick className>` · `<SectionLabel count actions className>` · classes `.list-item .list-item.is-clickable .list-item.is-selected .list-item.is-disabled .list-item.has-actions .list-item-main .list-item-leading .list-item-body .list-item-title .list-item-desc .list-item-end .list-item-trailing .list-item-actions` · `.section-label .section-label-text .section-label-count .section-label-actions`
+- **V**: `leading` (icon / avatar), title (`children`) + `description` (second line, ellipsized), `trailing` (meta such as time or count) and `actions` (buttons). `actions` share one cell with `trailing`: they are hidden until the row is hovered or has focus inside, then `trailing` is hidden, and the cell keeps the wider of the two so the row does not jump. · **S**: default, hover, selected (`.is-selected`), disabled (`.is-disabled`: no actions rendered), focus-visible (ring on the whole row).
+- **Clicking**: with `onClick` the main part (`.list-item-main`) is a `<button>` stretched over the whole row, so clicking anywhere except `actions` calls `onClick`; `actions` are a sibling of that button, so their clicks never reach `onClick`. Without `onClick` the main part is a `<div>`.
+- **Content rule**: `leading`, `children`, `description` and `trailing` must not contain interactive elements — the first three sit inside the main button and `trailing` has `pointer-events: none`. Put anything clickable in `actions`.
+- **SectionLabel**: group heading with text, `count` (rendered whenever not `null` / `undefined`, `0` included) and `actions` shown on hover / focus at the right.
+- **A11y**: selected rows have `aria-current="true"` on `.list-item-main`; Enter / Space are handled by the native button.
 
 ### Layout primitives
 `.container(-sm|md|xl)` · `.stack` · `.cluster` · `.grid-auto` (`--grid-min`) · `.grid-2` (collapses ≤768px). Override gap via `style="--gap: var(--sp-2)"`.
