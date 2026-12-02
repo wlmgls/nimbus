@@ -140,3 +140,4 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 
 ## Rich text
 `.prose` — headings, lists, blockquote, `.code-block`, tables, `<img>/<video>/<audio>`. Used in chat/docs/long content.
+- Inline code (`:not(pre) > code`) uses the body text color (`--text`) on a 5% `currentColor` tint, and keeps its padding and background on every line when it wraps (`box-decoration-break: clone`). Links are `--primary-soft-text` with a 1px underline (`text-underline-offset: 2px`), removed on hover.

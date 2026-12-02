@@ -20,6 +20,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Tabs`**: in `.tabs-bar` the pill tablist sizes to its content (`flex: 0 1 auto`) instead of filling the row, so `trailing` follows the last tab; it still shrinks to 0 and overflow is unchanged. The underline tablist still fills the row.
 - **`Alert`**: `title` and children are wrapped in `.alert-body` (previously a bare `<div>`); `.ico` renders only when there is a glyph to show.
 - **`Menu`**: a closed `.menu` is `visibility: hidden` (switched after the fade-out via a delayed `visibility` transition; `.menu.open` resets the delay), so its items are no longer reachable with Tab.
+- **`.prose`**: inline code (`:not(pre) > code`) uses `--text` on `color-mix(in srgb, currentColor 5%, transparent)` instead of `--primary-soft-text` on `--bg-muted`, and clones its box across line breaks (`box-decoration-break: clone`); links get `text-decoration-thickness: 1px`.
 
 ### Fixed
 - **`Button`** defaults to `type="button"` (previously no `type`, so it submitted a surrounding `<form>`); pass `type="submit"` to submit. **`Menu`** items render `type="button"` for the same reason.
