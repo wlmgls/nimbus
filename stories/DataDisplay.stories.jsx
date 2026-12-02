@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Table, Card, Avatar, AvatarGroup, Pagination, Accordion, Tabs } from "../react/index.js";
+import { Badge, Table, Card, Avatar, AvatarGroup, Pagination, Accordion, Tabs, Icon } from "../react/index.js";
 
 export default { title: "Data/Display", tags: ["autodocs"] };
 
@@ -103,5 +103,42 @@ export const Panels = {
         { key: "2", title: "如何自定义品牌色？", content: "改 tokens.css 里的 --primary 相关变量即可。" },
       ]} />
     </div>
+  ),
+};
+
+export const PillTabs = {
+  render: () => {
+    const [items, setItems] = useState([
+      { key: "home", label: "首页", icon: <Icon name="menu" /> },
+      { key: "search", label: "搜索结果", icon: <Icon name="search" />, closable: true },
+      { key: "doc", label: "需求文档", icon: <Icon name="info" />, closable: true },
+      { key: "link", label: "外部链接", icon: <Icon name="external" />, closable: true },
+    ]);
+    const [value, setValue] = useState("search");
+    const close = (key) => {
+      const i = items.findIndex((it) => it.key === key);
+      const next = items.filter((it) => it.key !== key);
+      setItems(next);
+      if (key === value) setValue((next[i] ?? next[i - 1])?.key);
+    };
+    return <Tabs variant="pill" items={items} value={value} onChange={setValue} onClose={close} />;
+  },
+};
+
+export const OverflowTabs = {
+  render: () => (
+    <div style={{ maxWidth: 360 }}>
+      <Tabs variant="pill" overflow items={["概览", "成员", "权限", "账单", "集成", "日志", "通知", "高级设置"].map((label, i) => ({ key: String(i), label }))} />
+    </div>
+  ),
+};
+
+export const SmallTabs = {
+  render: () => (
+    <Tabs size="sm" items={[
+      { key: "a", label: "全部", content: "全部内容" },
+      { key: "b", label: "未读", content: "未读内容" },
+      { key: "c", label: "已归档", content: "已归档内容" },
+    ]} />
   ),
 };

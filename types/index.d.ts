@@ -31,14 +31,12 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
 }
 export const Textarea: React.FC<TextareaProps>;
 
-export interface SelectProps {
-  options: string[];
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  placeholder?: string;
+export interface SelectOption<V = string> { value: V; label: React.ReactNode; icon?: React.ReactNode; description?: React.ReactNode; disabled?: boolean; }
+export interface SelectProps<V = string> {
+  options?: (string | SelectOption<V>)[]; value?: V; defaultValue?: V; onChange?: (value: V) => void;
+  placeholder?: string; size?: "sm" | "md"; className?: string;
 }
-export const Select: React.FC<SelectProps>;
+export function Select<V = string>(props: SelectProps<V>): React.ReactElement;
 
 export interface ComboboxProps {
   options: string[];
@@ -92,8 +90,15 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 export const Card: React.FC<CardProps>;
 
-export interface TabItem { key: string; label: React.ReactNode; content: React.ReactNode; }
-export interface TabsProps { items: TabItem[]; defaultActive?: string; }
+export interface TabItem { key: string; label: React.ReactNode; content?: React.ReactNode; icon?: React.ReactNode; closable?: boolean; }
+export interface TabsOverflowContext { count: number; hiddenKeys: string[]; items: TabItem[]; value: string | undefined; select: (key: string) => void; }
+export interface TabsProps {
+  items?: TabItem[]; defaultActive?: string; value?: string; onChange?: (key: string) => void;
+  variant?: "underline" | "pill"; size?: "sm" | "md";
+  onClose?: (key: string) => void; closeLabel?: string;
+  overflow?: boolean; renderOverflow?: (ctx: TabsOverflowContext) => React.ReactNode;
+  leading?: React.ReactNode; trailing?: React.ReactNode; className?: string;
+}
 export const Tabs: React.FC<TabsProps>;
 
 export interface AccordionItem { key: string; title: React.ReactNode; content: React.ReactNode; }
@@ -112,8 +117,11 @@ export const Drawer: React.FC<DrawerProps>;
 export interface PopoverProps { trigger: React.ReactNode; children?: React.ReactNode; align?: "start" | "center" | "end"; }
 export const Popover: React.FC<PopoverProps>;
 
-export interface MenuItemDef { label: React.ReactNode; onSelect?: () => void; danger?: boolean; disabled?: boolean; }
-export interface MenuProps { trigger: React.ReactNode; items: MenuItemDef[]; }
+export interface MenuItemDef { label?: React.ReactNode; onSelect?: () => void; danger?: boolean; disabled?: boolean; separator?: boolean; icon?: React.ReactNode; selected?: boolean; }
+export interface MenuProps {
+  trigger?: React.ReactNode; items?: MenuItemDef[]; align?: "start" | "end";
+  open?: boolean; onOpenChange?: (open: boolean) => void; anchorPoint?: { x: number; y: number }; className?: string;
+}
 export const Menu: React.FC<MenuProps>;
 
 export interface TableColumn<T = any> { key: string; header: React.ReactNode; render?: (row: T) => React.ReactNode; }

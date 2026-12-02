@@ -10,11 +10,16 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - The `dark` theme is now called **Dark** throughout the docs.
 - **Control and dialog sizes use tokens**: `Button` heights (`.btn` / `.btn-sm` / `.btn-lg`), `Input` (`.input`) and `Select` (`.select-trigger`) heights read `--control-md` / `--control-sm` / `--control-lg`; `Modal` width reads `--modal-md`. Rendered sizes are unchanged.
 - **`nimbus.css` uses tokens** for the previously hardcoded overlay scrim (`--scrim`), focus rings (`--shadow-focus` / `--shadow-focus-sm`), pill radius (`--radius-full`) and button line height (`--lh-none`). The small radius of inline code, the code-block copy button and command-palette shortcut keys is unified from 5px/4px to `--radius-xs`.
+- **`Menu`** attaches its document `click` / `keydown` listeners only while open (previously on mount, open or not).
+- **Types**: `TabItem.content`, `TabsProps.items`, `MenuProps.trigger`, `MenuProps.items`, `MenuItemDef.label` and `SelectProps.options` are optional; `MenuItemDef` gains `separator`; `Select` is generic (`Select<V = string>`, `SelectProps<V>`) so `value` / `onChange` follow the option value type.
 
 ### Added
 - **Control height & dialog width tokens** in `:root`: `--control-sm/md/lg` (28 / 36 / 44px, shared by buttons, inputs and selects) and `--modal-sm/md/lg` (360 / 420 / 600px); `tokens.json` gains `global.layout.control` and `global.layout.modal`.
 - **Component variants**: `Card variant="flat"`; `Badge` `tone="info"`, `shape="rect"`, `size="sm"`, `icon`; `Alert` `size="sm"`, `icon` (node or `false`), `action`; `Table` / `DataTable` `variant="plain"`; `Modal` `size="sm|lg"`; `Input` `size="sm"`; `Checkbox` / `Radio` `variant="button|card"` and `description`.
 - **`RadioGroup`** — controlled (`value`) or uncontrolled (`defaultValue`) radio set with string or `{value, label, description?, disabled?}` options and default / button / card layouts.
+- **`Tabs`**: `variant="pill"`, `size="sm"`, item `icon`, closable items (`closable` + `onClose`, `closeLabel`), controlled `value` / `onChange`, `overflow` with a `+N` menu of all tabs (replaceable via `renderOverflow`), `leading` / `trailing` slots, `className`.
+- **`Menu`**: item `icon` and `selected`, `align="start|end"`, controlled `open` / `onOpenChange`, `anchorPoint` for context menus at a point (kept inside the viewport), `className`.
+- **`Select`**: object options `{value, label, icon?, description?, disabled?}` (`onChange` gets the original value), `size="sm"`, `className`.
 - **State & surface tokens** (all four themes): `--shadow-seg`, `--shadow-composer`, `--status-running`, `--status-unread`, `--status-attention`, `--status-attention-halo`, `--status-error`, `--status-paused`, `--status-done`, `--status-done-halo`, `--divider`, `--bg-hover`, `--bg-selected`, `--text-prose`, `--bg-inset`, `--seg-on`, `--timeline-tick`, `--send-disabled`.
 - **Chart ink tokens**: `--chart-ink-1…--chart-ink-4` in `:root`.
 - **Dark chart overrides**: the `dark` theme defines its own `--chart-1…--chart-4` and `--chart-ink-1…--chart-ink-4`.

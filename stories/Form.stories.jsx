@@ -1,4 +1,4 @@
-import { Input, Textarea, Select, Combobox, DatePicker, Slider, Checkbox, Radio, RadioGroup, Switch } from "../react/index.js";
+import { Input, Textarea, Select, Combobox, DatePicker, Slider, Checkbox, Radio, RadioGroup, Switch, Icon } from "../react/index.js";
 
 export default { title: "Inputs/Form", tags: ["autodocs"] };
 
@@ -74,6 +74,19 @@ export const RadioGroups = {
         { value: "pro", label: "专业版", description: "小团队协作" },
         { value: "ent", label: "企业版", description: "联系销售", disabled: true },
       ]} />
+    </div>
+  ),
+};
+
+export const SelectVariants = {
+  render: () => (
+    <div style={{ display: "grid", gap: 20, maxWidth: 320 }}>
+      <Select defaultValue="team" options={[
+        { value: "me", label: "仅自己", icon: <Icon name="info" />, description: "只有你能看到" },
+        { value: "team", label: "团队", icon: <Icon name="menu" />, description: "团队成员可见" },
+        { value: "public", label: "公开", icon: <Icon name="external" />, description: "需要管理员开通", disabled: true },
+      ]} />
+      <Select size="sm" options={TEAMS} defaultValue="设计团队" />
     </div>
   ),
 };

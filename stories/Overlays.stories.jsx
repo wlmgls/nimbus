@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Modal, Drawer, Popover, Menu, Alert, Tooltip } from "../react/index.js";
+import { Button, Modal, Drawer, Popover, Menu, Alert, Tooltip, Icon } from "../react/index.js";
 
 export default { title: "Overlays/Feedback", tags: ["autodocs"] };
 
@@ -89,4 +89,44 @@ export const AlertVariants = {
       <Alert tone="danger" size="sm" action={<Button size="sm" variant="secondary">重试</Button>}>同步失败。</Alert>
     </div>
   ),
+};
+
+export const MenuVariants = {
+  render: () => (
+    <div style={{ display: "flex", gap: 16, justifyContent: "space-between", maxWidth: 520 }}>
+      <Menu trigger={<Button variant="secondary">带图标 ▾</Button>} items={[
+        { label: "新建", icon: <Icon name="plus" />, onSelect: () => {} },
+        { label: "搜索", icon: <Icon name="search" />, onSelect: () => {} },
+        { label: "列表视图", icon: <Icon name="menu" />, selected: true, onSelect: () => {} },
+        { separator: true },
+        { label: "删除", icon: <Icon name="close" />, danger: true, onSelect: () => {} },
+      ]} />
+      <Menu align="end" trigger={<Button variant="secondary">右对齐 ▾</Button>} items={[
+        { label: "在新窗口打开", icon: <Icon name="external" />, onSelect: () => {} },
+        { label: "不可用", disabled: true },
+        { separator: true },
+        { label: "移除", danger: true, onSelect: () => {} },
+      ]} />
+    </div>
+  ),
+};
+
+export const ContextMenu = {
+  render: () => {
+    const [open, setOpen] = useState(false);
+    const [point, setPoint] = useState({ x: 0, y: 0 });
+    return (
+      <div
+        onContextMenu={(e) => { e.preventDefault(); setPoint({ x: e.clientX, y: e.clientY }); setOpen(true); }}
+        style={{ display: "grid", placeItems: "center", height: 200, border: "1px dashed var(--border)", borderRadius: "var(--radius-lg)", color: "var(--muted)" }}>
+        在此区域右键
+        <Menu open={open} onOpenChange={setOpen} anchorPoint={point} items={[
+          { label: "复制", onSelect: () => {} },
+          { label: "粘贴", onSelect: () => {} },
+          { separator: true },
+          { label: "删除", danger: true, onSelect: () => {} },
+        ]} />
+      </div>
+    );
+  },
 };
