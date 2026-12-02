@@ -4,7 +4,7 @@ import * as React from "react";
 export type Variant = "primary" | "secondary" | "ghost" | "danger";
 export type Size = "sm" | "md" | "lg";
 export type Tone = "neutral" | "primary" | "success" | "warning" | "danger" | "info";
-export type AlertTone = "info" | "success" | "warning" | "danger";
+export type AlertTone = "info" | "success" | "warning" | "danger" | "neutral";
 export type ThemeName = "light" | "dark" | "pink" | "neutral";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -118,7 +118,7 @@ export interface AccordionItem { key: string; title: React.ReactNode; content: R
 export interface AccordionProps { items: AccordionItem[]; defaultOpen?: string[]; multiple?: boolean; }
 export const Accordion: React.FC<AccordionProps>;
 
-export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: AlertTone; title?: React.ReactNode; size?: "sm" | "md"; icon?: React.ReactNode | false; action?: React.ReactNode; }
+export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: AlertTone; title?: React.ReactNode; size?: "sm" | "md"; icon?: React.ReactNode | false; action?: React.ReactNode; elevated?: boolean; }
 export const Alert: React.FC<AlertProps>;
 
 export interface ModalProps { open: boolean; onClose?: () => void; title?: React.ReactNode; footer?: React.ReactNode; size?: Size; children?: React.ReactNode; }
@@ -134,6 +134,7 @@ export interface MenuItemDef { label?: React.ReactNode; onSelect?: () => void; d
 export interface MenuProps {
   trigger?: React.ReactNode; items?: MenuItemDef[]; align?: "start" | "end";
   open?: boolean; onOpenChange?: (open: boolean) => void; anchorPoint?: { x: number; y: number }; className?: string;
+  label?: string;
 }
 export const Menu: React.FC<MenuProps>;
 

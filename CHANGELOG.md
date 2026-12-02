@@ -12,10 +12,14 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Chip`**: `meta` slot after the label (`.chip-meta`: `--subtle`, tabular numbers, does not shrink) and `removeProps`, spread onto the remove button before its own `type` / `className` / `aria-label` / `disabled` / `onClick`.
 - **`ListItem`**: `as` (`"div"` default, or `"li"`) for the root tag, and `mainProps`, spread onto `.list-item-main` (button or div) before the component's own props.
 - **`Empty`**: `glyph={null}` (or `false`) renders no `.glyph`; `className` is appended to `.empty` and other props go on the root element.
+- **`Alert`**: `tone="neutral"` (`.alert-neutral`: `--bg-elev` surface, `--text`, `--border` outline, no default glyph) and `elevated` (`.alert-elevated`, `--shadow-pop`). `AlertTone` gains `"neutral"`.
+- **`Menu`**: `label`, rendered as `aria-label` on the `role="menu"` element.
 
 ### Changed
 - **`Input`** and **`Textarea`** render `aria-invalid` only while `error` is set (previously `aria-invalid="false"` otherwise).
 - **`Tabs`**: in `.tabs-bar` the pill tablist sizes to its content (`flex: 0 1 auto`) instead of filling the row, so `trailing` follows the last tab; it still shrinks to 0 and overflow is unchanged. The underline tablist still fills the row.
+- **`Alert`**: `title` and children are wrapped in `.alert-body` (previously a bare `<div>`); `.ico` renders only when there is a glyph to show.
+- **`Menu`**: a closed `.menu` is `visibility: hidden` (switched after the fade-out via a delayed `visibility` transition; `.menu.open` resets the delay), so its items are no longer reachable with Tab.
 
 ### Fixed
 - **`Button`** defaults to `type="button"` (previously no `type`, so it submitted a surrounding `<form>`); pass `type="submit"` to submit. **`Menu`** items render `type="button"` for the same reason.

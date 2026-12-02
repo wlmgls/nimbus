@@ -222,6 +222,8 @@ body {
 .alert-success { background: var(--success-soft); color: var(--success-text); }
 .alert-warning { background: var(--warning-soft); color: var(--warning-text); }
 .alert-danger { background: var(--danger-soft); color: var(--danger-text); }
+.alert-neutral { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+.alert-elevated { box-shadow: var(--shadow-pop); }
 .alert-sm { padding: var(--sp-2) var(--sp-3); font-size: var(--fs-xs); gap: var(--sp-2); align-items: center; }
 .alert .ico svg { width: 1.15em; height: 1.15em; display: block; }
 .alert-action { margin-left: auto; flex: none; }
@@ -366,8 +368,8 @@ table.data-plain tbody tr:nth-child(even), table.data-plain tbody tr:hover { bac
 
 /* ---------------- Menu (action dropdown) ---------------- */
 .menu-wrap { position: relative; display: inline-flex; }
-.menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--z-dropdown); min-width: 180px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); padding: var(--sp-1); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
-.menu.open { opacity: 1; transform: none; pointer-events: auto; }
+.menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--z-dropdown); min-width: 180px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); padding: var(--sp-1); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s linear var(--dur); visibility: hidden; }
+.menu.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
 .menu-item { display: flex; align-items: center; gap: var(--sp-2); width: 100%; padding: var(--sp-2) var(--sp-3); font-size: var(--fs-md); color: var(--text); background: none; border: none; text-align: left; border-radius: var(--radius); cursor: pointer; font-family: inherit; transition: background var(--dur) var(--ease); }
 .menu-item:hover { background: var(--bg-muted); color: var(--text-strong); }
 .menu-item:focus-visible { outline: none; box-shadow: var(--shadow-focus-sm); }

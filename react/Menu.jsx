@@ -8,8 +8,9 @@ import { useState, useRef, useEffect, useLayoutEffect } from "react";
  * @param {boolean} open  controlled open state
  * @param {(open:boolean)=>void} onOpenChange
  * @param {{x:number,y:number}} anchorPoint  viewport coordinates; the menu is position: fixed and kept inside the viewport
+ * @param {string} label  accessible name, rendered as aria-label on the role="menu" element
  */
-export default function Menu({ trigger, items = [], align = "start", open, onOpenChange, anchorPoint, className = "" }) {
+export default function Menu({ trigger, items = [], align = "start", open, onOpenChange, anchorPoint, label, className = "" }) {
   const [internal, setInternal] = useState(false);
   const [pos, setPos] = useState(anchorPoint ? { left: anchorPoint.x, top: anchorPoint.y } : null);
   const ref = useRef(null);
@@ -45,7 +46,7 @@ export default function Menu({ trigger, items = [], align = "start", open, onOpe
   return (
     <div className={["menu-wrap", className].filter(Boolean).join(" ")} ref={ref}>
       {trigger && <span onClick={(e) => { e.stopPropagation(); setOpen(!isOpen); }}>{trigger}</span>}
-      <div ref={menuRef} role="menu"
+      <div ref={menuRef} role="menu" aria-label={label || undefined}
         className={["menu", align === "end" && !anchorPoint && "menu-end", anchorPoint && "menu-fixed", isOpen && "open"].filter(Boolean).join(" ")}
         style={anchorPoint ? (pos ?? { left: anchorPoint.x, top: anchorPoint.y }) : undefined}>
         {items.map((it, i) =>
