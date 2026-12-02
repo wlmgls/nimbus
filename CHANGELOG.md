@@ -4,6 +4,12 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+### Added
+- **`Button`**, **`IconButton`**, **`Input`** and **`Textarea`** forward `ref` to the native `<button>` / `<button>` / `<input>` / `<textarea>` (not the `.field` wrapper); types are `ForwardRefExoticComponent<Props & RefAttributes<…>>`.
+
+### Fixed
+- **`Button`** defaults to `type="button"` (previously no `type`, so it submitted a surrounding `<form>`); pass `type="submit"` to submit. **`Menu`** items render `type="button"` for the same reason.
+
 ## [1.5.0] — 2026-12
 
 ### Changed

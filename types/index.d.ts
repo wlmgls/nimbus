@@ -12,7 +12,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: Size;
   loading?: boolean;
 }
-export const Button: React.FC<ButtonProps>;
+export const Button: React.ForwardRefExoticComponent<ButtonProps & React.RefAttributes<HTMLButtonElement>>;
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label?: string;
@@ -21,7 +21,7 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   error?: string;
   size?: "sm" | "md";
 }
-export const Input: React.FC<InputProps>;
+export const Input: React.ForwardRefExoticComponent<InputProps & React.RefAttributes<HTMLInputElement>>;
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
@@ -29,7 +29,7 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
   hint?: string;
   error?: string;
 }
-export const Textarea: React.FC<TextareaProps>;
+export const Textarea: React.ForwardRefExoticComponent<TextareaProps & React.RefAttributes<HTMLTextAreaElement>>;
 
 export interface SelectOption<V = string> { value: V; label: React.ReactNode; icon?: React.ReactNode; description?: React.ReactNode; disabled?: boolean; }
 export interface SelectProps<V = string> {
@@ -184,7 +184,7 @@ export const Icon: React.FC<IconProps>;
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: "xs" | "sm" | "md" | "lg"; variant?: "ghost" | "outline" | "primary"; shape?: "square" | "circle"; active?: boolean; label?: string;
 }
-export const IconButton: React.FC<IconButtonProps>;
+export const IconButton: React.ForwardRefExoticComponent<IconButtonProps & React.RefAttributes<HTMLButtonElement>>;
 
 export interface ListItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"> {
   leading?: React.ReactNode; description?: React.ReactNode; trailing?: React.ReactNode; actions?: React.ReactNode;

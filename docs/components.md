@@ -7,13 +7,15 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ## Inputs
 
 ### Button
-`<Button variant size loading disabled>` · classes `.btn .btn-{primary|secondary|ghost|danger} .btn-{sm|lg}`
+`<Button variant size loading disabled type>` · classes `.btn .btn-{primary|secondary|ghost|danger} .btn-{sm|lg}`
 - **V**: primary / secondary / ghost / danger · sizes sm / md / lg (heights from `--control-sm|md|lg`) · **S**: default, hover, active, disabled, loading, focus-visible
+- `type` defaults to `"button"`, so a Button inside a `<form>` does not submit it; pass `type="submit"` for a submit button. `ref` lands on the native `<button>`.
 - **A11y**: native `<button>`, visible focus ring, `disabled` blocks interaction.
 
 ### Input / Textarea
 `<Input label required hint error size>` · `<Textarea …>` · classes `.field .input .input-sm` / `.textarea`
 - **V**: `size` md (default, `--control-md`) / sm (`.input-sm`, `--control-sm`); `size` is not forwarded to the native `<input>` · **S**: default, hover, focus, disabled, error (`.is-error`)
+- `ref` lands on the native `<input>` / `<textarea>`, not on the `.field` wrapper.
 - **A11y**: `<label>` linked by id, `aria-invalid` on error.
 
 ### Select
@@ -38,7 +40,7 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ### IconButton
 `<IconButton size variant shape active label type>` · classes `.icon-btn .icon-btn-{xs|sm|lg} .icon-btn-{outline|primary} .icon-btn-circle .icon-btn.active`
 - **V**: `size` xs (24px) / sm (`--control-sm`) / md (default, 32px) / lg (40px, `--radius-lg`), icon size `--icon-sm|md|lg`; `variant` ghost (default) / outline / primary; `shape` square (default) / circle. `children` is the icon. · **S**: default, hover, active (`active`: `.active`, kept on hover), disabled, focus-visible.
-- **A11y**: native `<button type="button">`; `label` becomes both `aria-label` and `title`, so always pass it. `active` renders `aria-pressed` only when passed (`true` / `false`), so a plain button has no `aria-pressed`.
+- **A11y**: native `<button type="button">` (`ref` lands on it); `label` becomes both `aria-label` and `title`, so always pass it. `active` renders `aria-pressed` only when passed (`true` / `false`), so a plain button has no `aria-pressed`.
 
 ### SegmentedControl
 `<SegmentedControl options value defaultValue onChange size block iconOnly label className>` · classes `.segmented .segmented-sm .segmented-block .segmented-icon-only .segmented-item .segmented-item.active .segmented-ic`

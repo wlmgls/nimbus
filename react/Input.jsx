@@ -1,12 +1,14 @@
+import { forwardRef } from "react";
+
 /**
- * Input — labelled text field with hint/error states.
+ * Input — labelled text field with hint/error states. Ref lands on the native <input>, not the .field wrapper.
  * @param {string} label
  * @param {boolean} required
  * @param {string} hint
  * @param {string} error  shows error styling + message
  * @param {"md"|"sm"} size  not forwarded: native <input size> is a character count
  */
-export default function Input({
+const Input = forwardRef(function Input({
   label,
   required = false,
   hint,
@@ -15,7 +17,7 @@ export default function Input({
   className = "",
   id,
   ...props
-}) {
+}, ref) {
   const inputId = id || (label ? `in-${label}` : undefined);
   return (
     <div className="field">
@@ -25,6 +27,7 @@ export default function Input({
         </label>
       )}
       <input
+        ref={ref}
         id={inputId}
         className={["input", size !== "md" ? `input-${size}` : "", error ? "is-error" : "", className].filter(Boolean).join(" ")}
         aria-invalid={!!error}
@@ -37,4 +40,6 @@ export default function Input({
       ) : null}
     </div>
   );
-}
+});
+Input.displayName = "Input";
+export default Input;

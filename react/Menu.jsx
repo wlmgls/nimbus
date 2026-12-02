@@ -50,7 +50,7 @@ export default function Menu({ trigger, items = [], align = "start", open, onOpe
         style={anchorPoint ? (pos ?? { left: anchorPoint.x, top: anchorPoint.y }) : undefined}>
         {items.map((it, i) =>
           it.separator ? <div key={i} className="menu-sep" /> : (
-            <button key={i} role="menuitem" disabled={it.disabled}
+            <button key={i} type="button" role="menuitem" disabled={it.disabled}
               aria-current={it.selected ? "true" : undefined}
               className={["menu-item", it.danger && "danger", it.selected && "is-selected"].filter(Boolean).join(" ")}
               onClick={() => { it.onSelect?.(); setOpen(false); }}>
