@@ -4,6 +4,11 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+## [1.6.1] — 2026-12
+
+### Fixed
+- **`.overlay.open`** and **`.menu-fixed.open`**: declare `-webkit-app-region: no-drag` while open so overlays sitting over a drag region in frameless Electron / CEF windows receive clicks instead of starting a window drag; closed overlays do not claim the region, and browsers ignore the property.
+
 ## [1.6.0] — 2026-12
 
 ### Added

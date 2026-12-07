@@ -240,7 +240,7 @@ body {
 
 /* ---------------- Modal ---------------- */
 .overlay { position: fixed; inset: 0; background: var(--scrim); display: grid; place-items: center; z-index: var(--z-overlay); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease); }
-.overlay.open { opacity: 1; pointer-events: auto; }
+.overlay.open { opacity: 1; pointer-events: auto; -webkit-app-region: no-drag; }
 .modal { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-pop); width: var(--modal-md); max-width: calc(100vw - 32px); transform: translateY(8px) scale(.98); transition: transform var(--dur) var(--ease); }
 .overlay.open .modal { transform: none; }
 .modal-head { padding: var(--sp-5) var(--sp-6) var(--sp-3); }
@@ -379,6 +379,7 @@ table.data-plain tbody tr:nth-child(even), table.data-plain tbody tr:hover { bac
 .menu-sep { height: 1px; background: var(--border); margin: var(--sp-1) 0; }
 .menu-end { left: auto; right: 0; }
 .menu-fixed { position: fixed; }
+.menu-fixed.open { -webkit-app-region: no-drag; }
 .menu-ic { display: inline-flex; flex-shrink: 0; width: var(--icon-md); height: var(--icon-md); color: var(--muted); }
 .menu-ic svg { width: 100%; height: 100%; }
 .menu-item.danger .menu-ic { color: inherit; }
