@@ -22,18 +22,21 @@ const PATHS = {
   "cart": "M2 3h1.8l1.4 6.5h6.6l1.2-4.5H4.5 M6 12.5m-.8 0a.8.8 0 1 0 1.6 0a.8.8 0 1 0 -1.6 0 M11 12.5m-.8 0a.8.8 0 1 0 1.6 0a.8.8 0 1 0 -1.6 0",
   "credit-card": "M2.5 4h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M1.5 7h13 M4 10h2.5",
   "arrow-right": "M3 8h10 M9.5 4.5L13 8l-3.5 3.5",
+  "maximize": "M9.5 2.5H13.5V6.5 M13.5 2.5L9.5 6.5 M6.5 13.5H2.5V9.5 M2.5 13.5L6.5 9.5",
+  "minimize": "M13.5 6.5H9.5V2.5 M9.5 6.5L13.5 2.5 M2.5 9.5H6.5V13.5 M6.5 9.5L2.5 13.5",
 };
 
 /**
  * Icon
- * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"} name
+ * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"} name
  * @param {number|string} size  overrides the token size
+ * @param {"default"|"muted"|"primary"|"attention"|"success"|"danger"} tone
  */
-export default function Icon({ name, size, className = "", ...props }) {
+export default function Icon({ name, size, tone = "default", className = "", ...props }) {
   const d = PATHS[name] || "";
   return (
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
-      className={["icon", className].filter(Boolean).join(" ")}
+      className={["icon", tone !== "default" ? `icon-${tone}` : "", className].filter(Boolean).join(" ")}
       style={size ? { width: size, height: size } : undefined}
       {...props}>
       <path d={d} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

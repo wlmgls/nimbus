@@ -368,6 +368,11 @@ table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; over
 .icon { width: var(--icon-md); height: var(--icon-md); display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .icon-sm { width: var(--icon-sm); height: var(--icon-sm); }
 .icon-lg { width: var(--icon-lg); height: var(--icon-lg); }
+.icon-muted { color: var(--muted); }
+.icon-primary { color: var(--primary); }
+.icon-attention { color: var(--status-attention); }
+.icon-success { color: var(--status-done); }
+.icon-danger { color: var(--status-error); }
 
 /* ---------------- Textarea ---------------- */
 .textarea { min-height: 84px; padding: var(--sp-2) var(--sp-3); width: 100%; font-family: inherit; font-size: var(--fs-md); line-height: 1.5; color: var(--text-strong); background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius); resize: vertical; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }

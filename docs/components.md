@@ -85,8 +85,9 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **Peer deps** (only needed if you use RichEditor): `@tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extension-link @tiptap/extension-placeholder`. Marked optional so the rest of the library stays dependency-free.
 
 ### Icon
-`<Icon name size>` · class `.icon .icon-{sm|lg}` · sizes from `--icon-sm|md|lg`
-- Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external, help, error, star, heart, calendar, location, person, phone, mail, cart, credit-card, arrow-right. `aria-hidden` by default.
+`<Icon name size tone>` · class `.icon .icon-{sm|lg} .icon-{muted|primary|attention|success|danger}` · sizes from `--icon-sm|md|lg`
+- Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external, help, error, star, heart, calendar, location, person, phone, mail, cart, credit-card, arrow-right, maximize, minimize. `aria-hidden` by default.
+- `tone`: default (`currentColor`) / muted (`--muted`) / primary (`--primary`) / attention (`--status-attention`) / success (`--status-done`) / danger (`--status-error`).
 
 ### StatusDot
 `<StatusDot status variant size halo label>` · classes `.status-dot .status-dot-{running|unread|attention|error|paused|done|neutral} .status-dot-{md|lg} .status-dot-ring .status-dot-spin .status-dot-halo`

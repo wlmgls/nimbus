@@ -227,10 +227,12 @@ export type SpinnerSize = "xs" | "sm" | "md";
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> { size?: SpinnerSize; }
 export const Spinner: React.FC<SpinnerProps>;
 
-export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; }
+export type IconTone = "default" | "muted" | "primary" | "attention" | "success" | "danger";
+export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; tone?: IconTone; }
 export type IconName =
   | "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external"
-  | "help" | "error" | "star" | "heart" | "calendar" | "location" | "person" | "phone" | "mail" | "cart" | "credit-card" | "arrow-right";
+  | "help" | "error" | "star" | "heart" | "calendar" | "location" | "person" | "phone" | "mail" | "cart" | "credit-card" | "arrow-right"
+  | "maximize" | "minimize";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
