@@ -43,35 +43,50 @@ body {
 @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
 
 /* ---------------- Button ---------------- */
+/* Monochrome pills: the main action is ink-on-paper (--text-strong fill), the brand colour is kept for
+   .btn-accent and focus rings, edges are 1px, no gradients or brightness filters. */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
-  font-family: inherit; font-size: var(--fs-md); font-weight: var(--fw-medium); line-height: var(--lh-none);
-  padding: 0 var(--sp-4); height: var(--control-md); border-radius: var(--radius);
-  border: 1px solid transparent; cursor: pointer; white-space: nowrap;
-  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), filter var(--dur) var(--ease);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: inherit; font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: var(--lh-none); letter-spacing: -.005em;
+  padding: 0 14px; height: var(--control-md); border-radius: var(--radius-full);
+  border: 1px solid transparent; background: transparent; color: var(--text-strong); cursor: pointer; white-space: nowrap;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
+.btn > svg, .btn > .icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
 .btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
-.btn-sm { height: var(--control-sm); font-size: var(--fs-sm); padding: 0 var(--sp-3); }
-.btn-lg { height: var(--control-lg); font-size: var(--fs-lg); padding: 0 var(--sp-6); }
-.btn-primary { background: var(--primary-bg); color: var(--on-primary); }
-.btn-primary:hover { background: var(--primary-hover); filter: brightness(1.04); }
-.btn-primary:active { background: var(--primary-active); }
-.btn-secondary { background: var(--btn-secondary-bg); color: var(--text-strong); border-color: var(--btn-secondary-border); }
-.btn-secondary:hover { background: var(--bg-muted); }
-.btn-ghost { background: transparent; color: var(--primary-soft-text); }
-.btn-ghost:hover { background: var(--primary-soft); }
+.btn-sm { height: var(--control-sm); font-size: var(--fs-xs); padding: 0 11px; }
+.btn-lg { height: var(--control-lg); font-size: var(--fs-md); padding: 0 18px; }
+/* Primary: the one main action on a view. */
+.btn-primary { background: var(--text-strong); color: var(--bg-elev); }
+.btn-primary:hover { background: color-mix(in srgb, var(--text-strong) 85%, var(--bg-elev)); }
+.btn-primary:active { background: color-mix(in srgb, var(--text-strong) 75%, var(--bg-elev)); }
+/* Accent: the brand colour, for a call to action that must stand out from other primaries. */
+.btn-accent { background: var(--primary-bg); color: var(--on-primary); }
+.btn-accent:hover { background: var(--primary-hover); }
+.btn-accent:active { background: var(--primary-active); }
+.btn-secondary { background: transparent; color: var(--text-strong); border-color: var(--border-strong); }
+.btn-secondary:hover { background: var(--bg-hover); }
+.btn-secondary:active { background: var(--bg-selected); }
+.btn-ghost { background: transparent; color: var(--muted); }
+.btn-ghost:hover { background: var(--bg-hover); color: var(--text-strong); }
+.btn-ghost:active { background: var(--bg-selected); }
+/* Danger, quiet: red text and a red-tinted edge, for toolbar or row actions. */
+.btn-danger-quiet { background: transparent; color: var(--danger-text); border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+.btn-danger-quiet:hover { background: var(--danger-soft); }
+/* Danger, solid: the confirm button in a destructive dialog. */
 .btn-danger { background: var(--danger-bg); color: var(--on-danger); }
-.btn-danger:hover { filter: brightness(1.06); }
+.btn-danger:hover { background: color-mix(in srgb, var(--danger-bg) 88%, #000); }
+/* Shortcut hint inside a button: <button class="btn btn-primary">New <span class="btn-kbd">⌘N</span></button> */
+.btn .btn-kbd { margin-left: 2px; font-family: var(--font-mono); font-size: 11px; font-weight: var(--fw-regular); opacity: .65; }
 .btn-inverse { background: transparent; color: var(--inverse-text); border-color: transparent; }
 .btn-inverse.btn-secondary { border-color: var(--inverse-border); }
 .btn-inverse:not(:disabled):hover { background: var(--inverse-bg-hover); }
 .btn-inverse:not(:disabled):active { background: var(--inverse-bg-active); }
 .btn-inverse:focus-visible { box-shadow: var(--inverse-ring); }
-/* Disabled: a solid muted fill instead of fading the whole button. A loading button (aria-busy) keeps its colour. */
-.btn:disabled:not([aria-busy="true"]), .btn:disabled:not([aria-busy="true"]):hover, .btn:disabled:not([aria-busy="true"]):active { background: var(--bg-muted); color: var(--subtle); border-color: transparent; filter: none; box-shadow: none; cursor: not-allowed; }
-.btn-secondary:disabled:not([aria-busy="true"]), .btn-secondary:disabled:not([aria-busy="true"]):hover { background: transparent; border-color: var(--border); }
-.btn-ghost:disabled:not([aria-busy="true"]), .btn-ghost:disabled:not([aria-busy="true"]):hover { background: transparent; }
-.btn-inverse:disabled:not([aria-busy="true"]), .btn-inverse:disabled:not([aria-busy="true"]):hover { background: transparent; color: var(--inverse-text); opacity: .45; }
+/* Disabled: an empty pill with a hairline, instead of fading the whole button. A loading button (aria-busy) keeps its colour. */
+.btn:disabled:not([aria-busy="true"]), .btn:disabled:not([aria-busy="true"]):hover, .btn:disabled:not([aria-busy="true"]):active { background: transparent; color: var(--subtle); border-color: var(--border); cursor: not-allowed; }
+.btn-ghost:disabled:not([aria-busy="true"]), .btn-ghost:disabled:not([aria-busy="true"]):hover { border-color: transparent; }
+.btn-inverse:disabled:not([aria-busy="true"]), .btn-inverse:disabled:not([aria-busy="true"]):hover { color: var(--inverse-text); opacity: .45; }
 /* Spinner: the ring takes currentColor. Standalone it is --primary; inside a button it follows the button's text colour, so it shows on every variant. */
 .spinner { display: inline-block; flex-shrink: 0; vertical-align: middle; width: var(--icon-md); height: var(--icon-md); color: var(--primary); border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; border-radius: 50%; animation: nm-spin .6s linear infinite; }
 .spinner-xs { width: var(--icon-xs); height: var(--icon-xs); }
@@ -260,7 +275,12 @@ body {
 
 /* ---------------- Progress / Skeleton / Empty ---------------- */
 .progress { height: 8px; background: var(--bg-muted); border-radius: var(--radius-full); overflow: hidden; }
-.progress .bar { height: 100%; background: var(--primary-bg); border-radius: var(--radius-full); transition: width .4s var(--ease); }
+.progress .bar { display: block; height: 100%; background: var(--primary-bg); border-radius: var(--radius-full); transition: width .4s var(--ease); }
+/* Inline meter for table cells: <span class="meter"><span class="meter-val">92</span><span class="progress progress-xs"><span class="bar" style="width:92%"></span></span></span> */
+.progress-xs { height: 4px; width: 64px; flex: none; }
+.progress .bar-success { background: var(--success); } .progress .bar-warning { background: var(--warning); } .progress .bar-danger { background: var(--danger); }
+.meter { display: inline-flex; align-items: center; gap: 10px; }
+.meter-val { min-width: 2ch; text-align: right; color: var(--text-strong); font-variant-numeric: tabular-nums; }
 .skeleton { background: linear-gradient(90deg, var(--bg-muted) 25%, var(--bg-subtle) 37%, var(--bg-muted) 63%); background-size: 400% 100%; animation: nm-shimmer 1.4s ease infinite; border-radius: var(--radius); }
 @keyframes nm-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 .empty { text-align: center; padding: var(--sp-10) var(--sp-6); color: var(--muted); }
@@ -292,24 +312,32 @@ body {
 .tooltip:hover .bubble, .tooltip:focus-within .bubble { opacity: 1; }
 
 /* ---------------- Table ---------------- */
-.table-wrap { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-elev); box-shadow: var(--shadow-card); }
+.table-wrap { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-elev); }
 table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
-table.data thead th { text-align: left; background: var(--bg-subtle); color: var(--muted); font-weight: var(--fw-medium); font-size: var(--fs-xs); border-bottom: 1px solid var(--border); text-transform: none; letter-spacing: normal; padding: var(--sp-3) var(--sp-4); white-space: nowrap; }
+/* Hairline table: no header fill, no zebra stripes; rows are separated by --divider and light up on hover. */
+table.data thead th { text-align: left; background: transparent; color: var(--muted); font-weight: var(--fw-medium); font-size: var(--fs-xs); border-bottom: 1px solid var(--border); text-transform: none; letter-spacing: normal; padding: 10px var(--sp-4); white-space: nowrap; }
 /* Brand header: the primary-filled header that used to be the default. */
 table.data-brand thead th { background: var(--primary-bg); color: var(--on-primary); font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: .04em; border-bottom: none; }
 table.data-brand thead th + th { box-shadow: inset 1px 0 0 rgba(255,255,255,.18); }
-table.data tbody td { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); color: var(--text); }
-table.data tbody td:first-child { color: var(--text-strong); font-weight: var(--fw-medium); }
-table.data tbody tr:nth-child(even) { background: var(--bg-subtle); }
+table.data tbody td { padding: 0 var(--sp-4); height: 44px; border-bottom: 1px solid var(--divider); color: var(--text); }
+table.data tbody td:first-child { color: var(--text-strong); }
 table.data tbody tr:last-child td { border-bottom: none; }
-table.data tbody tr:hover { background: var(--primary-soft); }
-.table-wrap-plain { box-shadow: none; }
+table.data tbody tr:hover { background: var(--bg-hover); }
+/* Opt back into zebra stripes for very wide, dense tables. */
+table.data-striped tbody tr:nth-child(even) { background: var(--bg-subtle); }
+table.data-striped tbody tr:hover { background: var(--bg-hover); }
+/* Compact rows. */
+table.data-compact tbody td { height: 36px; }
+.table-wrap-plain { border: none; border-radius: 0; background: transparent; }
 table.data-plain thead th { background: transparent; color: var(--muted); font-weight: var(--fw-regular); text-transform: none; letter-spacing: normal; border-bottom: 1px solid var(--divider); }
 table.data-plain thead th + th { box-shadow: none; }
 table.data-plain tbody td { border-bottom-color: var(--divider); }
 table.data-plain tbody td:first-child { color: var(--text); font-weight: inherit; }
-table.data-plain tbody tr:nth-child(even), table.data-plain tbody tr:hover { background: transparent; }
+table.data-plain thead th:first-child, table.data-plain tbody td:first-child { padding-left: 0; }
+table.data-plain thead th:last-child, table.data-plain tbody td:last-child { padding-right: 0; }
+table.data-plain tbody tr:hover { background: transparent; }
 table.data-subtle thead th { background: var(--bg-subtle); color: var(--text-strong); border-bottom: 1px solid var(--border); }
+table.data-subtle tbody td:first-child { font-weight: var(--fw-medium); }
 table.data-subtle thead th + th { box-shadow: none; }
 table.data th.cell-left, table.data td.cell-left { text-align: left; }
 table.data th.cell-center, table.data td.cell-center { text-align: center; }
@@ -323,7 +351,10 @@ table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; over
 .avatar-danger { background: var(--danger-soft); color: var(--danger-text); }
 .avatar-info { background: var(--info-soft); color: var(--info-text); }
 .avatar-neutral { background: var(--bg-muted); color: var(--muted); }
+.avatar-sm { width: 20px; height: 20px; font-size: 10px; }
 .avatar-lg { width: 44px; height: 44px; font-size: var(--fs-lg); }
+/* Cell with an avatar and a name. */
+.cell-person { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .avatar-group { display: flex; }
 .avatar-group .avatar { border: 2px solid var(--bg-elev); margin-left: -8px; }
 .avatar-group .avatar:first-child { margin-left: 0; }
@@ -498,8 +529,13 @@ table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; over
 table.data th.sortable { cursor: pointer; user-select: none; }
 table.data th.sortable:hover { color: var(--text-strong); }
 table.data-brand th.sortable:hover { color: var(--on-primary); filter: brightness(1.1); }
-table.data th .sort-caret { display: inline-block; margin-left: 6px; opacity: .4; font-size: 10px; vertical-align: middle; }
-table.data th[aria-sort] .sort-caret { opacity: 1; }
+table.data th .sort-caret { display: inline-block; width: 12px; height: 12px; margin-left: 4px; vertical-align: -2px; opacity: 0; transition: opacity var(--dur) var(--ease); }
+table.data th.sortable:hover .sort-caret { opacity: .55; }
+table.data th:is([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--text-strong); }
+table.data th:is([aria-sort="ascending"], [aria-sort="descending"]) .sort-caret { opacity: 1; }
+table.data th[aria-sort="ascending"] .sort-caret { transform: rotate(180deg); }
+table.data-brand th[aria-sort] { color: var(--on-primary); }
+table.data-brand th.sortable:hover .sort-caret { opacity: .8; }
 .datatable-empty { padding: var(--sp-8); text-align: center; color: var(--muted); font-size: var(--fs-sm); }
 
 /* ---------------- Tree ---------------- */

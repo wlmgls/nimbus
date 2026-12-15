@@ -7,9 +7,11 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ## Inputs
 
 ### Button
-`<Button variant tone size loading disabled type>` · classes `.btn .btn-{primary|secondary|ghost|danger} .btn-inverse .btn-{sm|lg}`
-- **V**: primary / secondary / ghost / danger · `tone` default / inverse (`.btn-inverse`: light foreground for dark scrims, `--inverse-*` tokens) · sizes sm / md / lg (heights from `--control-sm|md|lg`) · **S**: default, hover, active, disabled, loading, focus-visible
-- **Disabled**: a solid `--bg-muted` fill with `--subtle` text instead of fading the button (secondary and ghost stay transparent; secondary keeps a `--border` outline). A `loading` button is disabled too but keeps its colours.
+`<Button variant tone size loading disabled type>` · classes `.btn .btn-{primary|accent|secondary|ghost|danger|danger-quiet} .btn-inverse .btn-{sm|lg} .btn-kbd`
+- **Look**: monochrome pills (`--radius-full`), 1px edges, no gradients. Heights 28 / 32 / 40px from `--control-sm|md|lg`.
+- **V**: primary (ink fill: `--text-strong` with `--bg-elev` text, near-black in light, near-white in dark; one per view) / accent (`--primary-bg`, for a call to action that must stand out) / secondary (transparent, `--border-strong` edge) / ghost (`--muted` text) / danger-quiet (red text and red-tinted edge, for toolbar and row actions) / danger (solid red, for the confirm button of a destructive dialog) · `tone` default / inverse (`.btn-inverse`: light foreground for dark scrims, `--inverse-*` tokens) · sizes sm / md / lg (heights from `--control-sm|md|lg`) · **S**: default, hover, active, disabled, loading, focus-visible
+- **Disabled**: an empty pill with a `--border` edge and `--subtle` text instead of fading the button (ghost has no edge). A `loading` button is disabled too but keeps its colours.
+- **Shortcut hint**: `<span class="btn-kbd">⌘N</span>` inside a button renders a mono hint at reduced opacity. SVG icons as direct children are sized to `--icon-sm`.
 - `type` defaults to `"button"`, so a Button inside a `<form>` does not submit it; pass `type="submit"` for a submit button. `ref` lands on the native `<button>`.
 - **A11y**: native `<button>`, visible focus ring, `disabled` blocks interaction.
 
@@ -65,15 +67,16 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ## Display
 
 ### Badge / Avatar / Table / Pagination
-`<Badge tone dot shape size icon>` · `<Avatar initials src size tone color>` `<AvatarGroup>` · `<Table columns rows variant>` · `<Pagination total page onChange>` · classes `.badge .badge-{neutral|primary|success|warning|danger|info} .badge-rect .badge-sm .badge-ic` · `.avatar .avatar-lg .avatar-{success|warning|danger|info|neutral}` · `.table-wrap(-plain) table.data(.data-plain|.data-subtle|.data-brand) .cell-{left|center|right} .cell-nowrap`
+`<Badge tone dot shape size icon>` · `<Avatar initials src size tone color>` `<AvatarGroup>` · `<Table columns rows variant>` · `<Pagination total page onChange>` · classes `.badge .badge-{neutral|primary|success|warning|danger|info} .badge-rect .badge-sm .badge-ic` · `.avatar .avatar-sm .avatar-lg .avatar-{success|warning|danger|info|neutral}` · `.table-wrap(-plain) table.data(.data-plain|.data-subtle|.data-brand|.data-striped|.data-compact) .cell-{left|center|right} .cell-nowrap .cell-person` · `.meter .meter-val .progress-xs .bar-{success|warning|danger}`
 - **V**: Badge tone neutral / primary / success / warning / danger / info; `shape` pill (default) / rect (`.badge-rect`); `size` md / sm (`.badge-sm`); `icon` renders in `.badge-ic` after the dot (`aria-hidden`).
 - Avatar: tinted fill with matching text, `tone` primary (default: `--primary-soft` / `--primary-soft-text`) / success / warning / danger / info / neutral (`.avatar-{tone}`). `color` still works and paints a solid background with white text, overriding `tone`.
-- Table: neutral header (`--bg-subtle`, `--muted` text, medium weight, no uppercase), zebra rows, row hover. `variant="brand"` (`.data-brand`): the primary-filled uppercase header that was the default before. `variant="subtle"`: the same grey header with `--text-strong` text, keeps zebra rows and row hover. `variant="plain"`: transparent header in `--subtle`, `--divider` row lines, no zebra / hover fill, no shadow. Columns accept `align` (`"left" | "center" | "right"`), `nowrap` (single-line ellipsis), and `width` (applied to `<th>`). Pagination collapses with `…`.
+- Table: hairline style. The header has no fill (`--muted` 12px medium text over a `--border` rule), rows are 44px with `--divider` lines, no zebra stripes, `--bg-hover` on hover; `.table-wrap` is a bordered card with no shadow. Add `.data-striped` for zebra stripes on very wide tables, `.data-compact` for 36px rows. `variant="subtle"`: grey header with `--text-strong` text. `variant="brand"` (`.data-brand`): the primary-filled uppercase header. `variant="plain"`: no card, flush first and last columns, no hover fill.
+- Table cells: `.cell-person` lines up an `.avatar-sm` (20px) and a name; `.meter` shows a number with a 64×4px `.progress-xs` bar (`.bar-success|warning|danger` colour the fill). Columns accept `align` (`"left" | "center" | "right"`), `nowrap` (single-line ellipsis), and `width` (applied to `<th>`). Pagination collapses with `…`.
 - **A11y**: Pagination buttons are native `<button>` with focus rings; disabled prev/next.
 
 ### DataTable
 `<DataTable columns rows searchable pageSize variant>` · classes `.datatable table.data th.sortable` (+ `.table-wrap-plain table.data-plain` / `table.data-subtle` / `table.data-brand` for `variant`)
-- Column sorting (click sortable header → asc/desc, `aria-sort`), global filter input, optional pagination (`pageSize`). Columns: `{key, header, sortable?, render?, align?, nowrap?, width?}`.
+- Column sorting (click sortable header → asc/desc, `aria-sort`; the `.sort-caret` chevron shows on hover and stays on the sorted column, flipped for ascending), global filter input, optional pagination (`pageSize`). Columns: `{key, header, sortable?, render?, align?, nowrap?, width?}`.
 
 ### Tree
 `<Tree data defaultExpanded onSelect>` · classes `.tree .tree-row .tree-toggle`

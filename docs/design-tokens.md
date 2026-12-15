@@ -45,7 +45,7 @@ Components keep using `--primary`; only the semantic layer references primitives
 3. Import `tokens.json`. The `global` group maps to global tokens; each key under `themes` becomes a **token set** (light / dark / pink / neutral) → wire them to Figma **Variable modes** so designers switch theme the same way `data-theme` does in code.
 4. Round-trip: edits in Figma export back to the same JSON shape → commit → CSS regenerates. Designers and engineers stay on one source.
 
-> Colors, spacing, radius, and shadows map cleanly to Figma variables. Gradients (`primaryGradient`) and shadow strings are stored as raw values Figma reads as strings.
+> Colors, spacing, radius, and shadows map cleanly to Figma variables. `primaryGradient` (now a solid fill in every theme) and shadow strings are stored as raw values Figma reads as strings.
 
 ## Surfaces
 
