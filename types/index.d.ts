@@ -304,6 +304,18 @@ export interface ClusterProps extends StackProps {
 }
 export const Cluster: React.FC<ClusterProps>;
 
+export type TextVariant = "title" | "body" | "caption";
+export type TextTone = "default" | "muted" | "strong" | "subtle" | "attention" | "success" | "danger";
+export type TextWeight = "regular" | "medium" | "semibold";
+export interface TextProps extends React.HTMLAttributes<HTMLElement> {
+  variant?: TextVariant;
+  tone?: TextTone;
+  weight?: TextWeight;
+  as?: React.ElementType;
+  truncate?: boolean;
+}
+export const Text: React.FC<TextProps>;
+
 // theme helpers
 export function setTheme(name: ThemeName): void;
 export function getTheme(): ThemeName;

@@ -661,6 +661,22 @@ button.chip-main { cursor: pointer; }
 .desc-list dt { color: var(--muted); font-weight: var(--fw-medium); }
 .desc-list dd { margin: 0; color: var(--text); min-width: 0; overflow-wrap: break-word; }
 
+/* ---------------- Text ---------------- */
+.text { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-regular); line-height: var(--lh-normal); color: var(--text); }
+.text-title { font-size: var(--fs-md); font-weight: var(--fw-semibold); line-height: var(--lh-tight); color: var(--text-strong); }
+.text-body { font-size: var(--fs-md); font-weight: var(--fw-regular); line-height: var(--lh-normal); color: var(--text); }
+.text-caption { font-size: var(--fs-sm); font-weight: var(--fw-regular); line-height: var(--lh-normal); color: var(--muted); }
+.text-muted { color: var(--muted); }
+.text-strong { color: var(--text-strong); }
+.text-subtle { color: var(--subtle); }
+.text-attention { color: var(--warning-text); }
+.text-success { color: var(--success-text); }
+.text-danger { color: var(--danger-text); }
+.text-regular { font-weight: var(--fw-regular); }
+.text-medium { font-weight: var(--fw-medium); }
+.text-semibold { font-weight: var(--fw-semibold); }
+.text-truncate { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
 /* ============================================================
    ACCESSIBILITY — respect reduced-motion preference
    ============================================================ */

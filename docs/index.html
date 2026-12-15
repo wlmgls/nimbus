@@ -80,6 +80,21 @@
             <button class="btn btn-secondary btn-sm">按钮</button>
           </div>
         </div>
+        <div class="lab" style="margin-top:var(--sp-3)">Text 排版原语</div>
+        <div class="stack gap-2">
+          <div class="text text-title">卡片标题（title · --fs-md · semibold）</div>
+          <div class="text text-body">正文内容（body · --fs-md · regular），用于卡片描述与对话消息。</div>
+          <div class="text text-caption">说明文字（caption · --fs-sm · --muted）</div>
+          <div class="cluster gap-3">
+            <span class="text text-caption text-strong">strong</span>
+            <span class="text text-caption text-subtle">subtle</span>
+            <span class="text text-caption text-attention">attention</span>
+            <span class="text text-caption text-success">success</span>
+            <span class="text text-caption text-danger">danger</span>
+            <span class="text text-body text-medium">medium</span>
+          </div>
+          <div class="text text-caption text-truncate" style="max-width:240px">这是一段超长的单行文本，超出容器宽度时自动省略显示</div>
+        </div>
         <div class="lab">.grid-auto — 自适应网格(窄屏自动换行,无需媒体查询)</div>
         <div class="grid-auto" style="--grid-min:160px">
           <div class="card"><div class="card-body">卡片 A</div></div>

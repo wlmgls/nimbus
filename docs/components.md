@@ -99,6 +99,10 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **V**: `tone` default (`--subtle`) / warning / danger / success; `icon` renders in `.hint-ic` (`aria-hidden`, sized 1em). Renders a `<p>`; children sit in `.hint-text`.
 - Field labels: secondary text in a `.field label` goes in `<small>` (`.field label small`: `--fs-xs`, regular weight, `--subtle`).
 
+### Text
+`<Text variant tone weight as truncate className>` · classes `.text .text-{title|body|caption} .text-{muted|strong|subtle|attention|success|danger} .text-{regular|medium|semibold} .text-truncate`
+- **V**: `variant` title (`--fs-md`, `--fw-semibold`, `--lh-tight`, `--text-strong`) / body (default: `--fs-md`, `--fw-regular`, `--lh-normal`, `--text`) / caption (`--fs-sm`, `--fw-regular`, `--lh-normal`, `--muted`); `tone` overrides variant color (`--warning-text`, `--success-text`, `--danger-text` for status tones); `weight` overrides variant weight; `truncate` applies single-line ellipsis; `as` defaults to `"div"` for `title` and `"span"` otherwise.
+
 ## Containers & navigation
 
 ### Card / Tabs / Accordion
