@@ -69,6 +69,9 @@ body {
 .btn-inverse:focus-visible { box-shadow: var(--inverse-ring); }
 .btn:disabled, .btn[disabled] { opacity: .45; cursor: not-allowed; }
 .btn .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: nm-spin .6s linear infinite; }
+.spinner { display: inline-block; width: var(--icon-md); height: var(--icon-md); border: 2px solid var(--border-strong); border-top-color: var(--primary); border-radius: 50%; animation: nm-spin .6s linear infinite; flex-shrink: 0; vertical-align: middle; }
+.spinner-xs { width: var(--icon-xs); height: var(--icon-xs); }
+.spinner-sm { width: var(--icon-sm); height: var(--icon-sm); }
 @keyframes nm-spin { to { transform: rotate(360deg); } }
 
 /* ---------------- Field / Input ---------------- */
@@ -662,4 +665,5 @@ button.chip-main { cursor: pointer; }
     transition-duration: .001ms !important;
     scroll-behavior: auto !important;
   }
+  .spinner, .status-dot-spin { animation: none; }
 }

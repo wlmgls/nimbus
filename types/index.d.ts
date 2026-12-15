@@ -222,7 +222,9 @@ export interface EmptyProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
 export const Empty: React.FC<EmptyProps>;
 export interface TooltipProps { content: React.ReactNode; children?: React.ReactNode; }
 export const Tooltip: React.FC<TooltipProps>;
-export const Spinner: React.FC;
+export type SpinnerSize = "xs" | "sm" | "md";
+export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> { size?: SpinnerSize; }
+export const Spinner: React.FC<SpinnerProps>;
 
 export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; }
 export type IconName =

@@ -38,5 +38,17 @@ export function Tooltip({ content, children }) {
   );
 }
 
-/** Spinner. */
-export function Spinner() { return <span className="spinner" style={{ borderTopColor: "var(--primary)" }} aria-label="加载中" />; }
+/**
+ * Spinner — standalone loading indicator.
+ * @param {"xs"|"sm"|"md"} size  uses --icon-{xs|sm|md} tokens (defaults to "md")
+ */
+export function Spinner({ size = "md", className = "", "aria-label": ariaLabel = "加载中", ...props }) {
+  return (
+    <span
+      role="status"
+      aria-label={ariaLabel}
+      className={["spinner", size !== "md" ? `spinner-${size}` : "", className].filter(Boolean).join(" ")}
+      {...props}
+    />
+  );
+}
