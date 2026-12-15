@@ -27,6 +27,19 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- **Consistency pass** (see "Consistency rules" in design-tokens.md): one colour role and one shape per kind of element.
+- **Hover** is `--bg-hover` everywhere: select, menu, combobox and command palette options, tree rows, virtual list rows, calendar days, icon buttons and pill tabs (they mixed `--bg-muted`, `--bg-subtle` and `--bg-hover`).
+- **Selected list items are neutral**: the current menu item, select option and tree row use `--bg-selected` with `--text-strong` (were brand purple); the select ✓ stays brand. The command palette highlight is `--bg-hover`.
+- **`IconButton`**: round by default to match the pill buttons (`shape="square"` / `.icon-btn-square` keeps `--radius`); sizes follow the control heights; `primary` is an ink fill like the primary button (was brand); `outline` is transparent with a `--border-strong` edge and no shadow. `.active` keeps the brand soft fill.
+- **Tabs**: labels are 13px; the active tab is `--text-strong` with an ink underline (was brand). Pill tabs are pills.
+- **Pagination**: round, edgeless `--control-md` page buttons; the current page is an ink fill. Disabled is `opacity: .45`.
+- **DatePicker**: round day cells; the selected day is an ink fill.
+- **SegmentedControl**: pill track and segments, and the outer height now equals `--control-md` (it was 4px taller than buttons and inputs).
+- **Check-button** is a pill; **check-card** uses `--radius-lg` like other containers.
+- **Alert**: neutral text with the tone only on the icon, a light tint and a soft edge (body text used to take the tone colour); `--radius-lg`.
+- **Card shadow** in light and pink is lighter (`0 1px 2px` at 6–7%), so cards and tables sit at the same depth.
+- **`.list-item`** uses `--radius` like other list items; **virtual list** rows are 13px.
+- **Brand table header**: sort hover uses `--primary-hover` instead of a brightness filter.
 - **Buttons are monochrome pills**: `--radius-full`, 1px edges, no gradients or brightness filters. Primary is an ink fill (`--text-strong` with `--bg-elev` text: near-black in light, near-white in dark); the brand colour moves to `accent`. Secondary is transparent with a `--border-strong` edge, ghost uses `--muted` text. Disabled buttons are empty pills with a hairline edge.
 - **Type scale**: `--fs-xl` is 18px (was 20) and `--fs-2xl` 22px (was 26), so the steps above 16 run 18 / 22 / 28. Modal and drawer titles are 16/24, prose headings 22 / 18 / 16, stat values 28/36, prose text 14/24.
 - **Control text**: inputs, selects, textareas, checkboxes, menu, select and combobox options use 13px like buttons (were 14px).
