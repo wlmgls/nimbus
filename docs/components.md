@@ -111,8 +111,8 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - Field labels: secondary text in a `.field label` goes in `<small>` (`.field label small`: `--fs-xs`, regular weight, `--subtle`).
 
 ### Text
-`<Text variant tone weight as truncate className>` · classes `.text .text-{title|body|caption} .text-{muted|strong|subtle|attention|success|danger} .text-{regular|medium|semibold} .text-truncate`
-- **V**: `variant` title (`--fs-md`, `--fw-semibold`, `--lh-tight`, `--text-strong`) / body (default: `--fs-md`, `--fw-regular`, `--lh-normal`, `--text`) / caption (`--fs-sm`, `--fw-regular`, `--lh-normal`, `--muted`); `tone` overrides variant color (`--warning-text`, `--success-text`, `--danger-text` for status tones); `weight` overrides variant weight; `truncate` applies single-line ellipsis; `as` defaults to `"div"` for `title` and `"span"` otherwise.
+`<Text variant tone weight as truncate className>` · classes `.text .text-{display|page|heading|title-lg|title|body|label|ui|caption} .text-{muted|strong|subtle|attention|success|danger} .text-{regular|medium|semibold} .text-truncate`
+- **V**: `variant` picks a type role from `--type-*` (size / line height, weight): display 28/36 semibold, tabular numbers / page 22/30 semibold / heading 18/26 semibold / title-lg 16/24 semibold / title 14/20 semibold / body (default) 14/22 / label 13/20 medium / ui 13/20 / caption 12/16 `--muted`. Headings use `--text-strong`; `tone` overrides variant color (`--warning-text`, `--success-text`, `--danger-text` for status tones); `weight` overrides variant weight; `truncate` applies single-line ellipsis; `as` defaults to `"div"` for display, page, heading, title-lg and title, and `"span"` otherwise.
 
 ## Containers & navigation
 

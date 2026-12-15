@@ -1,9 +1,9 @@
 /**
- * Text — typography primitive for titles, body copy, and captions.
- * @param {"title"|"body"|"caption"} variant
+ * Text — typography primitive. Each variant is a type role (size + line height + weight).
+ * @param {"display"|"page"|"heading"|"title-lg"|"title"|"body"|"label"|"ui"|"caption"} variant
  * @param {"default"|"muted"|"strong"|"subtle"|"attention"|"success"|"danger"} tone
  * @param {"regular"|"medium"|"semibold"} weight
- * @param {React.ElementType} as  defaults to "div" for title, "span" otherwise
+ * @param {React.ElementType} as  defaults to "div" for display / page / heading / title-lg / title, "span" otherwise
  * @param {boolean} truncate  single-line ellipsis
  */
 export default function Text({
@@ -16,7 +16,8 @@ export default function Text({
   children,
   ...props
 }) {
-  const Tag = as || (variant === "title" ? "div" : "span");
+  const block = ["display", "page", "heading", "title-lg", "title"].includes(variant);
+  const Tag = as || (block ? "div" : "span");
   const cls = [
     "text",
     `text-${variant}`,

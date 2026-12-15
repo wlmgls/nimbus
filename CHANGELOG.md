@@ -8,6 +8,9 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Button` `variant="accent"`** (`.btn-accent`): the brand-colour fill, now that primary is monochrome.
 - **`Button` `variant="danger-quiet"`** (`.btn-danger-quiet`): red text and edge for toolbar and row actions; `danger` stays solid for confirm dialogs.
 - **`.btn-kbd`**: shortcut hint inside a button.
+- **Type roles** (`--type-caption|ui|label|body|title|title-lg|heading|page|display`): each is a size with a matching px line height on the 4px grid, used as `font: var(--type-*)`. Matching `.text-*` classes and `Text variant` values; `label`, `ui`, `title-lg`, `heading`, `page` and `display` are new.
+- **Line-height scale** `--lh-xs…3xl` (16 / 20 / 22 / 24 / 26 / 30 / 36px), `--fs-3xl` (28px) and `--tracking-tight`.
+- **Chinese font fallbacks**: Hiragino Sans GB, Microsoft YaHei and Noto Sans SC after the Latin faces.
 - **Table helpers**: `.data-striped` (opt-in zebra), `.data-compact` (36px rows), `.cell-person`, `.meter` with `.progress-xs` and `.bar-{success|warning|danger}`; `.avatar-sm` (20px, `Avatar size="sm"`).
 - **`SideNav` / `SideNavSection` / `NavItem`**: left-rail navigation with icon, count and an active state (`.sidenav`, `.nav-item`).
 - **`Steps` / `Step`**: vertical run timeline with done / running / waiting / error / todo states (`.steps`, `.step`).
@@ -25,6 +28,11 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Changed
 - **Buttons are monochrome pills**: `--radius-full`, 1px edges, no gradients or brightness filters. Primary is an ink fill (`--text-strong` with `--bg-elev` text: near-black in light, near-white in dark); the brand colour moves to `accent`. Secondary is transparent with a `--border-strong` edge, ghost uses `--muted` text. Disabled buttons are empty pills with a hairline edge.
+- **Type scale**: `--fs-xl` is 18px (was 20) and `--fs-2xl` 22px (was 26), so the steps above 16 run 18 / 22 / 28. Modal and drawer titles are 16/24, prose headings 22 / 18 / 16, stat values 28/36, prose text 14/24.
+- **Control text**: inputs, selects, textareas, checkboxes, menu, select and combobox options use 13px like buttons (were 14px).
+- **`Text` caption** is 12/16 (was 13px). Badges get a fixed 16px line height; `.badge-sm` uses 12px (was 11px).
+- **Letter-spacing** removed from buttons and prose headings, where it squeezed Chinese text; only display numbers keep it.
+- **Hardcoded sizes** in `.btn-kbd`, `.kbd`, `.step-mark` and `.avatar-sm` (10–11px) now use `--fs-2xs`; hardcoded line heights now use `--lh-*`.
 - **Control heights** are 28 / 32 / 40px (were 28 / 36 / 44); buttons, inputs and selects share them. Button text is 13px (`--fs-sm`).
 - **Primary fill** is solid in light (`#635bff`) and pink (`#c03a75`); the gradients are gone.
 - **Tables are hairline**: no header fill, no zebra stripes, 44px rows with `--divider` lines, `--bg-hover` row hover (was `--primary-soft`), no card shadow; the first column is no longer bold (still bold in `subtle`). `.table-wrap-plain` drops the card entirely.

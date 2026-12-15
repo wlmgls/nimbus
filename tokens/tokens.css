@@ -6,11 +6,27 @@
 
 :root {
   /* Typography */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Roboto, Helvetica, Arial, sans-serif;
+  /* Latin faces first, then Chinese: PingFang (Apple), YaHei (Windows), Noto Sans SC (Linux / Android) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 26px;
+  /* Size scale. 2xs (11px) is for digits, Latin and mono only (kbd, step numbers); Chinese at 11px blurs. */
+  --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 18px; --fs-2xl: 22px; --fs-3xl: 28px;
   --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  /* Ratios for inherited text; px line heights (4px grid) pair with a size */
   --lh-none: 1; --lh-tight: 1.25; --lh-normal: 1.5; --lh-prose: 1.72;
+  --lh-xs: 16px; --lh-sm: 20px; --lh-md: 22px; --lh-lg: 24px; --lh-xl: 26px; --lh-2xl: 30px; --lh-3xl: 36px;
+  --tracking-tight: -.015em; /* display numbers only; never on Chinese text */
+
+  /* Type roles: weight size/line-height family, for `font: var(--type-*)` */
+  --type-caption:  var(--fw-regular)  var(--fs-xs)/var(--lh-xs)   var(--font-sans); /* hints, meta, timestamps */
+  --type-ui:       var(--fw-regular)  var(--fs-sm)/var(--lh-sm)   var(--font-sans); /* controls, menus, table cells, card text */
+  --type-label:    var(--fw-medium)   var(--fs-sm)/var(--lh-sm)   var(--font-sans); /* field labels, buttons */
+  --type-body:     var(--fw-regular)  var(--fs-md)/var(--lh-md)   var(--font-sans); /* reading text */
+  --type-title:    var(--fw-semibold) var(--fs-md)/var(--lh-sm)   var(--font-sans); /* card and list titles */
+  --type-title-lg: var(--fw-semibold) var(--fs-lg)/var(--lh-lg)   var(--font-sans); /* modal and drawer titles */
+  --type-heading:  var(--fw-semibold) var(--fs-xl)/var(--lh-xl)   var(--font-sans); /* section headings */
+  --type-page:     var(--fw-semibold) var(--fs-2xl)/var(--lh-2xl) var(--font-sans); /* page titles */
+  --type-display:  var(--fw-semibold) var(--fs-3xl)/var(--lh-3xl) var(--font-sans); /* KPI numbers */
 
   /* Spacing (4pt grid) */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;

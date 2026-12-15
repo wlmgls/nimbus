@@ -16,10 +16,10 @@
   .topbar .brand b{color:var(--text-strong);}
   .theme-dot{width:10px;height:10px;border-radius:var(--radius-full);margin:auto;}
   .wrap{max-width:960px;margin:0 auto;padding:var(--sp-8) var(--sp-6);}
-  .lead h1{font-size:var(--fs-2xl);color:var(--text-strong);margin:0 0 var(--sp-2);font-weight:700;letter-spacing:-.02em;}
+  .lead h1{font:var(--type-page);color:var(--text-strong);margin:0 0 var(--sp-2);}
   .lead p{color:var(--muted);margin:0 0 var(--sp-8);}
   section{margin-bottom:var(--sp-10);}
-  section>h2{font-size:var(--fs-xl);color:var(--text-strong);margin:0 0 var(--sp-1);font-weight:600;}
+  section>h2{font:var(--type-heading);color:var(--text-strong);margin:0 0 var(--sp-1);}
   section>p.sub{color:var(--muted);font-size:var(--fs-sm);margin:0 0 var(--sp-4);}
   .demo{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-6);box-shadow:var(--shadow-card);}
   .lab{font-size:var(--fs-xs);font-weight:600;color:var(--subtle);text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--sp-4);}
@@ -84,9 +84,15 @@
         </div>
         <div class="lab" style="margin-top:var(--sp-3)">Text 排版原语</div>
         <div class="stack gap-2">
-          <div class="text text-title">卡片标题（title · --fs-md · semibold）</div>
-          <div class="text text-body">正文内容（body · --fs-md · regular），用于卡片描述与对话消息。</div>
-          <div class="text text-caption">说明文字（caption · --fs-sm · --muted）</div>
+          <div class="text text-display">¥128,430</div>
+          <div class="text text-page">页面标题（page · 22/30）</div>
+          <div class="text text-heading">区块标题（heading · 18/26）</div>
+          <div class="text text-title-lg">弹窗标题（title-lg · 16/24）</div>
+          <div class="text text-title">卡片标题（title · 14/20 · semibold）</div>
+          <div class="text text-body">正文内容（body · 14/22），用于卡片描述与对话消息。</div>
+          <div class="text text-label">字段标签（label · 13/20 · medium）</div>
+          <div class="text text-ui">界面文字（ui · 13/20），用于菜单、表格和控件。</div>
+          <div class="text text-caption">说明文字（caption · 12/16 · --muted）</div>
           <div class="cluster gap-3">
             <span class="text text-caption text-strong">strong</span>
             <span class="text text-caption text-subtle">subtle</span>
