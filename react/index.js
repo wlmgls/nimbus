@@ -34,6 +34,7 @@ export { ListItem, SectionLabel } from "./List.jsx";
 export { default as StatusDot } from "./StatusDot.jsx";
 export { default as Hint } from "./Hint.jsx";
 export { default as Chip } from "./Chip.jsx";
+export { default as ChipGroup } from "./ChipGroup.jsx";
 export { default as SegmentedControl } from "./SegmentedControl.jsx";
 export { default as Divider } from "./Divider.jsx";
 export { default as DescriptionList } from "./DescriptionList.jsx";

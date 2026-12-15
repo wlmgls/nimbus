@@ -55,6 +55,11 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **V**: `size` md (default, `--control-sm` high) / sm (24px); `tone` primary / success / warning / danger / info (soft fill, no border); `icon` renders in `.chip-ic` (`aria-hidden`); the label ellipsizes. `meta` (e.g. a file size) renders in `.chip-meta` after the label inside `.chip-main` (`--subtle`, tabular numbers, does not shrink — the label ellipsizes first). With `onClick` the body (`.chip-main`) is a button and the chip gets `.is-clickable`; with `onRemove` a `.chip-remove` button with a close icon follows the body. · **S**: default, hover (clickable chips without tone / selection), selected (`.is-selected`), disabled (`.is-disabled`, body and remove button both disabled), focus-visible on body and remove button.
 - **A11y**: body and remove button are sibling native `<button>`s (no nesting); `selected` renders `aria-pressed` on the body only when passed; the remove button is labelled `removeLabel` (default 移除). `removeProps` (object) is spread onto the remove button before its own `type`, `className`, `aria-label`, `disabled` and `onClick`, which win — use it for `data-*` or `title`.
 
+### ChipGroup
+`<ChipGroup label options value defaultValue onChange multiple error disabled size className>` · classes `.chip-group`
+- **V**: `options` are strings or `{value, label, disabled?}`; controlled via `value` (`V[]`) or uncontrolled via `defaultValue` (`V[]`); `multiple` defaults to `true` (when `false`, single-select and clicking an already-selected chip keeps it selected). `size` `"sm" | "md"` forwards to each `Chip`. Optional `label` and `error` wrap the group in `.field`; `disabled` disables the entire group in addition to per-option `disabled`. `ref` and extra props forward to the `role="group"` container.
+- **A11y**: `role="group"` with `aria-labelledby` when `label` is set, `aria-invalid`/`aria-describedby` when `error` is set; each option is a `Chip` `<button>` with `aria-pressed` and `.is-selected`.
+
 ## Display
 
 ### Badge / Avatar / Table / Pagination

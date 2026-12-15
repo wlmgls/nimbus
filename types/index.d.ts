@@ -266,6 +266,21 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "
 }
 export const Chip: React.FC<ChipProps>;
 
+export interface ChipOption<V = any> { value: V; label: React.ReactNode; disabled?: boolean; }
+export interface ChipGroupProps<V = any> extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
+  label?: React.ReactNode;
+  options?: (string | ChipOption<V>)[];
+  value?: V[];
+  defaultValue?: V[];
+  onChange?: (value: V[]) => void;
+  multiple?: boolean;
+  error?: React.ReactNode;
+  disabled?: boolean;
+  size?: "sm" | "md";
+  className?: string;
+}
+export function ChipGroup<V = any>(props: ChipGroupProps<V> & React.RefAttributes<HTMLDivElement>): React.ReactElement;
+
 export interface SegmentedOption<V = string> { value: V; label: string; icon?: React.ReactNode; disabled?: boolean; }
 export interface SegmentedControlProps<V = string> {
   options?: SegmentedOption<V>[]; value?: V; defaultValue?: V; onChange?: (value: V) => void;

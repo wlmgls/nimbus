@@ -635,6 +635,7 @@ button.chip-main { cursor: pointer; }
 .chip.is-selected { background: var(--primary-soft); color: var(--primary-soft-text); border-color: transparent; }
 .chip.is-disabled { opacity: .45; }
 .chip.is-disabled .chip-main, .chip.is-disabled .chip-remove { cursor: not-allowed; }
+.chip-group { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 
 /* ---------------- SegmentedControl ---------------- */
 .segmented { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-lg); background: var(--bg-inset); }
