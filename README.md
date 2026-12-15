@@ -74,12 +74,13 @@ export default function App() {
 
 ### 切换主题
 
-主题由 `<html data-theme="...">` 控制,可选值:`light`(Stripe)、`dark`(暖灰暗)、`pink`、`neutral`。JS 端:
+主题由 `<html data-theme="...">` 控制,可选值:`light`(Stripe)、`dark`(暖灰暗)、`pink`、`neutral`。不写 `data-theme` 时默认就是 `light`。JS 端:
 
 ```js
 import { setTheme, toggleTheme } from "nimbus/react";
 setTheme("pink");     // 直接设定任意主题
 toggleTheme();        // 在 light / dark 间快速切换
+setTheme("system");   // 跟随系统深浅色,系统切换时自动跟着变,直到再设定别的主题
 ```
 
 ### Storybook 交互 playground
@@ -108,14 +109,14 @@ npm run build-storybook  # 构建静态站
 | 类别 | 关键变量 | 浅色(Stripe) | 暗色(dark) |
 |------|----------|--------------|--------------|
 | 主色 | `--primary` | `#635bff`(渐变) | `#4c7df5` |
-| 背景 | `--bg` / `--bg-elev` | `#f6f9fc` / `#fff` | `#1e1e1d` / `#1e1e1d` |
+| 背景(画布 / 卡片 / 浮层) | `--bg` / `--bg-elev` / `--bg-overlay` | `#f6f9fc` / `#fff` / `#fff` | `#141414` / `#1e1e1d` / `#262624` |
 | 文字 | `--text-strong` / `--text` | `#0a2540` / `#3c4a5e` | `#ececea` / `#c9c9c4` |
 | 边框 | `--border` | `#e6ebf1` | `#2e2e2c` |
 | 圆角 | `--radius` / `--radius-lg` | `8 / 12px` | `6 / 8px` |
 | 阴影 | `--shadow-card` | 柔和多层 | 无(靠边框) |
 | 语义 | `--success/warning/danger/info` | — | — |
-| 状态 | `--status-running/unread/attention/attention-halo/error/paused/done` | `var(--primary)` / `#0f9d8a` / `#c98a1b` / `#f6e7cc` / `#d93b3b` / `#8a8a83` / `#2e9e5b` | `var(--primary)` / `#2cc4ae` / `#d9a03a` / `#3a2f1c` / `#f07068` / `#85857e` / `#3fb871` |
-| 状态光晕 / 分隔 / 行态 | `--status-done-halo` / `--status-error-halo` / `--divider` / `--bg-hover` / `--bg-selected` | `#d7eedf` / `#f6d5d5` / `#ededea` / `#f4f4f2` / `#f0f0ee` | `#1f3a2a` / `#3d2020` / `#2a2a28` / `#262624` / `#2a2a28` |
+| 状态 | `--status-running/unread/attention/attention-halo/error/paused/done` | `var(--primary)` / `#0f9d8a` / `#c98a1b` / `#f6e7cc` / `#d93b3b` / `#8792a2` / `#2e9e5b` | `var(--primary)` / `#2cc4ae` / `#d9a03a` / `#3a2f1c` / `#f07068` / `#85857e` / `#3fb871` |
+| 状态光晕 / 分隔 / 行态 | `--status-done-halo` / `--status-error-halo` / `--divider` / `--bg-hover` / `--bg-selected` | `#d7eedf` / `#f6d5d5` / `#ebeff5` / `#f1f5f9` / `#e9eff6` | `#1f3a2a` / `#3d2020` / `#2a2a28` / `#262624` / `#2a2a28` |
 | 助手正文 / 卡内嵌底 / 分段选中项 | `--text-prose` / `--bg-inset` / `--seg-on` | `#3c4a5e` / `#eef3f8` / `#ffffff` | `#d6d6d1` / `#2a2a28` / `#3a3a38` |
 | 对话时间线刻度 | `--timeline-tick` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
 | 发送键不可用底色 | `--send-disabled` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
@@ -143,7 +144,7 @@ npm run build-storybook  # 构建静态站
 | Alert | `.alert .alert-*` | `<Alert>` | info / success / warning / danger |
 | Modal | `.overlay .modal` | `<Modal>` | 遮罩 + Esc 关闭 |
 | Toast | `.toast` | — | 见 docs 示例(命令式) |
-| Tooltip | `.tooltip` | `<Tooltip>` | 悬停提示 |
+| Tooltip | `.tooltip` | `<Tooltip>` | 悬停或键盘聚焦时提示,读屏可读 |
 | Table | `.table-wrap table.data` | `<Table>` | 主色表头 · 斑马纹 · 行 hover |
 | Avatar | `.avatar` | `<Avatar> <AvatarGroup>` | 图片 / 文字 · md/lg · 叠层 |
 | Pagination | `.pagination` | `<Pagination>` | 省略号折叠 |
@@ -170,25 +171,9 @@ npm run build-storybook  # 构建静态站
 
 完整 API 见 [`docs/components.md`](docs/components.md);token 与 Figma 同步见 [`docs/design-tokens.md`](docs/design-tokens.md)。所有交互组件均带可见焦点环、键盘操作,Modal/Drawer 有焦点陷阱,动画尊重 `prefers-reduced-motion`。
 
-文字对比度按 WCAG AA 普通字号 4.5:1 核算:`--text-strong` / `--text` 在四个主题的 `--bg` / `--bg-subtle` / `--bg-elev` / `--bg-muted` 上均达标。低于 4.5 的组合如下(`--subtle` 用于占位与禁用态,不计入):
+文字对比度按 WCAG AA 核算(普通文字 4.5:1,按钮边框等 UI 3:1),由 `npm run audit` 自动检查:组件真正用到的 132 组前景/背景,外加变量覆盖和 `tokens.json` 同步。四个主题目前全部达标,包括主按钮和危险按钮上的白字、渐变的最浅一端、浮层上的文字和各状态色文字。
 
-| 主题 | 组合 | 对比度 |
-|------|------|--------|
-| `light` | `--muted` / `--bg-subtle`、`--muted` / `--bg-muted` | 4.28 |
-| `light` | `--primary` / `--bg` | 4.45 |
-| `light` | `--primary` / `--bg-subtle`、`--primary` / `--bg-muted` | 4.21 |
-| `neutral` | `--muted` / `--bg-muted` | 3.99 |
-| `neutral` | `--primary` / `--bg-subtle` | 4.24 |
-| `neutral` | `--primary` / `--bg-muted` | 3.69 |
-| `neutral` | `--primary-soft-text` / `--primary-soft` | 4.27 |
-| `dark` | `--primary` / `--bg`、`--primary` / `--bg-elev` | 4.42 |
-| `dark` | `--primary` / `--bg-muted` | 3.70 |
-| `dark` | `--on-primary` / `--primary` | 3.78 |
-| `pink` | `--muted` / `--bg-muted` | 3.99 |
-| `pink` | `--primary` / `--bg`、`--primary` / `--bg-elev` | 3.65 |
-| `pink` | `--primary` / `--bg-subtle` | 3.26 |
-| `pink` | `--primary` / `--bg-muted` | 2.74 |
-| `pink` | `--on-primary` / `--primary` | 3.65 |
+层级规则:页面是一层略深的画布(`--bg`),卡片、表格、输入框是 `--bg-elev`,菜单、弹层、对话框是 `--bg-overlay`。暗色主题里这三层依次变亮,浅色主题里画布比卡片略深。说明、计数、快捷键这类要读的次要文字用 `--muted`;`--subtle` 只留给占位符、禁用态和装饰。
 
 ---
 
@@ -197,10 +182,10 @@ npm run build-storybook  # 构建静态站
 | `data-theme` | 气质 | 主色 | 圆角 | 阴影 |
 |--------------|------|------|------|------|
 | `light` (Stripe) | 紫渐变、精致、温暖 | `#635bff` 渐变 | 8–16px | 柔和多层 |
-| `dark` | 暖灰、低对比、朴素 | `#4c7df5` 纯色 | 6–8px | 几乎无 |
-| `pink` | 粉嫩、柔和、可爱 | `#e0528c` 玫红渐变 | 10–20px | 粉调柔和 |
+| `dark` | 暖灰三层(画布 / 卡片 / 浮层),清晰克制 | `#4c7df5` 纯色 | 6–8px | 几乎无 |
+| `pink` | 粉色画布 + 白卡片、柔和 | `#e0528c` 玫红,按钮用深一档渐变 | 10–20px | 粉调柔和 |
 | `neutral` | 暖灰画布、极简、克制 | `#2f6beb` 蓝 | 6–12px | 极轻 |
 
 ---
 
-_Nimbus DS v1.5 · 单一来源 token + 组件样式库 + React 封装 + 文档 + 示例。_
+_Nimbus DS v1.7 · 单一来源 token + 组件样式库 + React 封装 + 文档 + 示例。_

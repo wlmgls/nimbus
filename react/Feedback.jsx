@@ -1,3 +1,5 @@
+import { cloneElement, isValidElement, useId } from "react";
+
 /** Progress bar. @param {number} value 0-100 */
 export function Progress({ value = 0, color }) {
   return (
@@ -30,13 +32,18 @@ export function Empty({ glyph = "📭", title, description, action, className = 
 
 /** Tooltip. @param {string} content */
 export function Tooltip({ content, children }) {
+  const id = useId();
+  // Link the bubble to a single element child so screen readers announce it; it also opens on keyboard focus.
+  const trigger = isValidElement(children)
+    ? cloneElement(children, { "aria-describedby": [children.props["aria-describedby"], id].filter(Boolean).join(" ") })
+    : children;
   return (
     <span className="tooltip">
-      {children}
-      <span className="bubble" role="tooltip">{content}</span>
+      {trigger}
+      <span className="bubble" role="tooltip" id={id}>{content}</span>
     </span>
   );
 }
 
-/** Spinner. */
-export function Spinner() { return <span className="spinner" style={{ borderTopColor: "var(--primary)" }} aria-label="加载中" />; }
+/** Spinner. Takes the primary colour; @param {string} label  accessible name (default "加载中") */
+export function Spinner({ label = "加载中" }) { return <span className="spinner" role="status" aria-label={label} style={{ color: "var(--primary)" }} />; }

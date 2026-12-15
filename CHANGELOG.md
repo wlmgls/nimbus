@@ -4,6 +4,27 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+### Added
+- **`npm run audit`** (`scripts/audit.mjs`, no dependencies): checks variable coverage in all four themes, `tokens.css` ↔ `tokens.json` sync, and WCAG AA contrast for 132 foreground/background pairs (all pass). `--report` prints the pairs still below AA.
+- **`--bg-overlay`**: surface for floating layers (Menu, Popover, Combobox, DatePicker calendar, CommandPalette, Modal, Drawer). Equal to `--bg-elev` in light / pink / neutral; `#262624` in dark, so floating layers no longer blend into the page.
+- **`--on-danger`** / **`--danger-bg`**: text and fill for danger buttons (`.btn-danger` no longer hardcodes `#fff`; dark uses a deeper red so white text passes AA).
+- **`setTheme("system")`**: follows `prefers-color-scheme` (light / dark) and keeps following it until another theme is set; `isFollowingSystem()` reports it.
+- **`Spinner`**: `label` prop (accessible name, default "加载中") and `role="status"`.
+
+### Changed
+- **Default theme**: the light theme's values also sit on `:root`, so a page without `data-theme` renders as `light` instead of unstyled.
+- **Light theme**: `--divider`, `--bg-hover`, `--bg-selected` and `--status-paused` were warm grays copied from neutral; now cool grays from the Stripe palette (`#ebeff5`, `#f1f5f9`, `#e9eff6`, `#8792a2`). The primary button gradient now runs `#635bff` → `#5249e0` (its light top stop gave white text 3.67:1), with hover `#4a41cc` and press `#4038b8`.
+- **Contrast**: `--muted` darkened slightly in light (`#5f6b7f`), pink (`#7d5566`) and neutral (`#646460`) so it passes 4.5:1 on every surface; neutral `--primary-soft-text` is `#2457cc` (was the same as `--primary`, 4.24:1 on `--bg-subtle`); dark `--subtle` is `#8a8a83`.
+- **Surface layering** (after the Merchly Desktop board): the page is a canvas one step darker than cards. Dark: canvas `#141414`, cards `#1e1e1d`, floating layers `#262624` (cards used to be the same colour as the page). Neutral: canvas `#f2f2f0`, white cards. Pink: canvas `#fbeff3`, white cards. `.table-wrap` and `.accordion` now paint `--bg-elev` so they stay cards on the canvas; neutral and pink `--bg-inset` darkened to stay visible.
+- **Dark theme**: primary button fill `#3d6be0`, hover `#335bc4`, press `#2c50ad` (hover used to get lighter, dropping white text to 2.47:1). Semantic colours aligned with the status palette (`#3fb871` / `#d9a03a` / `#f07068` / `#4c9fd0`) with brighter text variants; softs are 14% tints.
+- **Pink theme**: primary button gradient deepened (`#c83f7c` → `#b8336c`; white text was 2.80:1); semantic colours retuned to sit with the rose accent.
+- **Secondary text**: descriptions, counts, shortcuts, empty states, table headers and hints use `--muted` instead of `--subtle`, which was below 4.5:1 in three themes. `--subtle` stays for placeholders, disabled text and decoration.
+- **`.spinner`** is a standalone class that takes `currentColor`, so the loading spinner shows on secondary / ghost buttons (it was white-only) and the standalone `Spinner` is styled at all (its styles only existed inside `.btn`).
+- **`Button`**: sets `aria-busy` while `loading`.
+- **`Tooltip`**: also opens on keyboard focus (`:focus-within`), and a single element child gets `aria-describedby` pointing at the bubble.
+- **Transitions**: `transition: all` replaced by explicit properties (background, border-color, color, box-shadow, filter) on buttons, select trigger, pagination, chips, icon buttons, segmented items and the code-block copy button.
+- **`tokens.json`**: version now tracks the package (was `1.1.0`).
+
 ## [1.7.0] — 2026-12
 
 ### Added

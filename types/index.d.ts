@@ -222,7 +222,8 @@ export interface EmptyProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
 export const Empty: React.FC<EmptyProps>;
 export interface TooltipProps { content: React.ReactNode; children?: React.ReactNode; }
 export const Tooltip: React.FC<TooltipProps>;
-export const Spinner: React.FC;
+export interface SpinnerProps { /** Accessible name, default "加载中". */ label?: string; }
+export const Spinner: React.FC<SpinnerProps>;
 
 export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; }
 export type IconName =
@@ -300,8 +301,10 @@ export interface ClusterProps extends StackProps {
 export const Cluster: React.FC<ClusterProps>;
 
 // theme helpers
-export function setTheme(name: ThemeName): void;
+/** "system" follows prefers-color-scheme (light/dark) until another theme is set. */
+export function setTheme(name: ThemeName | "system"): void;
 export function getTheme(): ThemeName;
 export function toggleTheme(): ThemeName;
+export function isFollowingSystem(): boolean;
 declare const tokens: Record<string, any>;
 export { tokens };

@@ -19,7 +19,7 @@
 
 - Edit both `tokens/tokens.css` and `tokens/tokens.json` (they must stay in sync).
 - Theme-specific values go in each `[data-theme="…"]` block; theme-agnostic values go in `:root`.
-- Run the self-check (below) to confirm every theme still resolves all variables.
+- Run `npm run audit` to confirm every theme still resolves all variables, the JSON mirrors the CSS, and contrast still holds.
 
 ## Accessibility bar (WCAG 2.1 AA)
 
@@ -30,7 +30,7 @@
 
 ## Self-check
 
-Before shipping, verify: (a) every `var(--x)` used in `nimbus.css` is defined in all four themes, (b) `tokens.json` is valid, (c) no hardcoded hex/z-index outside intentional neutrals, (d) React barrel exports resolve. A reference audit script lives in the project notes.
+Before shipping, run `npm run audit`. It verifies (a) every `var(--x)` used in `nimbus.css` is defined in all four themes, (b) `tokens.json` matches `tokens.css` and the package version, (c) WCAG AA contrast for the pairs components render. Also check by hand that there is no hardcoded hex/z-index outside intentional neutrals and that the React barrel exports resolve.
 
 ## Versioning
 

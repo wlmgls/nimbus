@@ -4,7 +4,7 @@
 
 | Category | Where | Examples |
 |----------|-------|----------|
-| Color (per theme) | `[data-theme]` | `--bg`, `--text-strong`, `--primary`, `--success`, `*-soft` |
+| Color (per theme) | `[data-theme]` (light also on `:root`, so it is the default) | `--bg`, `--bg-overlay`, `--text-strong`, `--primary`, `--on-primary`, `--on-danger`, `--success`, `*-soft` |
 | State & surfaces (per theme) | `[data-theme]` | `--status-*` (incl. halos `--status-done-halo`, `--status-error-halo`), `--divider`, `--bg-hover`, `--bg-selected`, `--bg-inset`, `--seg-on`, `--text-prose`, `--timeline-tick`, `--send-disabled` |
 | Typography | `:root` | `--font-sans/mono`, `--fs-2xs`, `--fs-xs…2xl`, `--fw-*`, `--lh-none`, `--lh-*` |
 | Spacing | `:root` | `--sp-1 … --sp-12` (4pt grid) |
@@ -47,8 +47,21 @@ Components keep using `--primary`; only the semantic layer references primitives
 
 > Colors, spacing, radius, and shadows map cleanly to Figma variables. Gradients (`primaryGradient`) and shadow strings are stored as raw values Figma reads as strings.
 
-## Contrast
+## Surfaces
 
-Text contrast is checked against WCAG AA for normal text (4.5:1); see the README paragraph starting「文字对比度按 WCAG AA 普通字号 4.5:1 核算」for results and the combinations that fall below it.
+| Token | Used by | Notes |
+|-------|---------|-------|
+| `--bg` | page canvas | one step darker than cards in every theme (dark `#141414`, neutral `#f2f2f0`, pink `#fbeff3`), so cards read without heavy borders or shadows |
+| `--bg-elev` | cards, inputs, tables, accordions | white in the light themes, `#1e1e1d` in dark |
+| `--bg-overlay` | menus, popovers, combobox, calendar, command palette, modal, drawer | equals `--bg-elev` in the light themes; `#262624` in dark so floating layers read as raised |
+| `--bg-subtle` / `--bg-muted` / `--bg-inset` | headers, footers, hover, segmented track | |
 
-Re-run the contrast check after changing any color token (see `CONTRIBUTING.md`). A reference audit script is kept with the project.
+## Contrast & self-check
+
+`npm run audit` (no dependencies) checks three things and exits non-zero on a problem:
+
+1. every `var(--x)` in `css/nimbus.css` resolves in all four themes;
+2. every theme token in `tokens.css` has the same value in `tokens.json`, and the JSON version matches `package.json`;
+3. WCAG AA contrast for the foreground/background pairs the components render (text 4.5:1, UI 3:1). Translucent fills are composited over the page, and gradients are judged by their weakest stop.
+
+All pairs pass today. To accept a known shortfall temporarily, add it to `PENDING` in `scripts/audit.mjs`; it then prints as a warning instead of failing. `npm run audit -- --report` prints any failing or pending pairs as a Markdown table.
