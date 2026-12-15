@@ -155,9 +155,10 @@ body {
 .check-button:has(input:disabled), .check-card:has(input:disabled) { opacity: .45; cursor: not-allowed; }
 .check-button.is-error, .check-card.is-error { border-color: var(--danger); }
 .radio-group, .checkbox-group { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.radio-group-default, .checkbox-group-vertical { flex-direction: column; }
-.checkbox-group-horizontal { flex-direction: row; }
+.radio-group-default, .radio-group-vertical, .checkbox-group-vertical { flex-direction: column; }
+.radio-group-horizontal, .checkbox-group-horizontal { flex-direction: row; }
 .radio-group-card, .checkbox-group-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--grid-min, 240px), 1fr)); }
+.radio-group-card.radio-group-vertical, .checkbox-group-card.checkbox-group-vertical { grid-template-columns: 1fr; }
 .switch { display: inline-flex; align-items: center; gap: var(--sp-2); cursor: pointer; color: var(--text); user-select: none; }
 .switch:focus-visible { outline: none; }
 .switch:focus-visible .track { box-shadow: var(--shadow-focus); }

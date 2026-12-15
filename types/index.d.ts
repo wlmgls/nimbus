@@ -80,6 +80,7 @@ export interface RadioGroupProps<V = any> {
   defaultValue?: V;
   onChange?: (value: V) => void;
   variant?: "default" | "button" | "card";
+  direction?: "vertical" | "horizontal";
   error?: React.ReactNode;
   className?: string;
   "aria-label"?: string;
