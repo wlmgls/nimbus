@@ -4,6 +4,17 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+## [1.8.0] — 2026-12
+
+### Added
+- **`Text`**: new typography primitive (`variant`: `"title" | "body" | "caption"`, `tone`: `"default" | "muted" | "strong" | "subtle" | "attention" | "success" | "danger"`, `weight`: `"regular" | "medium" | "semibold"`, `as`, `truncate`) and `.text` / `.text-{title|body|caption}` / `.text-{muted|strong|subtle|attention|success|danger}` / `.text-{regular|medium|semibold}` / `.text-truncate` classes.
+- **`Spinner`**: standalone usage outside `.btn` with `size` (`"xs" | "sm" | "md"` using `--icon-{xs|sm|md}` tokens), `role="status"`, `aria-label` pass-through, and `prefers-reduced-motion` animation stop; `--icon-xs` (`12px`) token added.
+- **`RadioGroup`**: `direction` (`"vertical" | "horizontal"`) supporting `default`, `button`, and `card` variants (`.radio-group-vertical`, `.radio-group-horizontal`).
+- **`Icon`**: `maximize` and `minimize` 16×16 stroke icons, plus `tone` (`"default" | "muted" | "primary" | "attention" | "success" | "danger"`) with `.icon-{muted|primary|attention|success|danger}` classes.
+
+### Fixed
+- **`Card`**: aligned `.card-flat .card-head` and `.card-flat .card-foot` horizontal padding with `.card-body` (`--sp-4`), added `gap` on `.card-head` and flex alignment on `.card-head h4` so `ReactNode` icon + title pairs align cleanly with `headerExtra` badges.
+
 ## [1.7.0] — 2026-12
 
 ### Added
