@@ -3,11 +3,11 @@ import Pagination from "./Pagination.jsx";
 
 /**
  * DataTable — Table with column sorting, global filter, and optional pagination.
- * @param {{key:string,header:string,sortable?:boolean,render?:(row)=>any}[]} columns
+ * @param {{key:string,header:React.ReactNode,sortable?:boolean,render?:(row)=>any,align?:"left"|"center"|"right",nowrap?:boolean,width?:string}[]} columns
  * @param {object[]} rows
  * @param {boolean} searchable
  * @param {number} pageSize  enables pagination when > 0
- * @param {"default"|"plain"} variant  plain: quiet header, no zebra / hover fill
+ * @param {"default"|"plain"|"subtle"} variant  plain: quiet header, no zebra / hover fill; subtle: light neutral header
  */
 export default function DataTable({ columns = [], rows = [], searchable = true, pageSize = 0, variant = "default" }) {
   const [sortKey, setSortKey] = useState(null);
@@ -54,13 +54,15 @@ export default function DataTable({ columns = [], rows = [], searchable = true, 
         </div>
       )}
       <div className={variant === "plain" ? "table-wrap table-wrap-plain" : "table-wrap"}>
-        <table className={variant === "plain" ? "data data-plain" : "data"}>
+        <table className={["data", variant === "plain" ? "data-plain" : "", variant === "subtle" ? "data-subtle" : ""].filter(Boolean).join(" ")}>
           <thead>
             <tr>
               {columns.map((c) => {
                 const isSorted = sortKey === c.key;
+                const cls = [c.sortable ? "sortable" : "", c.align ? `cell-${c.align}` : "", c.nowrap ? "cell-nowrap" : ""].filter(Boolean).join(" ") || undefined;
                 return (
-                  <th key={c.key} className={c.sortable ? "sortable" : ""}
+                  <th key={c.key} className={cls}
+                    style={c.width ? { width: c.width } : undefined}
                     aria-sort={isSorted ? (dir === "asc" ? "ascending" : "descending") : undefined}
                     onClick={() => toggleSort(c)}>
                     {c.header}
@@ -75,7 +77,10 @@ export default function DataTable({ columns = [], rows = [], searchable = true, 
               ? <tr><td colSpan={columns.length}><div className="datatable-empty">无匹配数据</div></td></tr>
               : view.map((row, i) => (
                 <tr key={row.id ?? i}>
-                  {columns.map((c) => <td key={c.key}>{c.render ? c.render(row) : row[c.key]}</td>)}
+                  {columns.map((c) => {
+                    const cls = [c.align ? `cell-${c.align}` : "", c.nowrap ? "cell-nowrap" : ""].filter(Boolean).join(" ") || undefined;
+                    return <td key={c.key} className={cls}>{c.render ? c.render(row) : row[c.key]}</td>;
+                  })}
                 </tr>
               ))}
           </tbody>

@@ -138,12 +138,19 @@ export interface MenuProps {
 }
 export const Menu: React.FC<MenuProps>;
 
-export interface TableColumn<T = any> { key: string; header: React.ReactNode; render?: (row: T) => React.ReactNode; }
-export interface TableProps<T = any> { columns: TableColumn<T>[]; rows: T[]; variant?: "default" | "plain"; className?: string; }
+export interface TableColumn<T = any> {
+  key: string;
+  header: React.ReactNode;
+  render?: (row: T) => React.ReactNode;
+  align?: "left" | "center" | "right";
+  nowrap?: boolean;
+  width?: string;
+}
+export interface TableProps<T = any> { columns: TableColumn<T>[]; rows: T[]; variant?: "default" | "plain" | "subtle"; className?: string; }
 export const Table: React.FC<TableProps>;
 
 export interface DataTableColumn<T = any> extends TableColumn<T> { sortable?: boolean; }
-export interface DataTableProps<T = any> { columns: DataTableColumn<T>[]; rows: T[]; searchable?: boolean; pageSize?: number; variant?: "default" | "plain"; }
+export interface DataTableProps<T = any> { columns: DataTableColumn<T>[]; rows: T[]; searchable?: boolean; pageSize?: number; variant?: "default" | "plain" | "subtle"; }
 export const DataTable: React.FC<DataTableProps>;
 
 export interface TreeNode { id: string; label: React.ReactNode; children?: TreeNode[]; }

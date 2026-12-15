@@ -58,14 +58,14 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ## Display
 
 ### Badge / Avatar / Table / Pagination
-`<Badge tone dot shape size icon>` · `<Avatar initials src size>` `<AvatarGroup>` · `<Table columns rows variant>` · `<Pagination total page onChange>` · classes `.badge .badge-{neutral|primary|success|warning|danger|info} .badge-rect .badge-sm .badge-ic` · `.table-wrap(-plain) table.data(.data-plain)`
+`<Badge tone dot shape size icon>` · `<Avatar initials src size>` `<AvatarGroup>` · `<Table columns rows variant>` · `<Pagination total page onChange>` · classes `.badge .badge-{neutral|primary|success|warning|danger|info} .badge-rect .badge-sm .badge-ic` · `.table-wrap(-plain) table.data(.data-plain|.data-subtle) .cell-{left|center|right} .cell-nowrap`
 - **V**: Badge tone neutral / primary / success / warning / danger / info; `shape` pill (default) / rect (`.badge-rect`); `size` md / sm (`.badge-sm`); `icon` renders in `.badge-ic` after the dot (`aria-hidden`).
-- Table: primary-colored header, zebra rows, row hover. `variant="plain"`: transparent header in `--subtle`, `--divider` row lines, no zebra / hover fill, no shadow. Pagination collapses with `…`.
+- Table: primary-colored header, zebra rows, row hover. `variant="subtle"`: light neutral header (`--bg-subtle` + `--text-strong`), keeps zebra rows and row hover. `variant="plain"`: transparent header in `--subtle`, `--divider` row lines, no zebra / hover fill, no shadow. Columns accept `align` (`"left" | "center" | "right"`), `nowrap` (single-line ellipsis), and `width` (applied to `<th>`). Pagination collapses with `…`.
 - **A11y**: Pagination buttons are native `<button>` with focus rings; disabled prev/next.
 
 ### DataTable
-`<DataTable columns rows searchable pageSize variant>` · classes `.datatable table.data th.sortable` (+ `.table-wrap-plain table.data-plain` when `variant="plain"`, same look as Table plain)
-- Column sorting (click sortable header → asc/desc, `aria-sort`), global filter input, optional pagination (`pageSize`). Columns: `{key, header, sortable?, render?}`.
+`<DataTable columns rows searchable pageSize variant>` · classes `.datatable table.data th.sortable` (+ `.table-wrap-plain table.data-plain` / `table.data-subtle` for `variant`)
+- Column sorting (click sortable header → asc/desc, `aria-sort`), global filter input, optional pagination (`pageSize`). Columns: `{key, header, sortable?, render?, align?, nowrap?, width?}`.
 
 ### Tree
 `<Tree data defaultExpanded onSelect>` · classes `.tree .tree-row .tree-toggle`

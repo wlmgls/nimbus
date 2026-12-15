@@ -279,6 +279,12 @@ table.data-plain thead th + th { box-shadow: none; }
 table.data-plain tbody td { border-bottom-color: var(--divider); }
 table.data-plain tbody td:first-child { color: var(--text); font-weight: inherit; }
 table.data-plain tbody tr:nth-child(even), table.data-plain tbody tr:hover { background: transparent; }
+table.data-subtle thead th { background: var(--bg-subtle); color: var(--text-strong); border-bottom: 1px solid var(--border); }
+table.data-subtle thead th + th { box-shadow: none; }
+table.data th.cell-left, table.data td.cell-left { text-align: left; }
+table.data th.cell-center, table.data td.cell-center { text-align: center; }
+table.data th.cell-right, table.data td.cell-right { text-align: right; }
+table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
 
 /* ---------------- Avatar ---------------- */
 .avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: #fff; flex-shrink: 0; }

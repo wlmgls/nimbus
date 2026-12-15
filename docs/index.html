@@ -341,8 +341,11 @@
             <button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">…</button><button class="page-btn">12</button><button class="page-btn">›</button>
           </div>
         </div>
-        <div class="lab">素表头</div>
-        <div class="table-wrap table-wrap-plain"><table class="data data-plain"><thead><tr><th>成员</th><th>角色</th><th>最近活跃</th></tr></thead><tbody><tr><td>李明</td><td>管理员</td><td>2 分钟前</td></tr><tr><td>王芳</td><td>编辑者</td><td>1 小时前</td></tr><tr><td>张伟</td><td>访客</td><td>3 天前</td></tr></tbody></table></div>
+        <div class="lab">素表头 · 浅表头（subtle）与列对齐 / 宽度 / 不换行省略</div>
+        <div class="stack" style="--gap:var(--sp-4)">
+          <div class="table-wrap table-wrap-plain"><table class="data data-plain"><thead><tr><th>成员</th><th>角色</th><th>最近活跃</th></tr></thead><tbody><tr><td>李明</td><td>管理员</td><td>2 分钟前</td></tr><tr><td>王芳</td><td>编辑者</td><td>1 小时前</td></tr><tr><td>张伟</td><td>访客</td><td>3 天前</td></tr></tbody></table></div>
+          <div class="table-wrap"><table class="data data-subtle"><thead><tr><th style="width:120px">成员</th><th class="cell-center">角色</th><th class="cell-nowrap">摘要</th><th class="cell-right" style="width:100px">调用量</th></tr></thead><tbody><tr><td>李明</td><td class="cell-center">管理员</td><td class="cell-nowrap">负责核心工作流编排与权限审计配置，超出宽度时自动省略</td><td class="cell-right">12,480</td></tr><tr><td>王芳</td><td class="cell-center">编辑者</td><td class="cell-nowrap">日常模板维护</td><td class="cell-right">3,210</td></tr></tbody></table></div>
+        </div>
       </div>
     </section>
 
