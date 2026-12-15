@@ -27,7 +27,7 @@ const Button = forwardRef(function Button({
     className,
   ].filter(Boolean).join(" ");
   return (
-    <button ref={ref} type={type} className={cls} disabled={disabled || loading} {...props}>
+    <button ref={ref} type={type} className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
       {loading && <span className="spinner" aria-hidden="true" />}
       {children}
     </button>

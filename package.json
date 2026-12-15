@@ -28,6 +28,7 @@
   },
   "keywords": ["design-system", "design-tokens", "react", "components", "css-variables", "theming"],
   "scripts": {
+    "audit": "node scripts/audit.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static"
   },

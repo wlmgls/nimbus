@@ -40,4 +40,4 @@ export { default as DescriptionList } from "./DescriptionList.jsx";
 export { Stack, Cluster } from "./Layout.jsx";
 
 // theme helpers
-export { setTheme, getTheme, toggleTheme, default as tokens } from "./tokens.js";
+export { setTheme, getTheme, toggleTheme, isFollowingSystem, default as tokens } from "./tokens.js";
