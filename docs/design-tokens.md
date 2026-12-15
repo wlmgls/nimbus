@@ -6,7 +6,7 @@
 |----------|-------|----------|
 | Color (per theme) | `[data-theme]` (light also on `:root`, so it is the default) | `--bg`, `--bg-overlay`, `--text-strong`, `--primary`, `--on-primary`, `--on-danger`, `--success`, `*-soft` |
 | State & surfaces (per theme) | `[data-theme]` | `--status-*` (incl. halos `--status-done-halo`, `--status-error-halo`), `--divider`, `--bg-hover`, `--bg-selected`, `--bg-inset`, `--seg-on`, `--text-prose`, `--timeline-tick`, `--send-disabled` |
-| Typography | `:root` | `--font-sans/mono`, `--fs-2xs`, `--fs-xs…2xl`, `--fw-*`, `--lh-none`, `--lh-*` |
+| Typography | `:root` | `--font-sans/mono`, `--fs-2xs…3xl`, `--fw-*`, `--lh-xs…3xl` (px) and `--lh-none/tight/normal/prose` (ratios), `--tracking-tight`, `--type-*` roles |
 | Spacing | `:root` | `--sp-1 … --sp-12` (4pt grid) |
 | Radius / Shadow (per theme) | `[data-theme]` | `--radius-xs`, `--radius(-lg/-xl)`, `--radius-full`, `--shadow-card/pop/input/seg/composer`, `--shadow-focus(-sm)` (focus rings) |
 | Overlay | `:root` | `--scrim` |
@@ -14,6 +14,26 @@
 | Layout | `:root` | `--bp-*`, `--container-*`, `--z-*`, `--control-sm/md/lg` (button / input / select height), `--modal-sm/md/lg` (dialog width), `--dot-sm/md/lg` (status dot size) |
 | Icon | `:root` | `--icon-sm/md/lg` |
 | Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
+
+## Type roles
+
+Components and pages pick a role, not a raw size. Each role is a size with its own line height on the 4px grid, so text never lands on half pixels. Use them as `font: var(--type-*)` or through `<Text variant>`.
+
+| Role | Size / line height | Weight | Use for |
+|------|--------------------|--------|---------|
+| `--type-display` | 28 / 36 | semibold | KPI numbers (`.stat-value`); tabular figures, `--tracking-tight` |
+| `--type-page` | 22 / 30 | semibold | page titles |
+| `--type-heading` | 18 / 26 | semibold | section headings |
+| `--type-title-lg` | 16 / 24 | semibold | modal and drawer titles |
+| `--type-title` | 14 / 20 | semibold | card and list titles |
+| `--type-body` | 14 / 22 | regular | reading text |
+| `--type-label` | 13 / 20 | medium | field labels, buttons |
+| `--type-ui` | 13 / 20 | regular | controls, menus, table cells, card text |
+| `--type-caption` | 12 / 16 | regular | hints, meta, timestamps |
+
+Buttons, inputs, selects and textareas all use 13px text (14px for `.btn-lg`). `--fs-2xs` (11px) is only for digits, Latin and mono text such as keyboard keys; Chinese at 11px blurs. Negative letter-spacing is only for display numbers: on Chinese it squeezes the characters together.
+
+The font stack lists Latin faces first, then Chinese faces for each platform: PingFang SC and Hiragino Sans GB (Apple), Microsoft YaHei (Windows), Noto Sans SC (Linux and Android).
 
 Source of truth: `tokens/tokens.css` (consumed by CSS) mirrored in `tokens/tokens.json` (machine-readable). Keep them in sync.
 
