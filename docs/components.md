@@ -120,8 +120,9 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **SectionLabel**: group heading with text, `count` (rendered whenever not `null` / `undefined`, `0` included) and `actions` shown on hover / focus at the right.
 - **A11y**: selected rows have `aria-current="true"` on `.list-item-main`; Enter / Space are handled by the native button.
 
-### Layout primitives
-`.container(-sm|md|xl)` · `.stack` · `.cluster` · `.grid-auto` (`--grid-min`) · `.grid-2` (collapses ≤768px). Override gap via `style="--gap: var(--sp-2)"`.
+### Layout primitives (`Stack` / `Cluster`)
+`<Stack gap align justify as className>` · `<Cluster gap align justify wrap as className>` · classes `.container(-sm|md|xl)` · `.stack` · `.cluster` · `.cluster-nowrap` · `.gap-{1|2|3|4|5|6|8|10|12}` · `.align-{start|center|end|stretch|baseline}` · `.justify-{start|center|end|between|around|evenly}` · `.grid-auto` (`--grid-min`) · `.grid-2` (collapses ≤768px).
+- `gap` maps to `--sp-*` tokens via `.gap-*` modifier classes (or override via `style="--gap: var(--sp-2)"`). `Cluster` defaults `wrap` to `true`; pass `wrap={false}` for `.cluster-nowrap`. `as` defaults to `"div"`.
 
 ### Divider
 `<Divider orientation className>` · classes `.divider .divider-{horizontal|vertical}`

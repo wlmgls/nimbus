@@ -37,6 +37,7 @@ export { default as Chip } from "./Chip.jsx";
 export { default as SegmentedControl } from "./SegmentedControl.jsx";
 export { default as Divider } from "./Divider.jsx";
 export { default as DescriptionList } from "./DescriptionList.jsx";
+export { Stack, Cluster } from "./Layout.jsx";
 
 // theme helpers
 export { setTheme, getTheme, toggleTheme, default as tokens } from "./tokens.js";

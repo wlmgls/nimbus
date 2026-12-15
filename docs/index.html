@@ -68,10 +68,17 @@
       <h2>布局 Layout</h2>
       <p class="sub">布局机制(flex/grid)不 tokenize,但间距、断点、容器宽度、层级都走 token。以下是布局原语工具类,可用 <code>--gap</code> / <code>--grid-min</code> 覆盖。</p>
       <div class="demo">
-        <div class="lab">.cluster — 横向换行</div>
-        <div class="cluster">
-          <span class="badge badge-primary">标签一</span><span class="badge badge-success">标签二</span>
-          <span class="badge badge-warning">标签三</span><button class="btn btn-secondary btn-sm">按钮</button>
+        <div class="lab">.stack / .cluster — 间距与对齐修饰类</div>
+        <div class="stack gap-2">
+          <div class="cluster gap-2 justify-between">
+            <span class="badge badge-primary">Stack + Cluster</span>
+            <span class="badge badge-neutral">gap-2 · justify-between</span>
+          </div>
+          <div class="cluster gap-3">
+            <span class="badge badge-success">标签二</span>
+            <span class="badge badge-warning">标签三</span>
+            <button class="btn btn-secondary btn-sm">按钮</button>
+          </div>
         </div>
         <div class="lab">.grid-auto — 自适应网格(窄屏自动换行,无需媒体查询)</div>
         <div class="grid-auto" style="--grid-min:160px">

@@ -281,6 +281,21 @@ export interface DescriptionListProps extends React.HTMLAttributes<HTMLDListElem
 }
 export const DescriptionList: React.FC<DescriptionListProps>;
 
+export type SpaceToken = "1" | "2" | "3" | "4" | "5" | "6" | "8" | "10" | "12";
+export type FlexAlign = "start" | "center" | "end" | "stretch" | "baseline";
+export type FlexJustify = "start" | "center" | "end" | "between" | "around" | "evenly";
+export interface StackProps extends React.HTMLAttributes<HTMLElement> {
+  gap?: SpaceToken;
+  align?: FlexAlign;
+  justify?: FlexJustify;
+  as?: React.ElementType;
+}
+export const Stack: React.FC<StackProps>;
+export interface ClusterProps extends StackProps {
+  wrap?: boolean;
+}
+export const Cluster: React.FC<ClusterProps>;
+
 // theme helpers
 export function setTheme(name: ThemeName): void;
 export function getTheme(): ThemeName;
