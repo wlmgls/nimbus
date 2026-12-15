@@ -28,6 +28,7 @@ const Slider = forwardRef(function Slider({
   const inputId = id || autoId;
   const errId = `${inputId}-err`;
   const describedBy = [error ? errId : null, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
+  const pct = max > min ? ((Math.min(Math.max(val, min), max) - min) / (max - min)) * 100 : 0;
   const handle = (e) => { const v = Number(e.target.value); setInternal(v); onChange?.(v); };
   return (
     <div className="slider">
@@ -47,6 +48,7 @@ const Slider = forwardRef(function Slider({
           aria-valuemin={min}
           aria-valuemax={max}
           {...props}
+          style={{ "--val": `${pct}%`, ...props.style }}
           aria-invalid={error ? true : ariaInvalid}
           aria-describedby={describedBy}
         />

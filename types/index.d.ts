@@ -172,11 +172,11 @@ export interface TableColumn<T = any> {
   nowrap?: boolean;
   width?: string;
 }
-export interface TableProps<T = any> { columns: TableColumn<T>[]; rows: T[]; variant?: "default" | "plain" | "subtle"; className?: string; }
+export interface TableProps<T = any> { columns: TableColumn<T>[]; rows: T[]; variant?: "default" | "plain" | "subtle" | "brand"; className?: string; }
 export const Table: React.FC<TableProps>;
 
 export interface DataTableColumn<T = any> extends TableColumn<T> { sortable?: boolean; }
-export interface DataTableProps<T = any> { columns: DataTableColumn<T>[]; rows: T[]; searchable?: boolean; pageSize?: number; variant?: "default" | "plain" | "subtle"; }
+export interface DataTableProps<T = any> { columns: DataTableColumn<T>[]; rows: T[]; searchable?: boolean; pageSize?: number; variant?: "default" | "plain" | "subtle" | "brand"; }
 export const DataTable: React.FC<DataTableProps>;
 
 export interface TreeNode { id: string; label: React.ReactNode; children?: TreeNode[]; }
@@ -207,7 +207,7 @@ export interface RichEditorProps {
 }
 export const RichEditor: React.FC<RichEditorProps>;
 
-export interface AvatarProps extends React.HTMLAttributes<HTMLElement> { initials?: string; src?: string; size?: "md" | "lg"; color?: string; }
+export interface AvatarProps extends React.HTMLAttributes<HTMLElement> { initials?: string; src?: string; size?: "md" | "lg"; tone?: "primary" | "success" | "warning" | "danger" | "info" | "neutral"; /** Solid background with white text; overrides tone. */ color?: string; }
 export const Avatar: React.FC<AvatarProps>;
 export const AvatarGroup: React.FC<React.HTMLAttributes<HTMLDivElement>>;
 
@@ -332,6 +332,30 @@ export const Text: React.FC<TextProps>;
 
 // theme helpers
 /** "system" follows prefers-color-scheme (light/dark) until another theme is set. */
+// SideNav
+export const SideNav: React.FC<React.HTMLAttributes<HTMLElement>>;
+export const SideNavSection: React.FC<React.HTMLAttributes<HTMLDivElement>>;
+export interface NavItemProps extends React.HTMLAttributes<HTMLElement> { icon?: React.ReactNode; active?: boolean; count?: number | string; href?: string; }
+export const NavItem: React.FC<NavItemProps>;
+
+// Steps
+export type StepStatus = "done" | "running" | "waiting" | "error" | "todo";
+export const Steps: React.FC<React.OlHTMLAttributes<HTMLOListElement>>;
+export interface StepProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, "title"> { status?: StepStatus; title?: React.ReactNode; desc?: React.ReactNode; meta?: React.ReactNode; mark?: React.ReactNode; }
+export const Step: React.FC<StepProps>;
+
+// Stat
+export interface StatProps extends React.HTMLAttributes<HTMLDivElement> { label?: React.ReactNode; value?: React.ReactNode; delta?: React.ReactNode; trend?: "up" | "down" | "flat"; }
+export const Stat: React.FC<StatProps>;
+
+// SettingRow
+export interface SettingRowProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { title?: React.ReactNode; description?: React.ReactNode; }
+export const SettingRow: React.FC<SettingRowProps>;
+
+// Kbd
+export interface KbdProps extends React.HTMLAttributes<HTMLElement> { keys?: React.ReactNode[]; }
+export const Kbd: React.FC<KbdProps>;
+
 export function setTheme(name: ThemeName | "system"): void;
 export function getTheme(): ThemeName;
 export function toggleTheme(): ThemeName;

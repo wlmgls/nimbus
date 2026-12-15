@@ -1,6 +1,6 @@
 /**
  * Card — container with optional header/footer.
- * @param {"default"|"flat"} variant  flat: no shadow, larger radius, compact header/footer
+ * @param {"default"|"flat"} variant  flat: no shadow, compact header/footer
  * @param {"default"|"attention"|"danger"} tone  border accent only, keeps card background
  */
 export default function Card({ title, headerExtra, footer, variant = "default", tone = "default", children, className = "", ...props }) {

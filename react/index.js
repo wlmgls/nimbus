@@ -40,6 +40,11 @@ export { default as Divider } from "./Divider.jsx";
 export { default as DescriptionList } from "./DescriptionList.jsx";
 export { Stack, Cluster } from "./Layout.jsx";
 export { default as Text } from "./Text.jsx";
+export { SideNav, SideNavSection, NavItem } from "./SideNav.jsx";
+export { Steps, Step } from "./Steps.jsx";
+export { default as Stat } from "./Stat.jsx";
+export { default as SettingRow } from "./SettingRow.jsx";
+export { default as Kbd } from "./Kbd.jsx";
 
 // theme helpers
 export { setTheme, getTheme, toggleTheme, isFollowingSystem, default as tokens } from "./tokens.js";

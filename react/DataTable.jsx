@@ -7,7 +7,7 @@ import Pagination from "./Pagination.jsx";
  * @param {object[]} rows
  * @param {boolean} searchable
  * @param {number} pageSize  enables pagination when > 0
- * @param {"default"|"plain"|"subtle"} variant  plain: quiet header, no zebra / hover fill; subtle: light neutral header
+ * @param {"default"|"plain"|"subtle"|"brand"} variant  default: neutral grey header; plain: quiet header, no zebra / hover fill; subtle: grey header with strong text; brand: primary-filled header (the pre-1.10 default)
  */
 export default function DataTable({ columns = [], rows = [], searchable = true, pageSize = 0, variant = "default" }) {
   const [sortKey, setSortKey] = useState(null);
@@ -54,7 +54,7 @@ export default function DataTable({ columns = [], rows = [], searchable = true, 
         </div>
       )}
       <div className={variant === "plain" ? "table-wrap table-wrap-plain" : "table-wrap"}>
-        <table className={["data", variant === "plain" ? "data-plain" : "", variant === "subtle" ? "data-subtle" : ""].filter(Boolean).join(" ")}>
+        <table className={["data", variant === "plain" ? "data-plain" : "", variant === "subtle" ? "data-subtle" : "", variant === "brand" ? "data-brand" : ""].filter(Boolean).join(" ")}>
           <thead>
             <tr>
               {columns.map((c) => {
