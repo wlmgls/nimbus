@@ -9,6 +9,7 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ### Button
 `<Button variant tone size loading disabled type>` · classes `.btn .btn-{primary|secondary|ghost|danger} .btn-inverse .btn-{sm|lg}`
 - **V**: primary / secondary / ghost / danger · `tone` default / inverse (`.btn-inverse`: light foreground for dark scrims, `--inverse-*` tokens) · sizes sm / md / lg (heights from `--control-sm|md|lg`) · **S**: default, hover, active, disabled, loading, focus-visible
+- **Disabled**: a solid `--bg-muted` fill with `--subtle` text instead of fading the button (secondary and ghost stay transparent; secondary keeps a `--border` outline). A `loading` button is disabled too but keeps its colours.
 - `type` defaults to `"button"`, so a Button inside a `<form>` does not submit it; pass `type="submit"` for a submit button. `ref` lands on the native `<button>`.
 - **A11y**: native `<button>`, visible focus ring, `disabled` blocks interaction.
 
@@ -38,6 +39,7 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **V**: Checkbox / Radio `variant` default / button (bordered, `--control-md` high) / card (bordered block, label + `description`); checked, hover, focus-visible and disabled states on button / card use `:has()`. With `description` the text renders as `.check-text > .check-label + .check-desc`.
 - **RadioGroup / CheckboxGroup**: `options` are strings or `{value, label, description?, disabled?}`; controlled via `value` or uncontrolled via `defaultValue`; values compared with `===`, `onChange` gets the original value (array for CheckboxGroup). Optional `label` and `error` wrap the group in `.field`. Both support `disabled` (disables the entire group, in addition to per-option `disabled`) and `direction` `"vertical" | "horizontal"` across `default`, `button`, and `card` variants (RadioGroup defaults to `"vertical"` for `default` and `"horizontal"` for `button`/`card`; CheckboxGroup defaults to `"vertical"`). `ref` and extra props forward to the group container (`role="radiogroup"` / `role="group"`).
 - **A11y**: RadioGroup is `role="radiogroup"`, CheckboxGroup is `role="group"`, both with `aria-labelledby` when `label` is set and `aria-invalid`/`aria-describedby` when `error` is set. Checkbox and Slider forward `ref` and extra props to their native `<input>`, and link `error` via `aria-invalid` and `aria-describedby`. Switch has `role="switch"`, `aria-checked`, keyboard Enter/Space, focus ring on track. Slider uses native range + `aria-valuenow/min/max`.
+- **Slider look**: the track is `--bg-muted` with a `--primary` fill up to the thumb; the fill reads the `--val` custom property (0%–100%) on the `<input>`, which the React `Slider` sets from `value`, `min` and `max`. Plain HTML users set `style="--val: 40%"` themselves. Thumb: `--bg-elev` with a 2px `--primary` ring (WebKit and Firefox).
 
 ### IconButton
 `<IconButton size variant tone shape active label type>` · classes `.icon-btn .icon-btn-{xs|sm|lg} .icon-btn-{outline|primary} .icon-btn-inverse .icon-btn-circle .icon-btn.active`
@@ -63,13 +65,14 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ## Display
 
 ### Badge / Avatar / Table / Pagination
-`<Badge tone dot shape size icon>` · `<Avatar initials src size>` `<AvatarGroup>` · `<Table columns rows variant>` · `<Pagination total page onChange>` · classes `.badge .badge-{neutral|primary|success|warning|danger|info} .badge-rect .badge-sm .badge-ic` · `.table-wrap(-plain) table.data(.data-plain|.data-subtle) .cell-{left|center|right} .cell-nowrap`
+`<Badge tone dot shape size icon>` · `<Avatar initials src size tone color>` `<AvatarGroup>` · `<Table columns rows variant>` · `<Pagination total page onChange>` · classes `.badge .badge-{neutral|primary|success|warning|danger|info} .badge-rect .badge-sm .badge-ic` · `.avatar .avatar-lg .avatar-{success|warning|danger|info|neutral}` · `.table-wrap(-plain) table.data(.data-plain|.data-subtle|.data-brand) .cell-{left|center|right} .cell-nowrap`
 - **V**: Badge tone neutral / primary / success / warning / danger / info; `shape` pill (default) / rect (`.badge-rect`); `size` md / sm (`.badge-sm`); `icon` renders in `.badge-ic` after the dot (`aria-hidden`).
-- Table: primary-colored header, zebra rows, row hover. `variant="subtle"`: light neutral header (`--bg-subtle` + `--text-strong`), keeps zebra rows and row hover. `variant="plain"`: transparent header in `--subtle`, `--divider` row lines, no zebra / hover fill, no shadow. Columns accept `align` (`"left" | "center" | "right"`), `nowrap` (single-line ellipsis), and `width` (applied to `<th>`). Pagination collapses with `…`.
+- Avatar: tinted fill with matching text, `tone` primary (default: `--primary-soft` / `--primary-soft-text`) / success / warning / danger / info / neutral (`.avatar-{tone}`). `color` still works and paints a solid background with white text, overriding `tone`.
+- Table: neutral header (`--bg-subtle`, `--muted` text, medium weight, no uppercase), zebra rows, row hover. `variant="brand"` (`.data-brand`): the primary-filled uppercase header that was the default before. `variant="subtle"`: the same grey header with `--text-strong` text, keeps zebra rows and row hover. `variant="plain"`: transparent header in `--subtle`, `--divider` row lines, no zebra / hover fill, no shadow. Columns accept `align` (`"left" | "center" | "right"`), `nowrap` (single-line ellipsis), and `width` (applied to `<th>`). Pagination collapses with `…`.
 - **A11y**: Pagination buttons are native `<button>` with focus rings; disabled prev/next.
 
 ### DataTable
-`<DataTable columns rows searchable pageSize variant>` · classes `.datatable table.data th.sortable` (+ `.table-wrap-plain table.data-plain` / `table.data-subtle` for `variant`)
+`<DataTable columns rows searchable pageSize variant>` · classes `.datatable table.data th.sortable` (+ `.table-wrap-plain table.data-plain` / `table.data-subtle` / `table.data-brand` for `variant`)
 - Column sorting (click sortable header → asc/desc, `aria-sort`), global filter input, optional pagination (`pageSize`). Columns: `{key, header, sortable?, render?, align?, nowrap?, width?}`.
 
 ### Tree
@@ -112,7 +115,7 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 
 ### Card / Tabs / Accordion
 `<Card title headerExtra footer variant tone>` · `<Tabs items defaultActive value onChange variant size onClose closeLabel overflow renderOverflow leading trailing className>` · `<Accordion items multiple defaultOpen>` · classes `.card .card-flat .card-{attention|danger} .card-head .card-body .card-foot` · `.tabs-root .tabs-bar .tabs .tabs-pill .tabs-sm .tabs-overflow .tab .tab-ic .tab-marker .tab-label .tab-icon-only .tab-close .tab-closable .tab-clipped .tabs-more .tab-panel`
-- **V**: Card `variant` default / flat (`.card-flat`: no shadow, `--radius-xl`, compact header and footer aligned to `--sp-4` horizontal padding, `--divider` rules, transparent footer); `tone` default / attention / danger (`.card-attention` `--status-attention`, `.card-danger` `--status-error` 1px border only, background unchanged, works on both `default` and `flat`). `title` accepts `ReactNode` (`.card-head h4` flex-aligns icon + text).
+- **V**: Card `variant` default / flat (`.card-flat`: no shadow, `--radius-lg` like the default card, compact header and footer aligned to `--sp-4` horizontal padding, `--divider` rules, transparent footer); `tone` default / attention / danger (`.card-attention` `--status-attention`, `.card-danger` `--status-error` 1px border only, background unchanged, works on both `default` and `flat`). `title` accepts `ReactNode` (`.card-head h4` flex-aligns icon + text).
 - **Tabs V**: `variant` underline (default) / pill (`.tabs-pill`: `--control-sm` high, max 150px wide, active tab on `--bg-inset`); `size` md / sm (`.tabs-sm`; pill has one size and ignores it). Items are `{key, label?, content?, icon?, closable?, attrs?, className?, closeLabel?, marker?}`: `icon` renders in `.tab-ic` (`aria-hidden`), the label in `.tab-label` (ellipsis), and a `.tab-panel` is rendered only for items with `content`. `leading` / `trailing` render in `.tabs-bar` before / after the tablist. · **S**: default, hover, active, focus-visible.
 - **Tabs item fields** (all optional, applied to the `.tab` element only): `attrs` (object) is spread onto `.tab` before the component's own `role` / `aria-selected` / `tabIndex` / `className` / handlers, which win — use it for `data-*`, `title`, `aria-label`; `className` is appended to `.tab`; `closeLabel` is that item's close-button label (falls back to the Tabs `closeLabel`). With `label` `null` / `undefined` / `""` the tab is icon-only: no `.tab-label`, `.tab` gets `.tab-icon-only` (a hook, no CSS of its own); give it a name via `attrs["aria-label"]`, which the default overflow menu also shows. `marker` renders as `.tab-marker` inside `.tab-ic` after the icon (top-right corner), only when `icon` is set; `.tab-ic` is `aria-hidden`, so put the marker's meaning in `attrs.title` or `attrs["aria-label"]`.
 - **Tabs width**: inside `.tabs-bar` the underline tablist takes the free width (`flex: 1`, so its bottom rule spans the row); the pill tablist sizes to its content (`flex: 0 1 auto`), so `trailing` follows the last tab, and it still shrinks to 0 when space runs out (overflow behaves the same). For a right-aligned trailing with pills, give it `margin-left: auto`.
@@ -120,6 +123,29 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **Tabs closing**: items with `closable` get a `.tab-close` button (label `closeLabel`, default 关闭) when `onClose` is passed; it is visible on hover, on the active tab and while focus is inside the tab. Clicking it or pressing Delete on the tab calls `onClose(key)` and does not change the selection. Tabs does not pick a neighbour after a close — use closable tabs controlled: remove the item and pass the new `value` yourself.
 - **Tabs overflow**: `overflow` measures the tablist after every render and on resize (`ResizeObserver`); tabs past its right edge get `.tab-clipped` (hidden, still in layout) and a `+N` button (`.tabs-more`) opens a Menu (`align="end"`) listing all tabs with the current one selected. `renderOverflow({count, hiddenKeys, items, value, select})` replaces that control. Known limits: the active tab can itself be clipped and is then only reachable from the overflow list; tabs cannot be closed from the default list — build that with `renderOverflow`.
 - **A11y**: Tabs `role="tablist/tab/tabpanel"`, `aria-selected`, tabIndex + Enter/Space, Delete closes a closable tab, focus ring (inset ring under `overflow`, where an outer ring would be clipped); the close button is a native `<button>` with `aria-label`. Accordion header `aria-expanded`, body `hidden`.
+
+### SideNav / NavItem
+`<SideNav aria-label>` `<SideNavSection>` `<NavItem icon active count href onClick>` · classes `.sidenav .sidenav-section .nav-item .nav-item.is-active .nav-label .nav-count .nav-icon`
+- **V**: a left-rail list on `--bg-subtle`. `NavItem` renders `<a>` with `href`, otherwise `<button>`; `icon` (16px) sits left in `--muted`, `count` right-aligned. · **S**: default, hover (`--bg-hover`), active (`.is-active`: `--bg-elev` with a 1px `--border` ring, icon in `--primary`), focus-visible. The container has no fixed width; set it on the layout (220px reads well).
+- **A11y**: `SideNav` is a `<nav>` (give it `aria-label`); the active item gets `aria-current="page"`.
+
+### Steps / Step
+`<Steps>` `<Step status title desc meta mark>` · classes `.steps .step .step.is-{done|running|waiting|error|todo} .step-mark .step-title .step-desc .step-meta`
+- **V**: a vertical timeline for a run or a process. `status` done (filled `--status-done` circle with a check, connector line tinted) / running (spinning `--primary` ring) / waiting (`--status-attention` ring) / error (filled `--status-error` with a cross) / todo (grey ring, muted title). `desc` is a second line under the title, `meta` sits right (time, duration). `mark` replaces the circle's content, e.g. a step number.
+- **A11y**: `<ol>` / `<li>`; each step carries its status as screen-reader text (`.sr-only`), and the running step has `aria-current="step"`. The running ring stops under `prefers-reduced-motion`.
+
+### Stat
+`<Stat label value delta trend>` · classes `.stat .stat-label .stat-value .stat-delta .stat-delta.is-{up|down}`
+- **V**: one KPI tile (card surface, `--radius-lg`): small label, `--fs-2xl` tabular number, optional delta. `trend` up (`--success-text`) / down (`--danger-text`) / flat (`--muted`). Lay several out with `.grid-auto`.
+
+### SettingRow
+`<SettingRow title description>{control}</SettingRow>` · classes `.setting-row .setting-row-main .setting-row-title .setting-row-desc .setting-row-control`
+- **V**: title and description on the left, a control (Switch, Select, Button) on the right. Consecutive rows draw a `--divider` between them; put them in a `Card` (`.card-body` padding 0) for a settings panel.
+
+### Kbd
+`<Kbd>K</Kbd>` · `<Kbd keys={["⌘", "K"]} />` · classes `.kbd .kbd-group`
+- **V**: a keyboard key in `--font-mono` on `--bg-elev`, with a 2px bottom border. `keys` renders a group of keys.
+- **A11y**: renders native `<kbd>`.
 
 ### ListItem / SectionLabel
 `<ListItem as leading description trailing actions selected disabled onClick mainProps className>` · `<SectionLabel count actions className>` · classes `.list-item .list-item.is-clickable .list-item.is-selected .list-item.is-disabled .list-item.has-actions .list-item-main .list-item-leading .list-item-body .list-item-title .list-item-desc .list-item-end .list-item-trailing .list-item-actions` · `.section-label .section-label-text .section-label-count .section-label-actions`

@@ -25,6 +25,8 @@
   .lab{font-size:var(--fs-xs);font-weight:600;color:var(--subtle);text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--sp-4);}
   .row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;}
   .row+.lab{margin-top:var(--sp-6);}
+  .demo>*+.lab{margin-top:var(--sp-8);}
+  .demo>.lab:first-child{margin-top:0;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start;}
   .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--sp-3);}
   .sw{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
@@ -36,7 +38,7 @@
 </head>
 <body>
   <div class="topbar">
-    <div class="brand"><div class="logo">N</div><b>Nimbus Design System</b>&nbsp;<span class="badge badge-success"><span class="dot"></span>v1.7</span></div>
+    <div class="brand"><div class="logo">N</div><b>Nimbus Design System</b>&nbsp;<span class="badge badge-success"><span class="dot"></span>v1.9</span></div>
     <div class="segmented segmented-sm" id="themeSeg" role="group" aria-label="主题">
       <button type="button" class="segmented-item active" aria-pressed="true" data-set-theme="light"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#635bff"></span></span>Stripe</button>
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="dark"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#4c7df5"></span></span>Dark</button>
@@ -112,7 +114,9 @@
           <span>--z-dropdown: 10</span><span>--z-sticky: 50</span><span>--z-overlay: 100</span><span>--z-toast: 200</span>
         </div>
       </div>
+    </section>
 
+    <section>
       <h2>按钮 Button</h2>
       <p class="sub">变体 · 尺寸 · 状态。</p>
       <div class="demo">
@@ -131,7 +135,7 @@
           <button type="button" class="icon-btn icon-btn-outline icon-btn-circle icon-btn-inverse" aria-label="关闭" title="关闭"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="lab">状态</div>
-        <div class="row"><button class="btn btn-primary" disabled>禁用</button><button class="btn btn-primary"><span class="spinner"></span>加载中</button></div>
+        <div class="row"><button class="btn btn-primary" disabled>禁用</button><button class="btn btn-secondary" disabled>次要禁用</button><button class="btn btn-ghost" disabled>文字禁用</button><button class="btn btn-primary" disabled aria-busy="true"><span class="spinner"></span>加载中</button></div>
       </div>
     </section>
 
@@ -389,17 +393,63 @@
         <div class="lab" style="margin-top:var(--sp-6)">头像 · 分页</div>
         <div class="row" style="justify-content:space-between">
           <div class="avatar-group">
-            <div class="avatar" style="background:#635bff">李</div><div class="avatar" style="background:#15be53">王</div><div class="avatar" style="background:#f5a623">张</div><div class="avatar" style="background:var(--subtle)">+5</div>
+            <div class="avatar">李</div><div class="avatar avatar-success">王</div><div class="avatar avatar-warning">张</div><div class="avatar avatar-neutral">+5</div>
           </div>
           <div class="pagination" id="pager">
             <button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button><button class="page-btn">…</button><button class="page-btn">12</button><button class="page-btn">›</button>
           </div>
         </div>
-        <div class="lab">素表头 · 浅表头（subtle）与列对齐 / 宽度 / 不换行省略</div>
+        <div class="lab">素表头 · 浅表头（subtle）与列对齐 / 宽度 / 不换行省略 · 品牌表头（brand）</div>
         <div class="stack" style="--gap:var(--sp-4)">
           <div class="table-wrap table-wrap-plain"><table class="data data-plain"><thead><tr><th>成员</th><th>角色</th><th>最近活跃</th></tr></thead><tbody><tr><td>李明</td><td>管理员</td><td>2 分钟前</td></tr><tr><td>王芳</td><td>编辑者</td><td>1 小时前</td></tr><tr><td>张伟</td><td>访客</td><td>3 天前</td></tr></tbody></table></div>
           <div class="table-wrap"><table class="data data-subtle"><thead><tr><th style="width:120px">成员</th><th class="cell-center">角色</th><th class="cell-nowrap">摘要</th><th class="cell-right" style="width:100px">调用量</th></tr></thead><tbody><tr><td>李明</td><td class="cell-center">管理员</td><td class="cell-nowrap">负责核心工作流编排与权限审计配置，超出宽度时自动省略</td><td class="cell-right">12,480</td></tr><tr><td>王芳</td><td class="cell-center">编辑者</td><td class="cell-nowrap">日常模板维护</td><td class="cell-right">3,210</td></tr></tbody></table></div>
+          <div class="table-wrap"><table class="data data-brand"><thead><tr><th>成员</th><th>角色</th><th>最近活跃</th></tr></thead><tbody><tr><td>李明</td><td>管理员</td><td>2 分钟前</td></tr><tr><td>王芳</td><td>编辑者</td><td>1 小时前</td></tr></tbody></table></div>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>导航 · 进度 · 数据 Navigation &amp; status</h2>
+      <p class="sub">SideNav 侧边导航 · Steps 运行时间线 · Stat 指标卡 · SettingRow 设置行 · Kbd 快捷键。</p>
+      <div class="demo">
+        <div class="grid2">
+          <div>
+            <div class="lab">SideNav</div>
+            <nav class="sidenav" aria-label="示例导航" style="width:220px">
+              <div class="sidenav-section">工作区</div>
+              <a class="nav-item is-active" href="#" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5h3l1 2h3l1-2h3"/><path d="M2.5 9.5l1.6-5h7.8l1.6 5v3.5h-11z"/></svg><span class="nav-label">收件箱</span><span class="nav-count">12</span></a>
+              <a class="nav-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M7 6l3 2-3 2z"/></svg><span class="nav-label">运行</span><span class="nav-count">3</span></a>
+              <a class="nav-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="4" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="11.5" cy="12" r="1.5"/><path d="M4.5 5.5v5M11.5 10.5V7a2 2 0 0 0-2-2H8"/></svg><span class="nav-label">Pull requests</span></a>
+              <div class="sidenav-section">设置</div>
+              <a class="nav-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14M3.8 3.8l1 1M11.2 11.2l1 1M3.8 12.2l1-1M11.2 4.8l1-1"/></svg><span class="nav-label">偏好设置</span></a>
+            </nav>
+          </div>
+          <div>
+            <div class="lab">Steps</div>
+            <ol class="steps">
+              <li class="step is-done"><span class="step-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="step-title">拉取仓库<span class="sr-only">（已完成）</span></span><span class="step-meta">0:04</span></li>
+              <li class="step is-done"><span class="step-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="step-title">安装依赖<span class="sr-only">（已完成）</span></span><span class="step-meta">0:41</span></li>
+              <li class="step is-running" aria-current="step"><span class="step-mark" aria-hidden="true"></span><span class="step-title">运行测试<span class="sr-only">（进行中）</span></span><span class="step-meta">1:12</span><span class="step-desc">128 / 340 个用例</span></li>
+              <li class="step is-waiting"><span class="step-mark" aria-hidden="true"></span><span class="step-title">等待审批<span class="sr-only">（等待中）</span></span><span></span><span class="step-desc">需要维护者确认</span></li>
+              <li class="step is-error"><span class="step-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></span><span class="step-title">部署预览<span class="sr-only">（出错）</span></span><span class="step-meta">失败</span></li>
+              <li class="step is-todo"><span class="step-mark" aria-hidden="true"></span><span class="step-title">打开 PR<span class="sr-only">（未开始）</span></span><span></span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="lab">Stat</div>
+        <div class="grid-auto" style="--grid-min:180px">
+          <div class="stat"><div class="stat-label">本周运行</div><div class="stat-value">1,284</div><div class="stat-delta is-up">+12% 较上周</div></div>
+          <div class="stat"><div class="stat-label">成功率</div><div class="stat-value">96.4%</div><div class="stat-delta is-down">−1.2 个百分点</div></div>
+          <div class="stat"><div class="stat-label">平均时长</div><div class="stat-value">3m 12s</div><div class="stat-delta">持平</div></div>
+        </div>
+        <div class="lab">SettingRow</div>
+        <div class="card"><div class="card-body" style="padding:0">
+          <div class="setting-row"><div class="setting-row-main"><div class="setting-row-title">自动合并</div><div class="setting-row-desc">检查通过后自动合并 PR</div></div><div class="setting-row-control"><div class="switch on" role="switch" aria-checked="true" aria-label="自动合并" tabindex="0" onclick="this.classList.toggle('on');this.setAttribute('aria-checked',this.classList.contains('on'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><span class="track"><span class="thumb"></span></span></div></div></div>
+          <div class="setting-row"><div class="setting-row-main"><div class="setting-row-title">通知邮件</div><div class="setting-row-desc">运行失败时发邮件给负责人</div></div><div class="setting-row-control"><div class="switch" role="switch" aria-checked="false" aria-label="通知邮件" tabindex="0" onclick="this.classList.toggle('on');this.setAttribute('aria-checked',this.classList.contains('on'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><span class="track"><span class="thumb"></span></span></div></div></div>
+          <div class="setting-row"><div class="setting-row-main"><div class="setting-row-title">清除缓存</div><div class="setting-row-desc">下次运行会重新安装依赖</div></div><div class="setting-row-control"><button class="btn btn-secondary btn-sm">清除</button></div></div>
+        </div></div>
+        <div class="lab">Kbd</div>
+        <div class="row"><span>打开命令面板</span><span class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span><span style="margin-left:var(--sp-6)">保存</span><span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">S</kbd></span><span style="margin-left:var(--sp-6)">关闭</span><kbd class="kbd">Esc</kbd></div>
       </div>
     </section>
 
@@ -463,7 +513,7 @@
         <div class="grid2">
           <textarea class="textarea" placeholder="多行输入…"></textarea>
           <div class="slider"><label style="font-size:var(--fs-sm);font-weight:500;color:var(--text-strong)">音量</label>
-            <div class="slider-row"><input type="range" min="0" max="100" value="60" oninput="this.closest('.slider').querySelector('.slider-val').textContent=this.value"><span class="slider-val">60</span></div></div>
+            <div class="slider-row"><input type="range" min="0" max="100" value="60" style="--val:60%" oninput="this.style.setProperty('--val',this.value+'%');this.closest('.slider').querySelector('.slider-val').textContent=this.value"><span class="slider-val">60</span></div></div>
         </div>
 
         <div class="lab">Accordion</div>

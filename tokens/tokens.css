@@ -85,7 +85,7 @@
   --danger-soft: rgba(240, 112, 104, .14); --info-soft: rgba(76, 159, 208, .14);
   --danger-bg: #c4423d;
   --success-text: #6fd09a; --warning-text: #e6b866; --danger-text: #f59a94; --info-text: #84c0e3;
-  --radius-xs: 4px; --radius: 6px; --radius-lg: 8px; --radius-xl: 16px; --radius-full: 999px;
+  --radius-xs: 4px; --radius: 8px; --radius-lg: 10px; --radius-xl: 12px; --radius-full: 999px;
   --shadow-card: none;
   --shadow-pop: 0 14px 38px rgba(0, 0, 0, .55);
   --shadow-input: 0 2px 12px rgba(0, 0, 0, .4);
@@ -145,7 +145,7 @@
   --success-soft: #ecfdf3; --warning-soft: #fffbeb; --danger-soft: #fef2f2; --info-soft: #eff6ff;
   --danger-bg: var(--danger);
   --success-text: #0e7a3a; --warning-text: #8a5a00; --danger-text: #c01030; --info-text: #1257a8;
-  --radius-xs: 4px; --radius: 6px; --radius-lg: 8px; --radius-xl: 12px; --radius-full: 999px;
+  --radius-xs: 4px; --radius: 8px; --radius-lg: 10px; --radius-xl: 12px; --radius-full: 999px;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, .05);
   --shadow-pop: 0 8px 30px rgba(0, 0, 0, .12);
   --shadow-input: 0 2px 8px rgba(0, 0, 0, .06);

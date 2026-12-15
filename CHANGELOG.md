@@ -5,6 +5,14 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **`SideNav` / `SideNavSection` / `NavItem`**: left-rail navigation with icon, count and an active state (`.sidenav`, `.nav-item`).
+- **`Steps` / `Step`**: vertical run timeline with done / running / waiting / error / todo states (`.steps`, `.step`).
+- **`Stat`**: KPI tile with label, value and an up / down delta (`.stat`).
+- **`SettingRow`**: title + description with a control on the right, rows divide themselves (`.setting-row`).
+- **`Kbd`**: keyboard key, or a group via `keys` (`.kbd`, `.kbd-group`).
+- **`Avatar` `tone`**: primary / success / warning / danger / info / neutral tinted fills (`.avatar-{tone}`).
+- **`Table` / `DataTable` `variant="brand"`** (`.data-brand`): the primary-filled header, kept as an option.
+- **`.sr-only`** utility.
 - **`npm run audit`** (`scripts/audit.mjs`, no dependencies): checks variable coverage in all four themes, `tokens.css` ↔ `tokens.json` sync, and WCAG AA contrast for 132 foreground/background pairs (all pass). `--report` prints any pairs below AA.
 - **`--bg-overlay`**: surface for floating layers (Menu, Popover, Combobox, DatePicker calendar, CommandPalette, Modal, Drawer). Equal to `--bg-elev` in light / pink / neutral; `#262624` in dark, so floating layers no longer blend into the page.
 - **`--on-danger`** / **`--danger-bg`**: text and fill for danger buttons (`.btn-danger` no longer hardcodes `#fff`; dark uses a deeper red so white text passes AA).
@@ -12,6 +20,11 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- **Table header**: the default header is now neutral (`--bg-subtle`, `--muted` text, medium weight, no uppercase) instead of the primary fill, so tables no longer outweigh the page's buttons. Use `variant="brand"` for the old look.
+- **Disabled buttons**: a solid `--bg-muted` fill with `--subtle` text replaces `opacity: .45`, which looked muddy on dark. Secondary and ghost stay transparent. Loading buttons keep their colours.
+- **Slider**: themed track (`--bg-muted`) with a `--primary` fill and a custom thumb; the native track was bright white in dark. The fill follows the `--val` custom property, which `Slider` sets.
+- **Avatar**: tinted background with matching text by default (was a saturated fill with white text). `color` still gives the solid look.
+- **Radius**: dark and neutral now use `--radius` 8 / `--radius-lg` 10 / `--radius-xl` 12 (were 6 / 8 / 16 and 6 / 8 / 12); light and pink unchanged. `.card-flat` uses `--radius-lg` like `.card` (it was `--radius-xl`, so flat and default cards disagreed).
 - **Default theme**: the light theme's values also sit on `:root`, so a page without `data-theme` renders as `light` instead of unstyled.
 - **Light theme**: `--divider`, `--bg-hover`, `--bg-selected` and `--status-paused` were warm grays copied from neutral; now cool grays from the Stripe palette (`#ebeff5`, `#f1f5f9`, `#e9eff6`, `#8792a2`). The primary button gradient now runs `#635bff` → `#5249e0` (its light top stop gave white text 3.67:1), with hover `#4a41cc` and press `#4038b8`.
 - **Contrast**: `--muted` darkened slightly in light (`#5f6b7f`), pink (`#7d5566`) and neutral (`#646460`) so it passes 4.5:1 on every surface; neutral `--primary-soft-text` is `#2457cc` (was the same as `--primary`, 4.24:1 on `--bg-subtle`); dark `--subtle` is `#8a8a83`.
