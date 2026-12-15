@@ -1,6 +1,10 @@
-import { useState, useRef } from "react";
+import { useState, useId } from "react";
 
-const checkClass = (variant) => ["check", variant !== "default" ? `check-${variant}` : ""].filter(Boolean).join(" ");
+const checkClass = (variant, error) => [
+  "check",
+  variant !== "default" ? `check-${variant}` : "",
+  error ? "is-error" : "",
+].filter(Boolean).join(" ");
 
 const checkText = (label, description) =>
   description
@@ -11,13 +15,30 @@ const checkText = (label, description) =>
  * Checkbox
  * @param {"default"|"button"|"card"} variant  button / card: bordered, highlighted when checked
  * @param {React.ReactNode} description  secondary line under the label
+ * @param {React.ReactNode} error  error message below the control
  */
-export function Checkbox({ label, variant = "default", description, ...props }) {
-  return (
-    <label className={checkClass(variant)}>
-      <input type="checkbox" {...props} />
+export function Checkbox({ label, variant = "default", description, error, id, ...props }) {
+  const autoId = useId();
+  const inputId = id || autoId;
+  const errId = `${inputId}-err`;
+  const control = (
+    <label className={checkClass(variant, error)}>
+      <input
+        id={inputId}
+        type="checkbox"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errId : undefined}
+        {...props}
+      />
       {checkText(label, description)}
     </label>
+  );
+  if (!error) return control;
+  return (
+    <div className="field">
+      {control}
+      <span id={errId} className="error-text">{error}</span>
+    </div>
   );
 }
 
@@ -35,33 +56,126 @@ export function Radio({ label, name, variant = "default", description, ...props 
   );
 }
 
-let radioGroupSeq = 0;
-
 /**
  * RadioGroup — controlled (`value`) or uncontrolled (`defaultValue`) set of Radios.
+ * @param {React.ReactNode} label  group label
  * @param {(string|{value:any,label:React.ReactNode,description?:React.ReactNode,disabled?:boolean})[]} options
  * @param {any} value  compared with option values by ===
  * @param {(v:any)=>void} onChange  receives the option's original value
  * @param {"default"|"button"|"card"} variant
+ * @param {React.ReactNode} error
  */
-export function RadioGroup({ name, options = [], value, defaultValue, onChange, variant = "default", className = "", ...props }) {
+export function RadioGroup({ name, label, options = [], value, defaultValue, onChange, variant = "default", error, className = "", ...props }) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
-  // Not useId (React peer is >=17): with SSR + hydration the server and client counters can disagree, so pass `name` there.
-  const autoName = useRef(null);
-  if (autoName.current === null) autoName.current = `nb-radio-${++radioGroupSeq}`;
-  const groupName = name ?? autoName.current;
-  return (
-    <div role="radiogroup" className={["radio-group", `radio-group-${variant}`, className].filter(Boolean).join(" ")} {...props}>
+  const autoId = useId();
+  const groupName = name ?? `nb-radio-${autoId}`;
+  const labelId = `${autoId}-label`;
+  const errId = `${autoId}-err`;
+  const group = (
+    <div
+      role="radiogroup"
+      aria-labelledby={label ? labelId : undefined}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? errId : undefined}
+      className={["radio-group", `radio-group-${variant}`, error ? "is-error" : "", className].filter(Boolean).join(" ")}
+      {...props}
+    >
       {options.map((o) => {
         const opt = typeof o === "string" ? { value: o, label: o } : o;
         return (
-          <Radio key={opt.value} name={groupName} value={String(opt.value)} label={opt.label}
+          <Radio key={String(opt.value)} name={groupName} value={String(opt.value)} label={opt.label}
             checked={current === opt.value}
             onChange={() => { setInternal(opt.value); onChange?.(opt.value); }}
             variant={variant} description={opt.description} disabled={opt.disabled} />
         );
       })}
+    </div>
+  );
+  if (!label && !error) return group;
+  return (
+    <div className="field">
+      {label && <span id={labelId} className="field-label">{label}</span>}
+      {group}
+      {error && <span id={errId} className="error-text">{error}</span>}
+    </div>
+  );
+}
+
+/**
+ * CheckboxGroup — controlled (`value`) or uncontrolled (`defaultValue`) set of Checkboxes.
+ * @param {React.ReactNode} label
+ * @param {(string|{value:any,label:React.ReactNode,description?:React.ReactNode,disabled?:boolean})[]} options
+ * @param {any[]} value
+ * @param {any[]} defaultValue
+ * @param {(v:any[])=>void} onChange
+ * @param {React.ReactNode} error
+ * @param {boolean} disabled
+ * @param {"vertical"|"horizontal"} direction
+ * @param {"default"|"button"|"card"} variant
+ */
+export function CheckboxGroup({
+  label,
+  options = [],
+  value,
+  defaultValue = [],
+  onChange,
+  error,
+  disabled = false,
+  direction = "vertical",
+  variant = "default",
+  className = "",
+  ...props
+}) {
+  const [internal, setInternal] = useState(defaultValue);
+  const current = value ?? internal;
+  const autoId = useId();
+  const labelId = `${autoId}-label`;
+  const errId = `${autoId}-err`;
+  const toggle = (val) => {
+    const exists = current.includes(val);
+    const next = exists ? current.filter((v) => v !== val) : [...current, val];
+    setInternal(next);
+    onChange?.(next);
+  };
+  const group = (
+    <div
+      role="group"
+      aria-labelledby={label ? labelId : undefined}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? errId : undefined}
+      className={[
+        "checkbox-group",
+        `checkbox-group-${direction}`,
+        variant !== "default" ? `checkbox-group-${variant}` : "",
+        error ? "is-error" : "",
+        className,
+      ].filter(Boolean).join(" ")}
+      {...props}
+    >
+      {options.map((o) => {
+        const opt = typeof o === "string" ? { value: o, label: o } : o;
+        return (
+          <Checkbox
+            key={String(opt.value)}
+            value={String(opt.value)}
+            label={opt.label}
+            checked={current.includes(opt.value)}
+            onChange={() => toggle(opt.value)}
+            variant={variant}
+            description={opt.description}
+            disabled={disabled || opt.disabled}
+          />
+        );
+      })}
+    </div>
+  );
+  if (!label && !error) return group;
+  return (
+    <div className="field">
+      {label && <span id={labelId} className="field-label">{label}</span>}
+      {group}
+      {error && <span id={errId} className="error-text">{error}</span>}
     </div>
   );
 }

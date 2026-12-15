@@ -18,7 +18,7 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - `ref` lands on the native `<input>` / `<textarea>`, not on the `.field` wrapper. `className` goes on the `<input>` / `<textarea>`; `fieldClassName` is appended to the outer `.field`.
 - **Label & required**: the label text is exactly `label` (no trailing space); with `required` it renders `{label} <span class="req">*</span>` and `required` is also set on the native element, so browser form validation applies (use `<form noValidate>` to opt out).
 - **Input `leading`**: an icon inside the field before the text. The `<input>` is wrapped in `.input-affix` (`.input-affix-sm` with `size="sm"`) and the icon sits in `.input-leading` (`aria-hidden`, `--icon-sm`, `--subtle`); the input's left padding makes room for it. Without `leading` there is no wrapper.
-- **A11y**: `<label>` linked by id; `aria-invalid="true"` only while `error` is set (no attribute otherwise).
+- **A11y**: `<label>` linked by `useId()`; `aria-invalid="true"` and `aria-describedby` set only while `error` is set (or `aria-describedby` to hint when `hint` is set). Native `type="time"` and `type="datetime-local"` inherit `--color-scheme` per theme.
 
 ### Select
 `<Select options value defaultValue onChange placeholder size className>` · classes `.select .select-sm .select-trigger .select-value .select-menu .select-option .select-option.is-disabled .select-ic .select-label .select-desc`
@@ -30,14 +30,14 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - Filterable autocomplete with match highlighting. **A11y**: `role="combobox/listbox/option"`, `aria-autocomplete="list"`, ↑↓ move, Enter select, Esc close.
 
 ### DatePicker
-`<DatePicker value onChange placeholder>` · classes `.datepicker .calendar .cal-grid .cal-day`
-- Calendar popover, month navigation, today/selected/other-month states. `onChange(isoDate, date)`. **A11y**: `role="dialog"`, focusable day cells with focus rings, Esc + outside-click close.
+`<DatePicker value defaultValue onChange placeholder min max label disabled error locale id className>` · classes `.datepicker .calendar .cal-grid .cal-day`
+- Full-width block input + calendar popover, month navigation, today/selected/other-month/out-of-range (`min`/`max`) states, `Intl.DateTimeFormat` localized month & weekday headers (`locale` defaults to `navigator.language`). `onChange(isoDate, date)`. **A11y**: `role="dialog"`, focusable day cells with focus rings, `aria-invalid`/`aria-describedby` on error, Esc + outside-click close.
 
-### Checkbox / Radio / RadioGroup / Switch / Slider
-`<Checkbox label variant description> <Radio label name variant description> <RadioGroup name options value defaultValue onChange variant> <Switch checked onChange> <Slider value onChange showValue>` · classes `.check .check-{button|card} .check-text .check-label .check-desc .radio-group .radio-group-{default|button|card} .switch .slider`
+### Checkbox / Radio / RadioGroup / CheckboxGroup / Switch / Slider
+`<Checkbox label variant description error> <Radio label name variant description> <RadioGroup name label options value defaultValue onChange variant error> <CheckboxGroup label options value defaultValue onChange error disabled direction variant> <Switch checked onChange> <Slider label value onChange showValue error>` · classes `.check .check-{button|card} .check-text .check-label .check-desc .radio-group .radio-group-{default|button|card} .checkbox-group .checkbox-group-{vertical|horizontal|card} .switch .slider`
 - **V**: Checkbox / Radio `variant` default / button (bordered, `--control-md` high) / card (bordered block, label + `description`); checked, hover, focus-visible and disabled states on button / card use `:has()`. With `description` the text renders as `.check-text > .check-label + .check-desc`.
-- **RadioGroup**: `options` are strings or `{value, label, description?, disabled?}`; controlled via `value` or uncontrolled via `defaultValue`; values compared with `===`, `onChange` gets the original value, the input submits `String(value)`. `name` is optional — omitted, a module-unique `nb-radio-N` is generated (not `useId`, so with SSR + hydration pass `name`). Layout: default stacks vertically, button wraps in a row, card is an auto-fit grid (`--grid-min`).
-- **A11y**: RadioGroup is `role="radiogroup"` (pass `aria-label`) over native radios, so arrow-key movement is native. Switch has `role="switch"`, `aria-checked`, keyboard Enter/Space, focus ring on track. Slider uses native range + `aria-valuenow/min/max`.
+- **RadioGroup / CheckboxGroup**: `options` are strings or `{value, label, description?, disabled?}`; controlled via `value` or uncontrolled via `defaultValue`; values compared with `===`, `onChange` gets the original value (array for CheckboxGroup). Optional `label` and `error` wrap the group in `.field`. RadioGroup layout: default stacks vertically, button wraps in a row, card is an auto-fit grid (`--grid-min`). CheckboxGroup supports `direction` `"vertical"` (default) / `"horizontal"`.
+- **A11y**: RadioGroup is `role="radiogroup"`, CheckboxGroup is `role="group"`, both with `aria-labelledby` when `label` is set and `aria-invalid`/`aria-describedby` when `error` is set. Checkbox, Slider and DatePicker link `error` via `aria-invalid` and `aria-describedby`. Switch has `role="switch"`, `aria-checked`, keyboard Enter/Space, focus ring on track. Slider uses native range + `aria-valuenow/min/max`.
 
 ### IconButton
 `<IconButton size variant shape active label type>` · classes `.icon-btn .icon-btn-{xs|sm|lg} .icon-btn-{outline|primary} .icon-btn-circle .icon-btn.active`

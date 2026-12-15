@@ -43,6 +43,7 @@
 
 /* -------- Light theme : Stripe -------- */
 [data-theme="light"] {
+  --color-scheme: light; color-scheme: light;
   --bg: #f6f9fc; --bg-subtle: #eef3f8; --bg-elev: #ffffff; --bg-muted: #eef3f9;
   --border: #e6ebf1; --border-strong: #d8e0ea;
   --text-strong: #0a2540; --text: #3c4a5e; --muted: #697386; --subtle: #9aa6b8;
@@ -67,6 +68,7 @@
 
 /* -------- Dark theme : warm-gray dark -------- */
 [data-theme="dark"] {
+  --color-scheme: dark; color-scheme: dark;
   --bg: #1e1e1d; --bg-subtle: #141414; --bg-elev: #1e1e1d; --bg-muted: #2c2c2a;
   --border: #2e2e2c; --border-strong: #383836;
   --text-strong: #ececea; --text: #c9c9c4; --muted: #9a9a93; --subtle: #85857e;
@@ -95,6 +97,7 @@
 
 /* -------- Pink theme : soft rose (light) -------- */
 [data-theme="pink"] {
+  --color-scheme: light; color-scheme: light;
   --bg: #ffffff; --bg-subtle: #fbeff3; --bg-elev: #ffffff; --bg-muted: #f6d7e3;
   --border: #f2dce4; --border-strong: #edcfda;
   --text-strong: #3e1f2d; --text: #5c3a49; --muted: #8a5f70; --subtle: #9a7584;
@@ -119,6 +122,7 @@
 
 /* -------- Neutral theme : warm-gray light -------- */
 [data-theme="neutral"] {
+  --color-scheme: light; color-scheme: light;
   --bg: #ffffff; --bg-subtle: #f2f2f0; --bg-elev: #ffffff; --bg-muted: #e3e3e0;
   --border: #e4e4e0; --border-strong: #dcdcd8;
   --text-strong: #1a1a19; --text: #3d3d3a; --muted: #6e6e68; --subtle: #8a8a83;

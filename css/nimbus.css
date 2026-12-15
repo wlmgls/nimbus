@@ -60,8 +60,8 @@ body {
 
 /* ---------------- Field / Input ---------------- */
 .field { display: flex; flex-direction: column; gap: var(--sp-2); }
-.field label { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-strong); }
-.field label .req { color: var(--danger); }
+.field > label, .field > .field-label { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-strong); }
+.field > label .req, .field > .field-label .req { color: var(--danger); }
 .input {
   height: var(--control-md); padding: 0 var(--sp-3); width: 100%; font-family: inherit; font-size: var(--fs-md);
   color: var(--text-strong); background: var(--bg-elev);
@@ -83,7 +83,9 @@ body {
 .input-affix-sm > .input { padding-left: calc(var(--sp-2) + var(--icon-sm) + var(--sp-2)); }
 .field .hint { font-size: var(--fs-xs); color: var(--muted); }
 .field .error-text { font-size: var(--fs-xs); color: var(--danger); }
-.field label small { margin-left: var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--subtle); }
+.field > label small, .field > .field-label small { margin-left: var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--subtle); }
+.input[type="time"], .input[type="datetime-local"], .input[type="date"] { color-scheme: var(--color-scheme); }
+.input::-webkit-calendar-picker-indicator { cursor: pointer; }
 
 /* ---------------- Select (custom dropdown) ---------------- */
 .select { position: relative; width: 100%; }
@@ -135,9 +137,11 @@ body {
 .check-button:has(input:checked), .check-card:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
 .check-button:has(input:focus-visible), .check-card:has(input:focus-visible) { box-shadow: var(--shadow-focus); }
 .check-button:has(input:disabled), .check-card:has(input:disabled) { opacity: .45; cursor: not-allowed; }
-.radio-group { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.radio-group-default { flex-direction: column; }
-.radio-group-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--grid-min, 240px), 1fr)); }
+.check-button.is-error, .check-card.is-error { border-color: var(--danger); }
+.radio-group, .checkbox-group { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.radio-group-default, .checkbox-group-vertical { flex-direction: column; }
+.checkbox-group-horizontal { flex-direction: row; }
+.radio-group-card, .checkbox-group-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--grid-min, 240px), 1fr)); }
 .switch { display: inline-flex; align-items: center; gap: var(--sp-2); cursor: pointer; color: var(--text); user-select: none; }
 .switch:focus-visible { outline: none; }
 .switch:focus-visible .track { box-shadow: var(--shadow-focus); }
@@ -358,6 +362,8 @@ table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; over
 
 /* ---------------- Slider ---------------- */
 .slider { display: flex; flex-direction: column; gap: var(--sp-2); }
+.slider > label { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-strong); }
+.slider .error-text { font-size: var(--fs-xs); color: var(--danger); }
 .slider .slider-row { display: flex; align-items: center; gap: var(--sp-3); }
 .slider input[type="range"] { flex: 1; accent-color: var(--primary); height: 4px; cursor: pointer; }
 .slider input[type="range"]:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-full); }
@@ -421,7 +427,9 @@ table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; over
 .combobox-empty { padding: var(--sp-3); font-size: var(--fs-sm); color: var(--subtle); text-align: center; }
 
 /* ---------------- DatePicker (calendar) ---------------- */
-.datepicker { position: relative; display: inline-block; }
+.datepicker { position: relative; display: block; width: 100%; }
+.datepicker .input { cursor: pointer; }
+.datepicker .input:disabled { cursor: not-allowed; }
 .calendar { position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--z-dropdown); width: 268px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); padding: var(--sp-3); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
 .datepicker.open .calendar { opacity: 1; transform: none; pointer-events: auto; }
 .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-2); }

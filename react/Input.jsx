@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
 
 /**
  * Input — labelled text field with hint/error states. Ref lands on the native <input>, not the .field wrapper.
@@ -22,7 +22,10 @@ const Input = forwardRef(function Input({
   id,
   ...props
 }, ref) {
-  const inputId = id || (label ? `in-${label}` : undefined);
+  const autoId = useId();
+  const inputId = id || autoId;
+  const errId = `${inputId}-err`;
+  const hintId = `${inputId}-hint`;
   const input = (
     <input
       ref={ref}
@@ -30,6 +33,7 @@ const Input = forwardRef(function Input({
       className={["input", size !== "md" ? `input-${size}` : "", error ? "is-error" : "", className].filter(Boolean).join(" ")}
       required={required}
       aria-invalid={error ? true : undefined}
+      aria-describedby={error ? errId : hint ? hintId : undefined}
       {...props}
     />
   );
@@ -47,9 +51,9 @@ const Input = forwardRef(function Input({
         </span>
       ) : input}
       {error ? (
-        <span className="error-text">{error}</span>
+        <span id={errId} className="error-text">{error}</span>
       ) : hint ? (
-        <span className="hint">{hint}</span>
+        <span id={hintId} className="hint">{hint}</span>
       ) : null}
     </div>
   );

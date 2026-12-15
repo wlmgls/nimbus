@@ -55,33 +55,58 @@ export interface DatePickerProps {
   defaultValue?: Date | string;
   onChange?: (isoDate: string, date: Date) => void;
   placeholder?: string;
+  min?: Date | string;
+  max?: Date | string;
+  label?: React.ReactNode;
+  disabled?: boolean;
+  error?: React.ReactNode;
+  locale?: string;
+  id?: string;
+  className?: string;
 }
 export const DatePicker: React.FC<DatePickerProps>;
 
-export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; variant?: "default" | "button" | "card"; description?: React.ReactNode; }
+export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; variant?: "default" | "button" | "card"; description?: React.ReactNode; error?: React.ReactNode; }
 export const Checkbox: React.FC<CheckboxProps>;
 export interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; name?: string; variant?: "default" | "button" | "card"; description?: React.ReactNode; }
 export const Radio: React.FC<RadioProps>;
 export interface RadioOption<V = any> { value: V; label: React.ReactNode; description?: React.ReactNode; disabled?: boolean; }
 export interface RadioGroupProps<V = any> {
   name?: string;
+  label?: React.ReactNode;
   options?: (string | RadioOption<V>)[];
   value?: V;
   defaultValue?: V;
   onChange?: (value: V) => void;
   variant?: "default" | "button" | "card";
+  error?: React.ReactNode;
   className?: string;
   "aria-label"?: string;
 }
 export const RadioGroup: React.FC<RadioGroupProps>;
+export interface CheckboxGroupProps<V = any> {
+  label?: React.ReactNode;
+  options?: (string | RadioOption<V>)[];
+  value?: V[];
+  defaultValue?: V[];
+  onChange?: (value: V[]) => void;
+  error?: React.ReactNode;
+  disabled?: boolean;
+  direction?: "vertical" | "horizontal";
+  variant?: "default" | "button" | "card";
+  className?: string;
+  "aria-label"?: string;
+}
+export function CheckboxGroup<V = any>(props: CheckboxGroupProps<V>): React.ReactElement;
 export interface SwitchProps { checked?: boolean; defaultChecked?: boolean; onChange?: (v: boolean) => void; label?: React.ReactNode; }
 export const Switch: React.FC<SwitchProps>;
 
 export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange"> {
-  label?: string;
+  label?: React.ReactNode;
   value?: number;
   onChange?: (v: number) => void;
   showValue?: boolean;
+  error?: React.ReactNode;
 }
 export const Slider: React.FC<SliderProps>;
 
