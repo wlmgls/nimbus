@@ -25,6 +25,16 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **Transitions**: `transition: all` replaced by explicit properties (background, border-color, color, box-shadow, filter) on buttons, select trigger, pagination, chips, icon buttons, segmented items and the code-block copy button.
 - **`tokens.json`**: version now tracks the package (was `1.1.0`).
 
+## [1.9.0] — 2026-12
+
+### Added
+- **`ChipGroup`**: new selectable chip group (`label`, `options`, `value`, `defaultValue`, `onChange`, `multiple` defaulting to `true`, `error`, `disabled`, `size`: `"sm" | "md"`), with `.chip-group`, `role="group"`, `aria-labelledby`/`aria-invalid`/`aria-describedby`, `aria-pressed` on each `Chip` button, `forwardRef` and prop forwarding to the group container.
+- **Form `forwardRef` & prop forwarding**: `Checkbox`, `Slider`, and `DatePicker` now forward `ref` and extra props (`onBlur`, `onFocus`, `name`, `id`, `aria-*`, `data-*`) to their native `<input>`; `CheckboxGroup` and `RadioGroup` forward `ref` and extra props to their group container (`role="group"` / `role="radiogroup"`).
+- **`RadioGroup`**: `disabled` prop to disable the entire group while preserving per-option `disabled`.
+
+### Fixed
+- **Form `aria-describedby` & `aria-invalid` consistency**: `Input`, `Textarea`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Slider`, `DatePicker`, and `ChipGroup` consistently set `aria-invalid="true"` and merge `error` IDs into `aria-describedby` without clobbering user-passed `aria-describedby`.
+
 ## [1.8.0] — 2026-12
 
 ### Added
