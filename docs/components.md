@@ -86,7 +86,7 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 
 ### Icon
 `<Icon name size>` · class `.icon .icon-{sm|lg}` · sizes from `--icon-sm|md|lg`
-- Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external. `aria-hidden` by default.
+- Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external, help, error, star, heart, calendar, location, person, phone, mail, cart, credit-card, arrow-right. `aria-hidden` by default.
 
 ### StatusDot
 `<StatusDot status variant size halo label>` · classes `.status-dot .status-dot-{running|unread|attention|error|paused|done|neutral} .status-dot-{md|lg} .status-dot-ring .status-dot-spin .status-dot-halo`

@@ -224,7 +224,9 @@ export const Tooltip: React.FC<TooltipProps>;
 export const Spinner: React.FC;
 
 export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; }
-export type IconName = "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external";
+export type IconName =
+  | "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external"
+  | "help" | "error" | "star" | "heart" | "calendar" | "location" | "person" | "phone" | "mail" | "cart" | "credit-card" | "arrow-right";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

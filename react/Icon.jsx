@@ -10,11 +10,23 @@ const PATHS = {
   "warning": "M8 2.5l6 11H2z M8 6.5v3.2M8 11.5v.01",
   "menu": "M2.5 4.5h11M2.5 8h11M2.5 11.5h11",
   "external": "M6 3.5H3.5v9h9V10 M9.5 3.5H13V7 M13 3.5l-5.5 5.5",
+  "help": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M6.2 6.2a2 2 0 0 1 3.7.7c0 1.3-1.9 1.7-1.9 2.8 M8 11.8v.01",
+  "error": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M8 5v3.5 M8 11v.01",
+  "star": "M8 2l1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.45 4.29 13.4 5 9.27 2 6.35l4.15-.6z",
+  "heart": "M8 13.5S2.5 9.8 2.5 6A3 3 0 0 1 8 4.3 3 3 0 0 1 13.5 6c0 3.8-5.5 7.5-5.5 7.5z",
+  "calendar": "M3 4.5h10a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z M5.5 2.5v2 M10.5 2.5v2 M2 7.5h12",
+  "location": "M13 7c0 3.8-5 7-5 7S3 10.8 3 7a5 5 0 0 1 10 0z M8 7m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0",
+  "person": "M8 5.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M3 13.5a5 5 0 0 1 10 0",
+  "phone": "M4 2.5h2.3l1.1 2.8-1.4 1.1a7.5 7.5 0 0 0 3.6 3.6l1.1-1.4 2.8 1.1V12a1.5 1.5 0 0 1-1.6 1.5A10.5 10.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z",
+  "mail": "M2.5 4h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M2.5 5l5.5 3.8L13.5 5",
+  "cart": "M2 3h1.8l1.4 6.5h6.6l1.2-4.5H4.5 M6 12.5m-.8 0a.8.8 0 1 0 1.6 0a.8.8 0 1 0 -1.6 0 M11 12.5m-.8 0a.8.8 0 1 0 1.6 0a.8.8 0 1 0 -1.6 0",
+  "credit-card": "M2.5 4h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M1.5 7h13 M4 10h2.5",
+  "arrow-right": "M3 8h10 M9.5 4.5L13 8l-3.5 3.5",
 };
 
 /**
  * Icon
- * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"} name
+ * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"} name
  * @param {number|string} size  overrides the token size
  */
 export default function Icon({ name, size, className = "", ...props }) {
