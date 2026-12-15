@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useId, useMemo } from "react";
+import { forwardRef, useState, useRef, useEffect, useId, useMemo } from "react";
 
 const iso = (d) => d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : "";
 const sameDay = (a, b) => a && b && a.toDateString() === b.toDateString();
@@ -24,7 +24,7 @@ const toDate = (v) => {
  * @param {React.ReactNode} error
  * @param {string} locale  BCP 47 locale tag, defaults to navigator.language
  */
-export default function DatePicker({
+const DatePicker = forwardRef(function DatePicker({
   value,
   defaultValue,
   onChange,
@@ -37,15 +37,20 @@ export default function DatePicker({
   locale,
   id,
   className = "",
-}) {
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
+  onClick,
+  ...props
+}, ref) {
   const [selected, setSelected] = useState(toDate(defaultValue));
   const sel = value !== undefined ? toDate(value) : selected;
   const [view, setView] = useState(sel || new Date());
   const [open, setOpen] = useState(false);
-  const ref = useRef(null);
+  const wrapRef = useRef(null);
   const autoId = useId();
   const inputId = id || autoId;
   const errId = `${inputId}-err`;
+  const describedBy = [error ? errId : null, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
 
   const loc = locale || (typeof navigator !== "undefined" ? navigator.language : undefined);
   const dowLabels = useMemo(() => {
@@ -61,7 +66,7 @@ export default function DatePicker({
   const maxIso = iso(toDate(max));
 
   useEffect(() => {
-    const onDoc = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const onDoc = (e) => { if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false); };
     const onEsc = (e) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("click", onDoc);
     document.addEventListener("keydown", onEsc);
@@ -88,17 +93,19 @@ export default function DatePicker({
   const pick = (d) => { setSelected(d); onChange?.(iso(d), d); setOpen(false); };
 
   const picker = (
-    <div className={["datepicker", open && !disabled ? "open" : "", className].filter(Boolean).join(" ")} ref={ref}>
+    <div className={["datepicker", open && !disabled ? "open" : "", className].filter(Boolean).join(" ")} ref={wrapRef}>
       <input
+        ref={ref}
         id={inputId}
         className={["input", error ? "is-error" : ""].filter(Boolean).join(" ")}
         readOnly
         disabled={disabled}
         value={iso(sel)}
         placeholder={placeholder}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errId : undefined}
-        onClick={(e) => { if (disabled) return; e.stopPropagation(); setOpen((o) => !o); }}
+        {...props}
+        aria-invalid={error ? true : ariaInvalid}
+        aria-describedby={describedBy}
+        onClick={(e) => { if (disabled) return; e.stopPropagation(); setOpen((o) => !o); onClick?.(e); }}
       />
       <div className="calendar" role="dialog" aria-label={monthLabel}>
         <div className="cal-head">
@@ -136,4 +143,6 @@ export default function DatePicker({
       {error && <span id={errId} className="error-text">{error}</span>}
     </div>
   );
-}
+});
+DatePicker.displayName = "DatePicker";
+export default DatePicker;

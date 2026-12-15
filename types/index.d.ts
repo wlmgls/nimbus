@@ -51,7 +51,7 @@ export interface ComboboxProps {
 }
 export const Combobox: React.FC<ComboboxProps>;
 
-export interface DatePickerProps {
+export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "min" | "max"> {
   value?: Date | string;
   defaultValue?: Date | string;
   onChange?: (isoDate: string, date: Date) => void;
@@ -65,14 +65,14 @@ export interface DatePickerProps {
   id?: string;
   className?: string;
 }
-export const DatePicker: React.FC<DatePickerProps>;
+export const DatePicker: React.ForwardRefExoticComponent<DatePickerProps & React.RefAttributes<HTMLInputElement>>;
 
 export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; variant?: "default" | "button" | "card"; description?: React.ReactNode; error?: React.ReactNode; }
-export const Checkbox: React.FC<CheckboxProps>;
+export const Checkbox: React.ForwardRefExoticComponent<CheckboxProps & React.RefAttributes<HTMLInputElement>>;
 export interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: React.ReactNode; name?: string; variant?: "default" | "button" | "card"; description?: React.ReactNode; }
 export const Radio: React.FC<RadioProps>;
 export interface RadioOption<V = any> { value: V; label: React.ReactNode; description?: React.ReactNode; disabled?: boolean; }
-export interface RadioGroupProps<V = any> {
+export interface RadioGroupProps<V = any> extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
   name?: string;
   label?: React.ReactNode;
   options?: (string | RadioOption<V>)[];
@@ -82,11 +82,11 @@ export interface RadioGroupProps<V = any> {
   variant?: "default" | "button" | "card";
   direction?: "vertical" | "horizontal";
   error?: React.ReactNode;
+  disabled?: boolean;
   className?: string;
-  "aria-label"?: string;
 }
-export const RadioGroup: React.FC<RadioGroupProps>;
-export interface CheckboxGroupProps<V = any> {
+export function RadioGroup<V = any>(props: RadioGroupProps<V> & React.RefAttributes<HTMLDivElement>): React.ReactElement;
+export interface CheckboxGroupProps<V = any> extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
   label?: React.ReactNode;
   options?: (string | RadioOption<V>)[];
   value?: V[];
@@ -97,9 +97,8 @@ export interface CheckboxGroupProps<V = any> {
   direction?: "vertical" | "horizontal";
   variant?: "default" | "button" | "card";
   className?: string;
-  "aria-label"?: string;
 }
-export function CheckboxGroup<V = any>(props: CheckboxGroupProps<V>): React.ReactElement;
+export function CheckboxGroup<V = any>(props: CheckboxGroupProps<V> & React.RefAttributes<HTMLDivElement>): React.ReactElement;
 export interface SwitchProps { checked?: boolean; defaultChecked?: boolean; onChange?: (v: boolean) => void; label?: React.ReactNode; }
 export const Switch: React.FC<SwitchProps>;
 
@@ -110,7 +109,7 @@ export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
   showValue?: boolean;
   error?: React.ReactNode;
 }
-export const Slider: React.FC<SliderProps>;
+export const Slider: React.ForwardRefExoticComponent<SliderProps & React.RefAttributes<HTMLInputElement>>;
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> { tone?: Tone; dot?: boolean; shape?: "pill" | "rect"; size?: "sm" | "md"; icon?: React.ReactNode; }
 export const Badge: React.FC<BadgeProps>;

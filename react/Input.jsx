@@ -20,21 +20,24 @@ const Input = forwardRef(function Input({
   fieldClassName = "",
   leading,
   id,
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
   ...props
 }, ref) {
   const autoId = useId();
   const inputId = id || autoId;
   const errId = `${inputId}-err`;
   const hintId = `${inputId}-hint`;
+  const describedBy = [error ? errId : hint ? hintId : null, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
   const input = (
     <input
       ref={ref}
       id={inputId}
       className={["input", size !== "md" ? `input-${size}` : "", error ? "is-error" : "", className].filter(Boolean).join(" ")}
       required={required}
-      aria-invalid={error ? true : undefined}
-      aria-describedby={error ? errId : hint ? hintId : undefined}
       {...props}
+      aria-invalid={error ? true : ariaInvalid}
+      aria-describedby={describedBy}
     />
   );
   return (

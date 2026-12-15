@@ -1,4 +1,4 @@
-import { useState, useId } from "react";
+import { forwardRef, useState, useId } from "react";
 
 const checkClass = (variant, error) => [
   "check",
@@ -17,18 +17,29 @@ const checkText = (label, description) =>
  * @param {React.ReactNode} description  secondary line under the label
  * @param {React.ReactNode} error  error message below the control
  */
-export function Checkbox({ label, variant = "default", description, error, id, ...props }) {
+export const Checkbox = forwardRef(function Checkbox({
+  label,
+  variant = "default",
+  description,
+  error,
+  id,
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
+  ...props
+}, ref) {
   const autoId = useId();
   const inputId = id || autoId;
   const errId = `${inputId}-err`;
+  const describedBy = [error ? errId : null, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
   const control = (
     <label className={checkClass(variant, error)}>
       <input
+        ref={ref}
         id={inputId}
         type="checkbox"
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errId : undefined}
         {...props}
+        aria-invalid={error ? true : ariaInvalid}
+        aria-describedby={describedBy}
       />
       {checkText(label, description)}
     </label>
@@ -40,7 +51,8 @@ export function Checkbox({ label, variant = "default", description, error, id, .
       <span id={errId} className="error-text">{error}</span>
     </div>
   );
-}
+});
+Checkbox.displayName = "Checkbox";
 
 /**
  * Radio
@@ -66,7 +78,22 @@ export function Radio({ label, name, variant = "default", description, ...props 
  * @param {"vertical"|"horizontal"} direction  defaults to "vertical" for default, "horizontal" for button/card
  * @param {React.ReactNode} error
  */
-export function RadioGroup({ name, label, options = [], value, defaultValue, onChange, variant = "default", direction, error, className = "", ...props }) {
+export const RadioGroup = forwardRef(function RadioGroup({
+  name,
+  label,
+  options = [],
+  value,
+  defaultValue,
+  onChange,
+  variant = "default",
+  direction,
+  error,
+  disabled = false,
+  className = "",
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
+  ...props
+}, ref) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
   const autoId = useId();
@@ -74,12 +101,12 @@ export function RadioGroup({ name, label, options = [], value, defaultValue, onC
   const labelId = `${autoId}-label`;
   const errId = `${autoId}-err`;
   const dir = direction ?? (variant === "default" ? "vertical" : "horizontal");
+  const describedBy = [error ? errId : null, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
   const group = (
     <div
+      ref={ref}
       role="radiogroup"
       aria-labelledby={label ? labelId : undefined}
-      aria-invalid={error ? true : undefined}
-      aria-describedby={error ? errId : undefined}
       className={[
         "radio-group",
         `radio-group-${dir}`,
@@ -88,6 +115,8 @@ export function RadioGroup({ name, label, options = [], value, defaultValue, onC
         className,
       ].filter(Boolean).join(" ")}
       {...props}
+      aria-invalid={error ? true : ariaInvalid}
+      aria-describedby={describedBy}
     >
       {options.map((o) => {
         const opt = typeof o === "string" ? { value: o, label: o } : o;
@@ -95,7 +124,7 @@ export function RadioGroup({ name, label, options = [], value, defaultValue, onC
           <Radio key={String(opt.value)} name={groupName} value={String(opt.value)} label={opt.label}
             checked={current === opt.value}
             onChange={() => { setInternal(opt.value); onChange?.(opt.value); }}
-            variant={variant} description={opt.description} disabled={opt.disabled} />
+            variant={variant} description={opt.description} disabled={disabled || opt.disabled} />
         );
       })}
     </div>
@@ -108,7 +137,8 @@ export function RadioGroup({ name, label, options = [], value, defaultValue, onC
       {error && <span id={errId} className="error-text">{error}</span>}
     </div>
   );
-}
+});
+RadioGroup.displayName = "RadioGroup";
 
 /**
  * CheckboxGroup — controlled (`value`) or uncontrolled (`defaultValue`) set of Checkboxes.
@@ -122,7 +152,7 @@ export function RadioGroup({ name, label, options = [], value, defaultValue, onC
  * @param {"vertical"|"horizontal"} direction
  * @param {"default"|"button"|"card"} variant
  */
-export function CheckboxGroup({
+export const CheckboxGroup = forwardRef(function CheckboxGroup({
   label,
   options = [],
   value,
@@ -133,13 +163,16 @@ export function CheckboxGroup({
   direction = "vertical",
   variant = "default",
   className = "",
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
   ...props
-}) {
+}, ref) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
   const autoId = useId();
   const labelId = `${autoId}-label`;
   const errId = `${autoId}-err`;
+  const describedBy = [error ? errId : null, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
   const toggle = (val) => {
     const exists = current.includes(val);
     const next = exists ? current.filter((v) => v !== val) : [...current, val];
@@ -148,10 +181,9 @@ export function CheckboxGroup({
   };
   const group = (
     <div
+      ref={ref}
       role="group"
       aria-labelledby={label ? labelId : undefined}
-      aria-invalid={error ? true : undefined}
-      aria-describedby={error ? errId : undefined}
       className={[
         "checkbox-group",
         `checkbox-group-${direction}`,
@@ -160,6 +192,8 @@ export function CheckboxGroup({
         className,
       ].filter(Boolean).join(" ")}
       {...props}
+      aria-invalid={error ? true : ariaInvalid}
+      aria-describedby={describedBy}
     >
       {options.map((o) => {
         const opt = typeof o === "string" ? { value: o, label: o } : o;
@@ -186,7 +220,8 @@ export function CheckboxGroup({
       {error && <span id={errId} className="error-text">{error}</span>}
     </div>
   );
-}
+});
+CheckboxGroup.displayName = "CheckboxGroup";
 
 /**
  * Switch — controlled or uncontrolled toggle.
