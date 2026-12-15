@@ -37,6 +37,25 @@ The font stack lists Latin faces first, then Chinese faces for each platform: Pi
 
 Source of truth: `tokens/tokens.css` (consumed by CSS) mirrored in `tokens/tokens.json` (machine-readable). Keep them in sync.
 
+## Consistency rules
+
+Every component follows the same three colour roles and four shapes. Check new components against this table.
+
+| Role | Token | Used for |
+|---|---|---|
+| Ink | `--text-strong` fill, `--bg-elev` text | Actions and solid "chosen" fills: primary button, primary icon button, current page, selected calendar day, active tab underline |
+| Brand | `--primary`, `--primary-soft` | Small on / checked indicators: checkbox, radio, switch, selected chip, checked check-button and check-card, toggled icon button, focus ring, progress, slider, active nav icon, the ✓ in a select |
+| Neutral | `--bg-hover`, `--bg-selected` | Hover and keyboard highlight everywhere use `--bg-hover`; the current item in a list (menu, select, tree, side nav) uses `--bg-selected` with `--text-strong` |
+
+| Shape | Radius | Components |
+|---|---|---|
+| Standalone control | `--radius-full` | Buttons, icon buttons, chips, badges, segmented, pill tabs, pagination, check-button, calendar days |
+| Field | `--radius` | Input, select, textarea, combobox |
+| Item inside a list | `--radius` | Menu, select and combobox options, list items, tree rows, command palette items |
+| Container | `--radius-lg` | Cards, tables, alerts, check-cards, accordion, modals |
+
+Text roles come from [Type roles](#type-roles): controls and list items 13px, body 14px, captions and labels 12px. Disabled controls use `opacity: .45` where they have no drawn disabled look of their own.
+
 ## Token layering (philosophy)
 
 Nimbus tokens are **semantic by name** — components read intent (`--bg-elev`, `--primary`, `--border`), not raw values. This means a component never needs to know a hex code, and re-theming = swapping the value behind the name.
