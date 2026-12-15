@@ -89,7 +89,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> { tone
 export const Badge: React.FC<BadgeProps>;
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  title?: React.ReactNode; headerExtra?: React.ReactNode; footer?: React.ReactNode; variant?: "default" | "flat";
+  title?: React.ReactNode; headerExtra?: React.ReactNode; footer?: React.ReactNode; variant?: "default" | "flat"; tone?: "default" | "attention" | "danger";
 }
 export const Card: React.FC<CardProps>;
 
