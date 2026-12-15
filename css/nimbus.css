@@ -183,15 +183,15 @@ body {
 
 /* ---------------- Card ---------------- */
 .card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
-.card-head { padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-.card-head h4 { margin: 0; font-size: var(--fs-md); color: var(--text-strong); font-weight: var(--fw-semibold); }
+.card-head { padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.card-head h4 { margin: 0; font-size: var(--fs-md); color: var(--text-strong); font-weight: var(--fw-semibold); display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
 .card-body { padding: var(--sp-5); color: var(--muted); font-size: var(--fs-sm); }
 .card-foot { padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--border); background: var(--bg-subtle); display: flex; justify-content: flex-end; gap: var(--sp-2); }
 .card-flat { border-radius: var(--radius-xl); box-shadow: none; }
-.card-flat .card-head { min-height: var(--sp-10); padding: 0 var(--sp-2) 0 var(--sp-3); border-bottom-color: var(--divider); gap: var(--sp-2); }
+.card-flat .card-head { min-height: var(--sp-10); padding: var(--sp-2) var(--sp-4); border-bottom-color: var(--divider); gap: var(--sp-2); }
 .card-flat .card-head h4 { font-size: var(--fs-sm); }
 .card-flat .card-body { padding: var(--sp-4); }
-.card-flat .card-foot { padding: var(--sp-2) var(--sp-3); border-top-color: var(--divider); background: transparent; font-size: var(--fs-xs); color: var(--subtle); }
+.card-flat .card-foot { padding: var(--sp-2) var(--sp-4); border-top-color: var(--divider); background: transparent; font-size: var(--fs-xs); color: var(--subtle); }
 .card-attention { border-color: var(--status-attention); }
 .card-danger { border-color: var(--status-error); }
 
