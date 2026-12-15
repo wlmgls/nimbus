@@ -239,6 +239,16 @@ export interface DividerProps extends React.HTMLAttributes<HTMLElement> {
 }
 export const Divider: React.FC<DividerProps>;
 
+export interface DescriptionListItem {
+  term: React.ReactNode;
+  description: React.ReactNode;
+}
+export interface DescriptionListProps extends React.HTMLAttributes<HTMLDListElement> {
+  items?: DescriptionListItem[];
+  size?: "sm" | "md";
+}
+export const DescriptionList: React.FC<DescriptionListProps>;
+
 // theme helpers
 export function setTheme(name: ThemeName): void;
 export function getTheme(): ThemeName;

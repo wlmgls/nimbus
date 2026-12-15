@@ -613,6 +613,12 @@ button.chip-main { cursor: pointer; }
 .divider-horizontal { width: 100%; height: 1px; }
 .divider-vertical { width: 1px; align-self: stretch; height: auto; }
 
+/* ---------------- DescriptionList ---------------- */
+.desc-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); margin: 0; font-size: var(--fs-md); line-height: var(--lh-normal); }
+.desc-list-sm { gap: var(--sp-1) var(--sp-3); font-size: var(--fs-sm); }
+.desc-list dt { color: var(--muted); font-weight: var(--fw-medium); }
+.desc-list dd { margin: 0; color: var(--text); min-width: 0; overflow-wrap: break-word; }
+
 /* ============================================================
    ACCESSIBILITY — respect reduced-motion preference
    ============================================================ */

@@ -128,6 +128,10 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **V**: `orientation` `"horizontal"` (default, `<hr>`) / `"vertical"` (`<div>`, `align-self: stretch` inside flex rows). 1px `--border` line.
 - **A11y**: `role="separator"` and `aria-orientation`.
 
+### DescriptionList
+`<DescriptionList items size className>` · classes `.desc-list .desc-list-sm`
+- **V**: `items` `[{term, description}]`, `size` md (default) / sm (`.desc-list-sm`). Two-column CSS grid (`auto minmax(0, 1fr)`) with `<dl><dt><dd>`; terms in `--muted`, descriptions wrap cleanly.
+
 ## Overlays & feedback
 
 ### Modal / Drawer / Popover / Menu
