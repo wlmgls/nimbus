@@ -62,6 +62,11 @@ body {
 .btn-ghost:hover { background: var(--primary-soft); }
 .btn-danger { background: var(--danger); color: #fff; }
 .btn-danger:hover { filter: brightness(1.06); }
+.btn-inverse { background: transparent; color: var(--inverse-text); border-color: transparent; }
+.btn-inverse.btn-secondary { border-color: var(--inverse-border); }
+.btn-inverse:not(:disabled):hover { background: var(--inverse-bg-hover); }
+.btn-inverse:not(:disabled):active { background: var(--inverse-bg-active); }
+.btn-inverse:focus-visible { box-shadow: var(--inverse-ring); }
 .btn:disabled, .btn[disabled] { opacity: .45; cursor: not-allowed; }
 .btn .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: nm-spin .6s linear infinite; }
 @keyframes nm-spin { to { transform: rotate(360deg); } }
@@ -534,6 +539,12 @@ table.data th[aria-sort] .sort-caret { opacity: 1; }
 :where(.icon-btn-primary:not(:disabled)):hover { background: var(--primary-hover); color: var(--on-primary); filter: brightness(1.04); }
 .icon-btn-circle { border-radius: var(--radius-full); }
 .icon-btn.active { background: var(--primary-soft); color: var(--primary-soft-text); }
+.icon-btn-inverse { color: var(--inverse-text); }
+.icon-btn-inverse.icon-btn-outline { background: transparent; border-color: var(--inverse-border); box-shadow: none; }
+:where(.icon-btn-inverse:not(:disabled)):hover { background: var(--inverse-bg-hover); color: var(--inverse-text); }
+:where(.icon-btn-inverse:not(:disabled)):active { background: var(--inverse-bg-active); color: var(--inverse-text); }
+.icon-btn-inverse:focus-visible { box-shadow: var(--inverse-ring); }
+.icon-btn-inverse.active { background: var(--inverse-bg-active); color: var(--inverse-text); }
 
 /* ---------------- ListItem / SectionLabel ---------------- */
 .list-item { position: relative; display: flex; align-items: center; gap: var(--sp-2); min-height: var(--sp-8); padding: 0 var(--sp-2); border-radius: var(--radius-lg); font-size: var(--fs-sm); color: var(--text); transition: background var(--dur) var(--ease); }

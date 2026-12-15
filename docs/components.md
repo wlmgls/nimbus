@@ -7,8 +7,8 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ## Inputs
 
 ### Button
-`<Button variant size loading disabled type>` · classes `.btn .btn-{primary|secondary|ghost|danger} .btn-{sm|lg}`
-- **V**: primary / secondary / ghost / danger · sizes sm / md / lg (heights from `--control-sm|md|lg`) · **S**: default, hover, active, disabled, loading, focus-visible
+`<Button variant tone size loading disabled type>` · classes `.btn .btn-{primary|secondary|ghost|danger} .btn-inverse .btn-{sm|lg}`
+- **V**: primary / secondary / ghost / danger · `tone` default / inverse (`.btn-inverse`: light foreground for dark scrims, `--inverse-*` tokens) · sizes sm / md / lg (heights from `--control-sm|md|lg`) · **S**: default, hover, active, disabled, loading, focus-visible
 - `type` defaults to `"button"`, so a Button inside a `<form>` does not submit it; pass `type="submit"` for a submit button. `ref` lands on the native `<button>`.
 - **A11y**: native `<button>`, visible focus ring, `disabled` blocks interaction.
 
@@ -40,8 +40,8 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **A11y**: RadioGroup is `role="radiogroup"`, CheckboxGroup is `role="group"`, both with `aria-labelledby` when `label` is set and `aria-invalid`/`aria-describedby` when `error` is set. Checkbox, Slider and DatePicker link `error` via `aria-invalid` and `aria-describedby`. Switch has `role="switch"`, `aria-checked`, keyboard Enter/Space, focus ring on track. Slider uses native range + `aria-valuenow/min/max`.
 
 ### IconButton
-`<IconButton size variant shape active label type>` · classes `.icon-btn .icon-btn-{xs|sm|lg} .icon-btn-{outline|primary} .icon-btn-circle .icon-btn.active`
-- **V**: `size` xs (24px) / sm (`--control-sm`) / md (default, 32px) / lg (40px, `--radius-lg`), icon size `--icon-sm|md|lg`; `variant` ghost (default) / outline / primary; `shape` square (default) / circle. `children` is the icon. · **S**: default, hover, active (`active`: `.active`, kept on hover), disabled, focus-visible.
+`<IconButton size variant tone shape active label type>` · classes `.icon-btn .icon-btn-{xs|sm|lg} .icon-btn-{outline|primary} .icon-btn-inverse .icon-btn-circle .icon-btn.active`
+- **V**: `size` xs (24px) / sm (`--control-sm`) / md (default, 32px) / lg (40px, `--radius-lg`), icon size `--icon-sm|md|lg`; `variant` ghost (default) / outline / primary; `tone` default / inverse (`.icon-btn-inverse`: light foreground for dark scrims, `--inverse-*` tokens); `shape` square (default) / circle. `children` is the icon. · **S**: default, hover, active (`active`: `.active`, kept on hover), disabled, focus-visible.
 - **A11y**: native `<button type="button">` (`ref` lands on it); `label` becomes both `aria-label` and `title`, so always pass it. `active` renders `aria-pressed` only when passed (`true` / `false`), so a plain button has no `aria-pressed`.
 
 ### SegmentedControl

@@ -9,6 +9,7 @@ export type ThemeName = "light" | "dark" | "pink" | "neutral";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
+  tone?: "default" | "inverse";
   size?: Size;
   loading?: boolean;
 }
@@ -230,7 +231,7 @@ export type IconName =
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  size?: "xs" | "sm" | "md" | "lg"; variant?: "ghost" | "outline" | "primary"; shape?: "square" | "circle"; active?: boolean; label?: string;
+  size?: "xs" | "sm" | "md" | "lg"; variant?: "ghost" | "outline" | "primary"; tone?: "default" | "inverse"; shape?: "square" | "circle"; active?: boolean; label?: string;
 }
 export const IconButton: React.ForwardRefExoticComponent<IconButtonProps & React.RefAttributes<HTMLButtonElement>>;
 

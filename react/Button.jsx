@@ -3,12 +3,14 @@ import { forwardRef } from "react";
 /**
  * Button — ref lands on the native <button>.
  * @param {"primary"|"secondary"|"ghost"|"danger"} variant
+ * @param {"default"|"inverse"} tone  inverse: light foreground for dark scrims/overlays
  * @param {"sm"|"md"|"lg"} size
  * @param {boolean} loading
  * @param {"button"|"submit"|"reset"} type  defaults to "button" so it never submits a form by accident
  */
 const Button = forwardRef(function Button({
   variant = "primary",
+  tone = "default",
   size = "md",
   loading = false,
   disabled = false,
@@ -20,6 +22,7 @@ const Button = forwardRef(function Button({
   const cls = [
     "btn",
     `btn-${variant}`,
+    tone !== "default" ? `btn-${tone}` : "",
     size !== "md" ? `btn-${size}` : "",
     className,
   ].filter(Boolean).join(" ");

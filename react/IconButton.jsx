@@ -4,15 +4,17 @@ import { forwardRef } from "react";
  * IconButton — square or round button whose only content is an icon. Ref lands on the native <button>.
  * @param {"xs"|"sm"|"md"|"lg"} size
  * @param {"ghost"|"outline"|"primary"} variant
+ * @param {"default"|"inverse"} tone  inverse: light foreground for dark scrims/overlays
  * @param {"square"|"circle"} shape
  * @param {boolean} active  pressed state; renders aria-pressed only when passed
  * @param {string} label  accessible name, also shown as the native tooltip (title)
  */
-const IconButton = forwardRef(function IconButton({ size = "md", variant = "ghost", shape = "square", active, label, type = "button", className = "", children, ...props }, ref) {
+const IconButton = forwardRef(function IconButton({ size = "md", variant = "ghost", tone = "default", shape = "square", active, label, type = "button", className = "", children, ...props }, ref) {
   const cls = [
     "icon-btn",
     size !== "md" && `icon-btn-${size}`,
     variant !== "ghost" && `icon-btn-${variant}`,
+    tone !== "default" && `icon-btn-${tone}`,
     shape === "circle" && "icon-btn-circle",
     active && "active",
     className,
