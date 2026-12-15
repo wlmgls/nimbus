@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 
 /**
  * Button — ref lands on the native <button>.
- * @param {"primary"|"secondary"|"ghost"|"danger"} variant
+ * @param {"primary"|"accent"|"secondary"|"ghost"|"danger"|"danger-quiet"} variant  primary: ink fill (--text-strong); accent: brand colour; danger: solid red (confirm dialogs); danger-quiet: red text and edge (toolbars, rows)
  * @param {"default"|"inverse"} tone  inverse: light foreground for dark scrims/overlays
  * @param {"sm"|"md"|"lg"} size
  * @param {boolean} loading

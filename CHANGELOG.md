@@ -5,6 +5,10 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **`Button` `variant="accent"`** (`.btn-accent`): the brand-colour fill, now that primary is monochrome.
+- **`Button` `variant="danger-quiet"`** (`.btn-danger-quiet`): red text and edge for toolbar and row actions; `danger` stays solid for confirm dialogs.
+- **`.btn-kbd`**: shortcut hint inside a button.
+- **Table helpers**: `.data-striped` (opt-in zebra), `.data-compact` (36px rows), `.cell-person`, `.meter` with `.progress-xs` and `.bar-{success|warning|danger}`; `.avatar-sm` (20px, `Avatar size="sm"`).
 - **`SideNav` / `SideNavSection` / `NavItem`**: left-rail navigation with icon, count and an active state (`.sidenav`, `.nav-item`).
 - **`Steps` / `Step`**: vertical run timeline with done / running / waiting / error / todo states (`.steps`, `.step`).
 - **`Stat`**: KPI tile with label, value and an up / down delta (`.stat`).
@@ -20,17 +24,22 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
-- **Table header**: the default header is now neutral (`--bg-subtle`, `--muted` text, medium weight, no uppercase) instead of the primary fill, so tables no longer outweigh the page's buttons. Use `variant="brand"` for the old look.
-- **Disabled buttons**: a solid `--bg-muted` fill with `--subtle` text replaces `opacity: .45`, which looked muddy on dark. Secondary and ghost stay transparent. Loading buttons keep their colours.
+- **Buttons are monochrome pills**: `--radius-full`, 1px edges, no gradients or brightness filters. Primary is an ink fill (`--text-strong` with `--bg-elev` text: near-black in light, near-white in dark); the brand colour moves to `accent`. Secondary is transparent with a `--border-strong` edge, ghost uses `--muted` text. Disabled buttons are empty pills with a hairline edge.
+- **Control heights** are 28 / 32 / 40px (were 28 / 36 / 44); buttons, inputs and selects share them. Button text is 13px (`--fs-sm`).
+- **Primary fill** is solid in light (`#635bff`) and pink (`#c03a75`); the gradients are gone.
+- **Tables are hairline**: no header fill, no zebra stripes, 44px rows with `--divider` lines, `--bg-hover` row hover (was `--primary-soft`), no card shadow; the first column is no longer bold (still bold in `subtle`). `.table-wrap-plain` drops the card entirely.
+- **Sort indicator**: an SVG chevron that shows on hover and stays on the sorted column, instead of ↕ / ▲ / ▼ text.
+- **Table header**: no longer the primary fill; it is now plain `--muted` text over a hairline (see above). Use `variant="brand"` for the old look.
+- **Disabled buttons**: drawn as an empty pill with `--subtle` text and a hairline edge instead of `opacity: .45`, which looked muddy on dark. Loading buttons keep their colours.
 - **Slider**: themed track (`--bg-muted`) with a `--primary` fill and a custom thumb; the native track was bright white in dark. The fill follows the `--val` custom property, which `Slider` sets.
 - **Avatar**: tinted background with matching text by default (was a saturated fill with white text). `color` still gives the solid look.
 - **Radius**: dark and neutral now use `--radius` 8 / `--radius-lg` 10 / `--radius-xl` 12 (were 6 / 8 / 16 and 6 / 8 / 12); light and pink unchanged. `.card-flat` uses `--radius-lg` like `.card` (it was `--radius-xl`, so flat and default cards disagreed).
 - **Default theme**: the light theme's values also sit on `:root`, so a page without `data-theme` renders as `light` instead of unstyled.
-- **Light theme**: `--divider`, `--bg-hover`, `--bg-selected` and `--status-paused` were warm grays copied from neutral; now cool grays from the Stripe palette (`#ebeff5`, `#f1f5f9`, `#e9eff6`, `#8792a2`). The primary button gradient now runs `#635bff` → `#5249e0` (its light top stop gave white text 3.67:1), with hover `#4a41cc` and press `#4038b8`.
+- **Light theme**: `--divider`, `--bg-hover`, `--bg-selected` and `--status-paused` were warm grays copied from neutral; now cool grays from the Stripe palette (`#ebeff5`, `#f1f5f9`, `#e9eff6`, `#8792a2`). The brand fill (`--primary-bg`, now used by `btn-accent`) is solid `#635bff` (the old gradient's light top stop gave white text 3.67:1), with hover `#4a41cc` and press `#4038b8`.
 - **Contrast**: `--muted` darkened slightly in light (`#5f6b7f`), pink (`#7d5566`) and neutral (`#646460`) so it passes 4.5:1 on every surface; neutral `--primary-soft-text` is `#2457cc` (was the same as `--primary`, 4.24:1 on `--bg-subtle`); dark `--subtle` is `#8a8a83`.
 - **Surface layering** (after the Merchly Desktop board): the page is a canvas one step darker than cards. Dark: canvas `#141414`, cards `#1e1e1d`, floating layers `#262624` (cards used to be the same colour as the page). Neutral: canvas `#f2f2f0`, white cards. Pink: canvas `#fbeff3`, white cards. `.table-wrap` and `.accordion` now paint `--bg-elev` so they stay cards on the canvas; neutral and pink `--bg-inset` darkened to stay visible.
 - **Dark theme**: primary button fill `#3d6be0`, hover `#335bc4`, press `#2c50ad` (hover used to get lighter, dropping white text to 2.47:1). Semantic colours aligned with the status palette (`#3fb871` / `#d9a03a` / `#f07068` / `#4c9fd0`) with brighter text variants; softs are 14% tints.
-- **Pink theme**: primary button gradient deepened (`#c83f7c` → `#b8336c`; white text was 2.80:1); semantic colours retuned to sit with the rose accent.
+- **Pink theme**: brand fill deepened to a solid `#c03a75` (white text was 2.80:1); semantic colours retuned to sit with the rose accent.
 - **Secondary text**: descriptions, counts, shortcuts, empty states, table headers and hints use `--muted` instead of `--subtle`, which was below 4.5:1 in three themes. `--subtle` stays for placeholders, disabled text and decoration.
 - **`.spinner`** draws its ring in `currentColor`: `--primary` on its own, the button's text colour inside `.btn`, so the loading spinner shows on secondary / ghost buttons (it was white-only).
 - **`Button`**: sets `aria-busy` while `loading`.

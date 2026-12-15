@@ -1,7 +1,7 @@
 // Nimbus Design System — React component type declarations.
 import * as React from "react";
 
-export type Variant = "primary" | "secondary" | "ghost" | "danger";
+export type Variant = "primary" | "accent" | "secondary" | "ghost" | "danger" | "danger-quiet";
 export type Size = "sm" | "md" | "lg";
 export type Tone = "neutral" | "primary" | "success" | "warning" | "danger" | "info";
 export type AlertTone = "info" | "success" | "warning" | "danger" | "neutral";
@@ -207,7 +207,7 @@ export interface RichEditorProps {
 }
 export const RichEditor: React.FC<RichEditorProps>;
 
-export interface AvatarProps extends React.HTMLAttributes<HTMLElement> { initials?: string; src?: string; size?: "md" | "lg"; tone?: "primary" | "success" | "warning" | "danger" | "info" | "neutral"; /** Solid background with white text; overrides tone. */ color?: string; }
+export interface AvatarProps extends React.HTMLAttributes<HTMLElement> { initials?: string; src?: string; size?: "sm" | "md" | "lg"; tone?: "primary" | "success" | "warning" | "danger" | "info" | "neutral"; /** Solid background with white text; overrides tone. */ color?: string; }
 export const Avatar: React.FC<AvatarProps>;
 export const AvatarGroup: React.FC<React.HTMLAttributes<HTMLDivElement>>;
 

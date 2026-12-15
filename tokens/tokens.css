@@ -28,7 +28,7 @@
   --bp-sm: 640px; --bp-md: 768px; --bp-lg: 1024px; --bp-xl: 1280px;
   --container-sm: 640px; --container-md: 768px; --container-lg: 960px; --container-xl: 1200px;
   --z-base: 0; --z-raised: 1; --z-dropdown: 10; --z-sticky: 50; --z-overlay: 100; --z-toast: 200;
-  --control-sm: 28px; --control-md: 36px; --control-lg: 44px;   /* 按钮、输入框、选择器共用的高度 */
+  --control-sm: 28px; --control-md: 32px; --control-lg: 40px;   /* 按钮、输入框、选择器共用的高度 */
   --modal-sm: 360px; --modal-md: 420px; --modal-lg: 600px;   /* 对话框宽度 */
 
   /* Icon sizes */
@@ -49,7 +49,7 @@
   --border: #e6ebf1; --border-strong: #d8e0ea;
   --text-strong: #0a2540; --text: #3c4a5e; --muted: #5f6b7f; --subtle: #9aa6b8;
   --primary: #635bff; --primary-hover: #4a41cc; --primary-active: #4038b8; --on-primary: #fff; --on-danger: #fff;
-  --primary-bg: linear-gradient(180deg, #635bff, #5249e0);   /* white text ≥ 4.5:1 at every stop */
+  --primary-bg: #635bff;   /* solid fill, white text 4.7:1 */
   --primary-soft: #eef0ff; --primary-soft-text: #5249e0; --ring: rgba(99, 91, 255, .28);
   --success: #15be53; --warning: #f5a623; --danger: #df1b41; --info: #3a8bfd;
   --success-soft: #e6f9ee; --warning-soft: #fef6e7; --danger-soft: #fdecef; --info-soft: #eaf2ff;
@@ -110,7 +110,7 @@
   --border: #f2dce4; --border-strong: #edcfda;
   --text-strong: #3e1f2d; --text: #5c3a49; --muted: #7d5566; --subtle: #9a7584;
   --primary: #e0528c; --primary-hover: #a82f63; --primary-active: #8f2754; --on-primary: #fff; --on-danger: #fff;
-  --primary-bg: linear-gradient(180deg, #c83f7c, #b8336c);   /* deeper rose than the accent so white text reads */
+  --primary-bg: #c03a75;   /* deeper rose than the accent so white text reads (5.1:1) */
   --primary-soft: #fce4ee; --primary-soft-text: #9e2c5d; --ring: rgba(224, 82, 140, .28);
   /* semantic colours in the rose family's warmth, matching the status-* set below */
   --success: #2e9e6b; --warning: #e39a3b; --danger: #c42b3e; --info: #5b7be0;

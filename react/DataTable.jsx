@@ -66,7 +66,7 @@ export default function DataTable({ columns = [], rows = [], searchable = true, 
                     aria-sort={isSorted ? (dir === "asc" ? "ascending" : "descending") : undefined}
                     onClick={() => toggleSort(c)}>
                     {c.header}
-                    {c.sortable && <span className="sort-caret">{isSorted ? (dir === "asc" ? "▲" : "▼") : "↕"}</span>}
+                    {c.sortable && <svg className="sort-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>}
                   </th>
                 );
               })}
