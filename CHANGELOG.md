@@ -4,6 +4,24 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+## [1.7.0] — 2026-12
+
+### Added
+- **`Card`**: `tone` (`"default" | "attention" | "danger"`), updating only the 1px border (`--status-attention` / `--status-error`) while keeping the card background unchanged; works on both `default` and `flat` variants.
+- **`Divider`**: new 1px `--border` separator (`orientation`: `"horizontal" | "vertical"`), stretching height automatically in flex rows when vertical, with `role="separator"` and `aria-orientation`.
+- **`DescriptionList`**: new two-column `<dl><dt><dd>` list (`items: { term, description }[]`, `size`: `"sm" | "md"`), with `--muted` terms and wrapping descriptions.
+- **`Table` / `DataTable`**: `variant="subtle"` (light neutral `--bg-subtle` header) and column options `align` (`"left" | "center" | "right"`), `nowrap` (single-line ellipsis), and `width`.
+- **`CheckboxGroup`**: new controlled/uncontrolled checkbox group (`label`, `options`, `value`, `defaultValue`, `onChange`, `error`, `disabled`, `direction`, `variant`).
+- **Form errors & labels**: `error` support (`aria-invalid` + `aria-describedby` + `.error-text`) on `Checkbox`, `RadioGroup`, `Slider`, and `DatePicker`; `label` prop (`role="radiogroup"` + `aria-labelledby`) on `RadioGroup`.
+- **`DatePicker`**: `min`, `max`, `label`, `disabled`, `error`, `locale` (`Intl.DateTimeFormat` for localized month/weekday headers, defaulting to `navigator.language`), and full-width block layout (removed fixed 180px width).
+- **Native time/date inputs**: `--color-scheme` token (`light` / `dark`) in all four themes so `Input` with `type="time"` / `type="datetime-local"` / `type="date"` matches theme picker icons and popups.
+- **`Stack` & `Cluster`**: new layout components built on `.stack` / `.cluster` with token-mapped `gap` (`.gap-*`), `align`, `justify`, `wrap` (`Cluster`), and `as`.
+- **`Icon`**: 12 new 16×16 stroke icons (`help`, `error`, `star`, `heart`, `calendar`, `location`, `person`, `phone`, `mail`, `cart`, `credit-card`, `arrow-right`).
+- **`Button` & `IconButton`**: `tone="inverse"` for dark scrims/overlays, backed by `--inverse-text`, `--inverse-bg-hover`, `--inverse-bg-active`, `--inverse-border`, and `--inverse-ring` tokens in all four themes.
+
+### Fixed
+- **`Input` / `Textarea` / `Checkbox` / `RadioGroup` / `Slider` / `DatePicker`**: replaced `in-${label}` / `ta-${label}` / module-counter fallback IDs with React `useId()` to prevent duplicate ID collisions.
+
 ## [1.6.1] — 2026-12
 
 ### Fixed
