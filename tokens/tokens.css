@@ -32,7 +32,7 @@
   --modal-sm: 360px; --modal-md: 420px; --modal-lg: 600px;   /* 对话框宽度 */
 
   /* Icon sizes */
-  --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px;
+  --icon-xs: 12px; --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px;
   --dot-sm: 6px; --dot-md: 8px; --dot-lg: 10px;   /* 状态点尺寸 */
 
   /* Data-viz categorical palette (theme-agnostic, works on light & dark) */

@@ -38,6 +38,7 @@ export { default as SegmentedControl } from "./SegmentedControl.jsx";
 export { default as Divider } from "./Divider.jsx";
 export { default as DescriptionList } from "./DescriptionList.jsx";
 export { Stack, Cluster } from "./Layout.jsx";
+export { default as Text } from "./Text.jsx";
 
 // theme helpers
 export { setTheme, getTheme, toggleTheme, isFollowingSystem, default as tokens } from "./tokens.js";

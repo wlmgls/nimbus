@@ -80,6 +80,21 @@
             <button class="btn btn-secondary btn-sm">按钮</button>
           </div>
         </div>
+        <div class="lab" style="margin-top:var(--sp-3)">Text 排版原语</div>
+        <div class="stack gap-2">
+          <div class="text text-title">卡片标题（title · --fs-md · semibold）</div>
+          <div class="text text-body">正文内容（body · --fs-md · regular），用于卡片描述与对话消息。</div>
+          <div class="text text-caption">说明文字（caption · --fs-sm · --muted）</div>
+          <div class="cluster gap-3">
+            <span class="text text-caption text-strong">strong</span>
+            <span class="text text-caption text-subtle">subtle</span>
+            <span class="text text-caption text-attention">attention</span>
+            <span class="text text-caption text-success">success</span>
+            <span class="text text-caption text-danger">danger</span>
+            <span class="text text-body text-medium">medium</span>
+          </div>
+          <div class="text text-caption text-truncate" style="max-width:240px">这是一段超长的单行文本，超出容器宽度时自动省略显示</div>
+        </div>
         <div class="lab">.grid-auto — 自适应网格(窄屏自动换行,无需媒体查询)</div>
         <div class="grid-auto" style="--grid-min:160px">
           <div class="card"><div class="card-body">卡片 A</div></div>
@@ -173,6 +188,7 @@
         <div style="grid-column:1/-1">
           <div class="lab">按钮式 · 卡片式单选 · 复选组与错误态</div>
           <div style="display:flex;flex-direction:column;gap:var(--sp-3)">
+            <div role="radiogroup" class="radio-group radio-group-horizontal"><label class="check"><input type="radio" name="nb-radio-h" checked="" value="a"/>选项 A</label><label class="check"><input type="radio" name="nb-radio-h" value="b"/>选项 B</label><label class="check"><input type="radio" name="nb-radio-h" value="c"/>选项 C</label></div>
             <div role="radiogroup" class="radio-group radio-group-button"><label class="check check-button"><input type="radio" name="nb-radio-1" checked="" value="月付"/>月付</label><label class="check check-button"><input type="radio" name="nb-radio-1" value="季付"/>季付</label><label class="check check-button"><input type="radio" name="nb-radio-1" value="年付"/>年付</label></div>
             <div role="radiogroup" class="radio-group radio-group-card"><label class="check check-card"><input type="radio" name="nb-radio-2" checked="" value="team"/><span class="check-text"><span class="check-label">团队版</span><span class="check-desc">最多 20 人，共享额度</span></span></label><label class="check check-card"><input type="radio" name="nb-radio-2" value="ent"/><span class="check-text"><span class="check-label">企业版</span><span class="check-desc">不限人数，专属支持</span></span></label></div>
             <div class="field"><span class="field-label">通知渠道（CheckboxGroup 横向 + 错误态）</span><div role="group" aria-invalid="true" class="checkbox-group checkbox-group-horizontal is-error"><label class="check"><input type="checkbox" checked="" value="email"/>邮件</label><label class="check"><input type="checkbox" value="sms"/>短信</label><label class="check"><input type="checkbox" value="push"/>推送</label></div><span class="error-text">请至少选择一种通知渠道</span></div>
@@ -255,6 +271,7 @@
         <div style="grid-column:1/-1">
           <div class="lab">平面卡片 · 色调边框（attention / danger）</div>
           <div class="grid2">
+            <div class="card card-flat"><div class="card-head"><h4><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-primary"><path d="M8 2l1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.45 4.29 13.4 5 9.27 2 6.35l4.15-.6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>带图标标题</span></h4><span class="badge badge-primary">flat</span></div><div class="card-body">头部与正文左右内边距统一为 --sp-4，图标与标题自动对齐。</div><div class="card-foot"><button class="btn btn-ghost btn-sm">详情</button></div></div>
             <div class="card card-flat"><div class="card-head"><h4>平面卡片</h4><span class="badge badge-neutral">flat</span></div><div class="card-body">无阴影、圆角更大，头尾更紧凑。</div><div class="card-foot"><button class="btn btn-ghost btn-sm">详情</button></div></div>
             <div class="card card-attention"><div class="card-head"><h4>需要确认</h4><span class="badge badge-warning">attention</span></div><div class="card-body">只改 1px 边框色，底色保持不变。</div><div class="card-foot"><button class="btn btn-primary btn-sm">确认</button></div></div>
             <div class="card card-flat card-danger"><div class="card-head"><h4>执行失败</h4><span class="badge badge-danger">flat + danger</span></div><div class="card-body">flat 变体同样支持 tone 边框。</div><div class="card-foot"><button class="btn btn-ghost btn-sm">重试</button></div></div>
@@ -316,6 +333,11 @@
           <span class="tooltip"><button class="btn btn-ghost">悬停看提示<span class="bubble">这是 Tooltip</span></button></span>
         </div>
         <div class="progress" style="max-width:320px"><div class="bar" style="width:64%"></div></div>
+        <div class="row" style="align-items:center">
+          <span class="spinner spinner-xs" role="status" aria-label="加载中"></span>
+          <span class="spinner spinner-sm" role="status" aria-label="加载中"></span>
+          <span class="spinner" role="status" aria-label="加载中"></span>
+        </div>
         <div class="lab" style="margin-top:var(--sp-3)">小号提示条</div>
         <div class="alert alert-info alert-sm" role="status"><span class="ico" aria-hidden="true">ℹ</span><div>新版本组件库已发布。</div><div class="alert-action"><button class="btn btn-secondary btn-sm">查看</button></div></div>
         <div class="alert alert-warning alert-sm" role="status"><div>额度已使用 85%。</div></div>
@@ -415,6 +437,16 @@
           <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2 3h1.8l1.4 6.5h6.6l1.2-4.5H4.5 M6 12.5m-.8 0a.8.8 0 1 0 1.6 0a.8.8 0 1 0 -1.6 0 M11 12.5m-.8 0a.8.8 0 1 0 1.6 0a.8.8 0 1 0 -1.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">cart</span></span>
           <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2.5 4h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M1.5 7h13 M4 10h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">credit-card</span></span>
           <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M3 8h10 M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">arrow-right</span></span>
+          <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M9.5 2.5H13.5V6.5 M13.5 2.5L9.5 6.5 M6.5 13.5H2.5V9.5 M2.5 13.5L6.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">maximize</span></span>
+          <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M13.5 6.5H9.5V2.5 M9.5 6.5L13.5 2.5 M2.5 9.5H6.5V13.5 M6.5 9.5L2.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">minimize</span></span>
+        </div>
+        <div class="lab" style="margin-top:var(--sp-3)">Icon 状态色（tone）</div>
+        <div class="cluster gap-4">
+          <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-muted"><path d="M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M8 7.5v4M8 4.6v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">muted</span></span>
+          <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-primary"><path d="M8 2l1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.45 4.29 13.4 5 9.27 2 6.35l4.15-.6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">primary</span></span>
+          <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-attention"><path d="M8 2.5l6 11H2z M8 6.5v3.2M8 11.5v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">attention</span></span>
+          <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-success"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">success</span></span>
+          <span class="cluster gap-1"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon icon-danger"><path d="M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M8 5v3.5 M8 11v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:var(--fs-xs)">danger</span></span>
         </div>
 
         <div class="lab">Textarea · Slider</div>

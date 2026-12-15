@@ -80,6 +80,7 @@ export interface RadioGroupProps<V = any> {
   defaultValue?: V;
   onChange?: (value: V) => void;
   variant?: "default" | "button" | "card";
+  direction?: "vertical" | "horizontal";
   error?: React.ReactNode;
   className?: string;
   "aria-label"?: string;
@@ -222,13 +223,16 @@ export interface EmptyProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
 export const Empty: React.FC<EmptyProps>;
 export interface TooltipProps { content: React.ReactNode; children?: React.ReactNode; }
 export const Tooltip: React.FC<TooltipProps>;
-export interface SpinnerProps { /** Accessible name, default "加载中". */ label?: string; }
+export type SpinnerSize = "xs" | "sm" | "md";
+export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> { size?: SpinnerSize; /** Accessible name, same as aria-label (default "加载中"). */ label?: string; }
 export const Spinner: React.FC<SpinnerProps>;
 
-export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; }
+export type IconTone = "default" | "muted" | "primary" | "attention" | "success" | "danger";
+export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; tone?: IconTone; }
 export type IconName =
   | "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external"
-  | "help" | "error" | "star" | "heart" | "calendar" | "location" | "person" | "phone" | "mail" | "cart" | "credit-card" | "arrow-right";
+  | "help" | "error" | "star" | "heart" | "calendar" | "location" | "person" | "phone" | "mail" | "cart" | "credit-card" | "arrow-right"
+  | "maximize" | "minimize";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -299,6 +303,18 @@ export interface ClusterProps extends StackProps {
   wrap?: boolean;
 }
 export const Cluster: React.FC<ClusterProps>;
+
+export type TextVariant = "title" | "body" | "caption";
+export type TextTone = "default" | "muted" | "strong" | "subtle" | "attention" | "success" | "danger";
+export type TextWeight = "regular" | "medium" | "semibold";
+export interface TextProps extends React.HTMLAttributes<HTMLElement> {
+  variant?: TextVariant;
+  tone?: TextTone;
+  weight?: TextWeight;
+  as?: React.ElementType;
+  truncate?: boolean;
+}
+export const Text: React.FC<TextProps>;
 
 // theme helpers
 /** "system" follows prefers-color-scheme (light/dark) until another theme is set. */

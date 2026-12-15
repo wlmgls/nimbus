@@ -63,22 +63,30 @@ export function Radio({ label, name, variant = "default", description, ...props 
  * @param {any} value  compared with option values by ===
  * @param {(v:any)=>void} onChange  receives the option's original value
  * @param {"default"|"button"|"card"} variant
+ * @param {"vertical"|"horizontal"} direction  defaults to "vertical" for default, "horizontal" for button/card
  * @param {React.ReactNode} error
  */
-export function RadioGroup({ name, label, options = [], value, defaultValue, onChange, variant = "default", error, className = "", ...props }) {
+export function RadioGroup({ name, label, options = [], value, defaultValue, onChange, variant = "default", direction, error, className = "", ...props }) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
   const autoId = useId();
   const groupName = name ?? `nb-radio-${autoId}`;
   const labelId = `${autoId}-label`;
   const errId = `${autoId}-err`;
+  const dir = direction ?? (variant === "default" ? "vertical" : "horizontal");
   const group = (
     <div
       role="radiogroup"
       aria-labelledby={label ? labelId : undefined}
       aria-invalid={error ? true : undefined}
       aria-describedby={error ? errId : undefined}
-      className={["radio-group", `radio-group-${variant}`, error ? "is-error" : "", className].filter(Boolean).join(" ")}
+      className={[
+        "radio-group",
+        `radio-group-${dir}`,
+        variant !== "default" ? `radio-group-${variant}` : "",
+        error ? "is-error" : "",
+        className,
+      ].filter(Boolean).join(" ")}
       {...props}
     >
       {options.map((o) => {

@@ -5,11 +5,11 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
-- **`npm run audit`** (`scripts/audit.mjs`, no dependencies): checks variable coverage in all four themes, `tokens.css` ↔ `tokens.json` sync, and WCAG AA contrast for 132 foreground/background pairs (all pass). `--report` prints the pairs still below AA.
+- **`npm run audit`** (`scripts/audit.mjs`, no dependencies): checks variable coverage in all four themes, `tokens.css` ↔ `tokens.json` sync, and WCAG AA contrast for 132 foreground/background pairs (all pass). `--report` prints any pairs below AA.
 - **`--bg-overlay`**: surface for floating layers (Menu, Popover, Combobox, DatePicker calendar, CommandPalette, Modal, Drawer). Equal to `--bg-elev` in light / pink / neutral; `#262624` in dark, so floating layers no longer blend into the page.
 - **`--on-danger`** / **`--danger-bg`**: text and fill for danger buttons (`.btn-danger` no longer hardcodes `#fff`; dark uses a deeper red so white text passes AA).
 - **`setTheme("system")`**: follows `prefers-color-scheme` (light / dark) and keeps following it until another theme is set; `isFollowingSystem()` reports it.
-- **`Spinner`**: `label` prop (accessible name, default "加载中") and `role="status"`.
+- **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
 - **Default theme**: the light theme's values also sit on `:root`, so a page without `data-theme` renders as `light` instead of unstyled.
@@ -19,11 +19,22 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **Dark theme**: primary button fill `#3d6be0`, hover `#335bc4`, press `#2c50ad` (hover used to get lighter, dropping white text to 2.47:1). Semantic colours aligned with the status palette (`#3fb871` / `#d9a03a` / `#f07068` / `#4c9fd0`) with brighter text variants; softs are 14% tints.
 - **Pink theme**: primary button gradient deepened (`#c83f7c` → `#b8336c`; white text was 2.80:1); semantic colours retuned to sit with the rose accent.
 - **Secondary text**: descriptions, counts, shortcuts, empty states, table headers and hints use `--muted` instead of `--subtle`, which was below 4.5:1 in three themes. `--subtle` stays for placeholders, disabled text and decoration.
-- **`.spinner`** is a standalone class that takes `currentColor`, so the loading spinner shows on secondary / ghost buttons (it was white-only) and the standalone `Spinner` is styled at all (its styles only existed inside `.btn`).
+- **`.spinner`** draws its ring in `currentColor`: `--primary` on its own, the button's text colour inside `.btn`, so the loading spinner shows on secondary / ghost buttons (it was white-only).
 - **`Button`**: sets `aria-busy` while `loading`.
 - **`Tooltip`**: also opens on keyboard focus (`:focus-within`), and a single element child gets `aria-describedby` pointing at the bubble.
 - **Transitions**: `transition: all` replaced by explicit properties (background, border-color, color, box-shadow, filter) on buttons, select trigger, pagination, chips, icon buttons, segmented items and the code-block copy button.
 - **`tokens.json`**: version now tracks the package (was `1.1.0`).
+
+## [1.8.0] — 2026-12
+
+### Added
+- **`Text`**: new typography primitive (`variant`: `"title" | "body" | "caption"`, `tone`: `"default" | "muted" | "strong" | "subtle" | "attention" | "success" | "danger"`, `weight`: `"regular" | "medium" | "semibold"`, `as`, `truncate`) and `.text` / `.text-{title|body|caption}` / `.text-{muted|strong|subtle|attention|success|danger}` / `.text-{regular|medium|semibold}` / `.text-truncate` classes.
+- **`Spinner`**: standalone usage outside `.btn` with `size` (`"xs" | "sm" | "md"` using `--icon-{xs|sm|md}` tokens), `role="status"`, `aria-label` pass-through, and `prefers-reduced-motion` animation stop; `--icon-xs` (`12px`) token added.
+- **`RadioGroup`**: `direction` (`"vertical" | "horizontal"`) supporting `default`, `button`, and `card` variants (`.radio-group-vertical`, `.radio-group-horizontal`).
+- **`Icon`**: `maximize` and `minimize` 16×16 stroke icons, plus `tone` (`"default" | "muted" | "primary" | "attention" | "success" | "danger"`) with `.icon-{muted|primary|attention|success|danger}` classes.
+
+### Fixed
+- **`Card`**: aligned `.card-flat .card-head` and `.card-flat .card-foot` horizontal padding with `.card-body` (`--sp-4`), added `gap` on `.card-head` and flex alignment on `.card-head h4` so `ReactNode` icon + title pairs align cleanly with `headerExtra` badges.
 
 ## [1.7.0] — 2026-12
 

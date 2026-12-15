@@ -45,5 +45,18 @@ export function Tooltip({ content, children }) {
   );
 }
 
-/** Spinner. Takes the primary colour; @param {string} label  accessible name (default "加载中") */
-export function Spinner({ label = "加载中" }) { return <span className="spinner" role="status" aria-label={label} style={{ color: "var(--primary)" }} />; }
+/**
+ * Spinner — standalone loading indicator.
+ * @param {"xs"|"sm"|"md"} size  uses --icon-{xs|sm|md} tokens (defaults to "md")
+ * @param {string} label  accessible name, same as aria-label (default "加载中")
+ */
+export function Spinner({ size = "md", className = "", label, "aria-label": ariaLabel, ...props }) {
+  return (
+    <span
+      role="status"
+      aria-label={ariaLabel ?? label ?? "加载中"}
+      className={["spinner", size !== "md" ? `spinner-${size}` : "", className].filter(Boolean).join(" ")}
+      {...props}
+    />
+  );
+}

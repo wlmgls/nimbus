@@ -8,7 +8,7 @@ export default function Card({ title, headerExtra, footer, variant = "default", 
     <div className={["card", variant !== "default" ? `card-${variant}` : "", tone !== "default" ? `card-${tone}` : "", className].filter(Boolean).join(" ")} {...props}>
       {(title || headerExtra) && (
         <div className="card-head">
-          <h4>{title}</h4>
+          {title ? <h4>{title}</h4> : <span />}
           {headerExtra}
         </div>
       )}
