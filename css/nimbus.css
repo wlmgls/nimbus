@@ -608,6 +608,11 @@ button.chip-main { cursor: pointer; }
 .segmented-block { display: flex; width: 100%; }
 .segmented-block .segmented-item { flex: 1; }
 
+/* ---------------- Divider ---------------- */
+.divider { border: 0; background: var(--border); flex-shrink: 0; margin: 0; }
+.divider-horizontal { width: 100%; height: 1px; }
+.divider-vertical { width: 1px; align-self: stretch; height: auto; }
+
 /* ============================================================
    ACCESSIBILITY — respect reduced-motion preference
    ============================================================ */

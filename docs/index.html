@@ -350,6 +350,19 @@
       <h2>更多组件 More components</h2>
       <p class="sub">class 驱动组件的现场演示。DatePicker / Combobox / RichEditor 等强 React 逻辑组件请在 Storybook 体验(<code>npm run storybook</code>)。下方静态展开的菜单只展示样式，右键菜单等交互请在 Storybook 里看。</p>
       <div class="demo">
+        <div class="lab">Divider 分隔线（横向 / 纵向）</div>
+        <div class="stack" style="--gap:var(--sp-3)">
+          <div>上方内容</div>
+          <hr role="separator" aria-orientation="horizontal" class="divider divider-horizontal" />
+          <div class="cluster" style="--gap:var(--sp-3)">
+            <span>左侧</span>
+            <div role="separator" aria-orientation="vertical" class="divider divider-vertical"></div>
+            <span>中间</span>
+            <div role="separator" aria-orientation="vertical" class="divider divider-vertical"></div>
+            <span>右侧</span>
+          </div>
+        </div>
+
         <div class="lab">Textarea · Slider</div>
         <div class="grid2">
           <textarea class="textarea" placeholder="多行输入…"></textarea>

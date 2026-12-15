@@ -123,6 +123,11 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 ### Layout primitives
 `.container(-sm|md|xl)` · `.stack` · `.cluster` · `.grid-auto` (`--grid-min`) · `.grid-2` (collapses ≤768px). Override gap via `style="--gap: var(--sp-2)"`.
 
+### Divider
+`<Divider orientation className>` · classes `.divider .divider-{horizontal|vertical}`
+- **V**: `orientation` `"horizontal"` (default, `<hr>`) / `"vertical"` (`<div>`, `align-self: stretch` inside flex rows). 1px `--border` line.
+- **A11y**: `role="separator"` and `aria-orientation`.
+
 ## Overlays & feedback
 
 ### Modal / Drawer / Popover / Menu

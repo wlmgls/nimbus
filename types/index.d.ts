@@ -234,6 +234,11 @@ export interface SegmentedControlProps<V = string> {
 }
 export function SegmentedControl<V = string>(props: SegmentedControlProps<V>): React.ReactElement;
 
+export interface DividerProps extends React.HTMLAttributes<HTMLElement> {
+  orientation?: "horizontal" | "vertical";
+}
+export const Divider: React.FC<DividerProps>;
+
 // theme helpers
 export function setTheme(name: ThemeName): void;
 export function getTheme(): ThemeName;
