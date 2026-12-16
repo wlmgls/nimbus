@@ -129,6 +129,7 @@ const PAIRS = [
   ["--primary-soft-text", "--bg-subtle", T], ["--primary-soft-text", "--primary-soft", T],
   ["--on-primary", "--primary-bg", T], ["--on-primary", "--primary-hover", T], ["--on-primary", "--primary-active", T],
   ["--on-danger", "--danger-bg", T],
+  ...["running", "unread", "attention", "error", "paused", "done"].map((k) => [`--on-status-${k}`, `--status-${k}`, T]), // count badges, step marks
   ...["success", "warning", "danger", "info"].flatMap((k) => [[`--${k}-text`, `--${k}-soft`, T], [`--${k}-text`, "--bg-elev", T]]),
   ["--bg-elev", "--text-strong", T], // toast / tooltip
   ["--primary", "--bg-elev", UI], // focus border, switch-on, checked borders

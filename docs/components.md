@@ -109,6 +109,12 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external, help, error, star, heart, calendar, location, person, phone, mail, cart, credit-card, arrow-right, maximize, minimize, download, copy, trash, eye, folder, file, image, video, clock, send, fork, regenerate, rewind, dots, home, chat, tasks, workflow, bolt, files, settings, sliders, sidebar, panel-right, panel-right-open, panel-right-close, arrow-left, chevron-left, chevron-up, pen, link, folder-open, circle-check, circle-x, circle, loader, globe. All are 16px line icons (1.5 stroke, round caps). `aria-hidden` by default. `spin` adds `.icon-spin` (continuous rotation, stops under reduced motion), e.g. `<Icon name="loader" spin />`.
 - `tone`: default (`currentColor`) / muted (`--muted`) / primary (`--primary`) / attention (`--status-attention`) / success (`--status-done`) / danger (`--status-error`).
 
+### Count badge
+classes `.count-badge .count-badge-{running|attention|error|paused|done}` (no modifier = unread)
+- **V**: a solid status pill for a number, e.g. the unread count on an app-rail icon. Background `--status-*`, text `--on-status-*`, `--fs-2xs` semibold tabular figures, at least 1.125rem wide.
+- **A11y**: the number alone says little; give the host an `aria-label` such as "3 条未读".
+- **Tokens**: `--on-status-{running|unread|attention|error|paused|done}` are the text colours for any solid `--status-*` background, checked at 4.5:1 in every theme. Use them instead of `--on-primary` there.
+
 ### StatusDot
 `<StatusDot status variant size halo label>` · classes `.status-dot .status-dot-{running|unread|attention|error|paused|done|neutral} .status-dot-{md|lg} .status-dot-ring .status-dot-spin .status-dot-halo`
 - **V**: `status` running / unread / attention / error / paused / done / neutral (default, `--subtle`), colors from `--status-*`; `variant` solid (default) / ring (outlined) / spin (rotating arc, `.status-dot-track` + `.status-dot-arc` svg). `size` sm (default, `--dot-sm`) / md / lg applies to solid only: ring is always `--dot-lg`, spin always `--icon-sm`. `halo` adds a 3px ring of `--status-done-halo` / `--status-attention-halo` / `--status-error-halo` for done / attention / error only, and never for spin.

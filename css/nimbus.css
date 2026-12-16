@@ -203,6 +203,13 @@ body {
 .badge-sm { padding: 1px var(--sp-2); gap: var(--sp-1); }
 .badge-ic { display: inline-flex; flex: none; }
 .badge-ic svg { width: 1em; height: 1em; }
+/* Count badge: a solid status pill for unread / attention counts, e.g. on an app-rail icon. Text uses --on-status-*. */
+.count-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.125rem; height: 1.125rem; padding: 0 var(--sp-1); border-radius: var(--radius-full); font-size: var(--fs-2xs); line-height: 1; font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; background: var(--status-unread); color: var(--on-status-unread); }
+.count-badge-running { background: var(--status-running); color: var(--on-status-running); }
+.count-badge-attention { background: var(--status-attention); color: var(--on-status-attention); }
+.count-badge-error { background: var(--status-error); color: var(--on-status-error); }
+.count-badge-paused { background: var(--status-paused); color: var(--on-status-paused); }
+.count-badge-done { background: var(--status-done); color: var(--on-status-done); }
 
 /* ---------------- Card ---------------- */
 .card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
@@ -814,8 +821,8 @@ button.chip-main { cursor: pointer; }
 .step.is-done::before { background: color-mix(in srgb, var(--status-done) 45%, transparent); }
 .step-mark { width: 1.25rem; height: 1.25rem; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--border-strong); background: var(--bg-elev); color: var(--muted); font-size: var(--fs-2xs); font-weight: var(--fw-semibold); line-height: 1; font-variant-numeric: tabular-nums; }
 .step-mark svg { width: .75rem; height: .75rem; }
-.step.is-done .step-mark { border-color: var(--status-done); background: var(--status-done); color: var(--bg-elev); }
-.step.is-error .step-mark { border-color: var(--status-error); background: var(--status-error); color: var(--bg-elev); }
+.step.is-done .step-mark { border-color: var(--status-done); background: var(--status-done); color: var(--on-status-done); }
+.step.is-error .step-mark { border-color: var(--status-error); background: var(--status-error); color: var(--on-status-error); }
 .step.is-waiting .step-mark { border-color: var(--status-attention); color: var(--warning-text); }
 .step.is-running .step-mark { border-color: var(--primary); border-top-color: transparent; animation: nm-spin .9s linear infinite; }
 .step-title { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-strong); font-weight: var(--fw-medium); min-width: 0; }
