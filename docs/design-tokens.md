@@ -14,6 +14,7 @@
 | Motion | `:root` | `--ease`, `--dur` |
 | Layout | `:root` | `--bp-*`, `--container-*`, `--z-*`, `--control-sm/md/lg` (button / input / select height), `--modal-sm/md/lg` (dialog width), `--dot-sm/md/lg` (status dot size) |
 | Icon | `:root` | `--icon-sm/md/lg/xl` |
+| Big rail | `:root` | `--rail-lg-w` 72px, `--rail-lg-item` 52px, `--rail-lg-icon` 32px (fixed px, so the macOS window buttons stay centred at any font size) |
 | Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
 
 ## Type roles

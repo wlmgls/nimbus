@@ -47,7 +47,7 @@ const cx = (...c) => c.filter(Boolean).join(" ");
  * @param {React.ReactNode} rail     icon column on the far left (use AppRailItem)
  * @param {React.ReactNode} sidebar  list column between the rail and the main card
  * @param {React.ReactNode} header   optional title bar at the top of the main card
- * @param {"md"|"lg"} railSize       "lg" = big rail: 4rem wide, 2.5rem buttons, xl icons (24-grid art)
+ * @param {"md"|"lg"} railSize       "lg" = big rail: fixed 72px wide, 52px buttons, 32px icons (24-grid art), sized for the macOS window buttons
  */
 export function AppShell({ rail, sidebar, header, layout = "panel", railSize = "md", className = "", children, ...props }) {
   return (
