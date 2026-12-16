@@ -809,6 +809,17 @@ button.chip-main { cursor: pointer; }
 .app-rail-lg { width: var(--rail-lg-w); gap: var(--rail-lg-gap); padding: var(--rail-lg-pad) 0; }
 .app-rail-lg .app-rail-item { width: var(--rail-lg-item); height: var(--rail-lg-item); border-radius: var(--radius-xl); }
 .app-rail-lg .app-rail-item > svg { width: var(--rail-lg-icon); height: var(--rail-lg-icon); }
+/* Icon wrapper: holds the icon and its count badge, so the badge stays on the icon's top right corner with or without a label. */
+.app-rail-icon { position: relative; display: inline-flex; flex: none; }
+.app-rail-icon > svg { width: var(--icon-md); height: var(--icon-md); }
+.app-rail-lg .app-rail-icon > svg { width: var(--rail-lg-icon); height: var(--rail-lg-icon); }
+.app-rail-icon > .count-badge { position: absolute; top: calc(-1 * var(--sp-1)); right: calc(-1 * var(--sp-2)); }
+.app-rail-lg .app-rail-icon > .count-badge { top: calc(-1 * var(--rail-lg-badge-offset)); right: calc(-1 * var(--rail-lg-badge-offset)); min-width: var(--rail-lg-badge-size); height: var(--rail-lg-badge-size); padding: 0 var(--rail-lg-badge-pad); font-size: calc(var(--rail-lg-label-size) - 1px); }
+/* Big rail with labels: icon over one line of text, one fill for both. Long labels end in an ellipsis (full text stays in the tooltip). */
+.app-rail-lg.app-rail-labels { gap: var(--rail-lg-label-item-gap); }
+.app-rail-lg .app-rail-item.has-label { width: var(--rail-lg-label-item-w); height: var(--rail-lg-item-h); flex-direction: column; gap: var(--rail-lg-label-gap); padding: 0 var(--rail-lg-label-inset); }
+.app-rail-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--rail-lg-label-size); line-height: var(--rail-lg-label-line); font-weight: var(--fw-medium); letter-spacing: 0; }
+.app-rail-item.is-active .app-rail-label { font-weight: var(--fw-semibold); }
 .app-sidebar { --surface-bg: var(--bg-elev); width: 17.5rem; flex: none; display: flex; flex-direction: column; min-height: 0; overflow: auto; background: var(--bg-elev); border: 1px solid var(--border-strong); border-right-color: var(--divider); border-radius: var(--radius-xl) 0 0 var(--radius-xl); box-shadow: var(--shadow-panel); clip-path: inset(-2rem 0 -2rem -2rem); }
 .app-sidebar .list-item.is-selected, .app-sidebar .nav-item.is-active { background: var(--bg-selected); box-shadow: none; }
 .app-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); box-shadow: var(--shadow-panel); overflow: hidden; }
