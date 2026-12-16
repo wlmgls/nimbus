@@ -123,17 +123,17 @@ npm run build-storybook  # 构建静态站
 | 类别 | 关键变量 | 浅色(Stripe) | 暗色(dark) |
 |------|----------|--------------|--------------|
 | 主色 | `--primary` | `#635bff`(渐变) | `#4c7df5` |
-| 背景(画布 / 卡片 / 浮层) | `--bg` / `--bg-elev` / `--bg-overlay` | `#f6f9fc` / `#fff` / `#fff` | `#141414` / `#1e1e1d` / `#262624` |
-| 文字 | `--text-strong` / `--text` | `#0a2540` / `#3c4a5e` | `#ececea` / `#c9c9c4` |
-| 边框 | `--border` | `#e6ebf1` | `#2e2e2c` |
+| 背景(画布 / 卡片 / 浮层) | `--bg` / `--bg-elev` / `--bg-overlay` | `#f7f7fb` / `#fff` / `#fff` | `#141414` / `#1e1e1d` / `#262624` |
+| 文字 | `--text-strong` / `--text` | `#1e1c35` / `#44425c` | `#ececea` / `#c9c9c4` |
+| 边框 | `--border` | `#e6e6f0` | `#2e2e2c` |
 | 圆角 | `--radius` / `--radius-lg` | `8 / 12px` | `6 / 8px` |
 | 阴影 | `--shadow-card` | 柔和多层 | 无(靠边框) |
 | 语义 | `--success/warning/danger/info` | — | — |
-| 状态 | `--status-running/unread/attention/attention-halo/error/paused/done` | `var(--primary)` / `#0f9d8a` / `#c98a1b` / `#f6e7cc` / `#d93b3b` / `#8792a2` / `#2e9e5b` | `var(--primary)` / `#2cc4ae` / `#d9a03a` / `#3a2f1c` / `#f07068` / `#85857e` / `#3fb871` |
-| 状态光晕 / 分隔 / 行态 | `--status-done-halo` / `--status-error-halo` / `--divider` / `--bg-hover` / `--bg-selected` | `#d7eedf` / `#f6d5d5` / `#ebeff5` / `#f1f5f9` / `#e9eff6` | `#1f3a2a` / `#3d2020` / `#2a2a28` / `#262624` / `#2a2a28` |
-| 助手正文 / 卡内嵌底 / 分段选中项 | `--text-prose` / `--bg-inset` / `--seg-on` | `#3c4a5e` / `#eef3f8` / `#ffffff` | `#d6d6d1` / `#2a2a28` / `#3a3a38` |
-| 对话时间线刻度 | `--timeline-tick` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
-| 发送键不可用底色 | `--send-disabled` | `#d8e0ea`(同 `--border-strong`) | `#3a3a38` |
+| 状态 | `--status-running/unread/attention/attention-halo/error/paused/done` | `var(--primary)` / `#0f9d8a` / `#c98a1b` / `#f6e7cc` / `#d93b3b` / `#8a88a2` / `#2e9e5b` | `var(--primary)` / `#2cc4ae` / `#d9a03a` / `#3a2f1c` / `#f07068` / `#85857e` / `#3fb871` |
+| 状态光晕 / 分隔 / 行态 | `--status-done-halo` / `--status-error-halo` / `--divider` / `--bg-hover` / `--bg-selected` | `#d7eedf` / `#f6d5d5` / `#ececf4` / `#ededf6` / `#e7e6f4` | `#1f3a2a` / `#3d2020` / `#2a2a28` / `#262624` / `#2a2a28` |
+| 助手正文 / 卡内嵌底 / 分段选中项 | `--text-prose` / `--bg-inset` / `--seg-on` | `#3a3852` / `#efeff6` / `#ffffff` | `#d6d6d1` / `#2a2a28` / `#3a3a38` |
+| 对话时间线刻度 | `--timeline-tick` | `#d9d9e6`(同 `--border-strong`) | `#3a3a38` |
+| 发送键不可用底色 | `--send-disabled` | `#d9d9e6`(同 `--border-strong`) | `#3a3a38` |
 | 分段选中项投影 / 输入框投影 | `--shadow-seg` / `--shadow-composer` | 同 `--shadow-card` / 同 `--shadow-input` | `0 1px 2px rgba(0,0,0,.4)` / `0 8px 28px rgba(0,0,0,.45)` |
 | 遮罩 / 焦点环 / 小圆角 / 整圆角 / 小字号 / 紧行高 | `--scrim` / `--shadow-focus` / `--shadow-focus-sm` / `--radius-xs` / `--radius-full` / `--fs-2xs` / `--lh-none` | `rgba(5,5,12,.55)` / `0 0 0 3px var(--ring)` / `0 0 0 2px var(--ring)` / `4px` / `999px` / `11px` / `1` | 同左(`--radius-xs` 在 pink 为 `6px`;`--scrim`、`--fs-2xs`、`--lh-none` 为全局) |
 | 布局 | `--bp-*` 断点 · `--container-*` 容器宽 · `--z-*` 层级 · `--control-sm/md/lg` 控件高(按钮、输入框、选择器) · `--modal-sm/md/lg` 对话框宽 · `--dot-sm/md/lg` 状态点尺寸 | 主题无关(全局) | 同左 |
@@ -195,7 +195,7 @@ npm run build-storybook  # 构建静态站
 
 | `data-theme` | 气质 | 主色 | 圆角 | 阴影 |
 |--------------|------|------|------|------|
-| `light` (Stripe) | 紫渐变、精致、温暖 | `#635bff` 渐变 | 8–16px | 柔和多层 |
+| `light` (Stripe) | 带一点紫的浅灰画布、深紫黑文字,和品牌紫同色相 | `#635bff` 渐变 | 8–16px | 柔和多层 |
 | `dark` | 暖灰三层(画布 / 卡片 / 浮层),清晰克制 | `#4c7df5` 纯色 | 6–8px | 几乎无 |
 | `pink` | 粉色画布 + 白卡片、柔和 | `#e0528c` 玫红,按钮用深一档渐变 | 10–20px | 粉调柔和 |
 | `neutral` | 暖灰画布、极简、克制 | `#2f6beb` 蓝 | 6–12px | 极轻 |
