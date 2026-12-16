@@ -29,6 +29,10 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- **Spacing pass**: every row inside a list is 32px (`--control-md`): menu, select, combobox and command palette options, list items, tree rows and side nav items (side nav was 28px, options 38px). Underline tabs and table headers are 40px, accordion headers 48px, card headers 56px.
+- **Line heights** are tokens everywhere: body text is `--lh-md` (24px) instead of a 1.5 ratio, 14px text in tab panels, accordion bodies and list items uses `--lh-sm`, and 12px descriptions and tooltips use `--lh-xs`.
+- **Field hints and errors** sit 4px below the input (label stays 8px above).
+- Badge, tooltip, tree row and list item gaps and padding snapped to the 4px grid.
 - **Default text is one step larger**: `--fs-sm` 14px (was 13) and `--fs-md` 15px (was 14), with `--lh-sm` 22px and `--lh-md` 24px. Controls, menus and table cells are now 14/22, body text 15/24. `data-font-scale="sm"` gives roughly the old sizes.
 - **Hard-coded sizes in `nimbus.css`** are now rem (component widths, paddings, offsets, dropdown widths and so on); only 1–2px lines and nudges stay px. Inline SVG chevrons in Accordion, Select, Tree and DatePicker get CSS sizes so they scale too. The DatePicker month arrows hover with `--bg-hover`.
 - **Consistency pass** (see "Consistency rules" in design-tokens.md): one colour role and one shape per kind of element.

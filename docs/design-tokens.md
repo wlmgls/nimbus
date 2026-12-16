@@ -77,6 +77,16 @@ Every component follows the same three colour roles and four shapes. Check new c
 
 Text roles come from [Type roles](#type-roles): controls and list items 14px, body 15px, captions 12px. Disabled controls use `opacity: .45` where they have no drawn disabled look of their own.
 
+Spacing follows the same 4px grid (px at the default 16px root):
+
+| Thing | Rule |
+|---|---|
+| Rows inside a list | 32px, `min-height: var(--control-md)` with `--sp-1` top and bottom padding: menu, select and combobox options, list items, tree rows, side nav items, command palette items. A row that wraps grows instead of clipping. |
+| Bars and headers | Underline tabs and table headers 40px, accordion headers 48px, card headers 56px, table rows 44px. |
+| Line height | Always a `--lh-*` token that matches the size, never a ratio: 12px text with `--lh-xs` (16), 14px with `--lh-sm` (22), 15px body with `--lh-md` (24). |
+| Field help | Label 8px above the input, hint or error 4px below it. |
+| Small gaps | Badge, tooltip and icon gaps use `--sp-1` or `--sp-2`, not 5, 6 or 10px. |
+
 ## Token layering (philosophy)
 
 Nimbus tokens are **semantic by name** — components read intent (`--bg-elev`, `--primary`, `--border`), not raw values. This means a component never needs to know a hex code, and re-theming = swapping the value behind the name.
