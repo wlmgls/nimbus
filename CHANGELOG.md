@@ -5,6 +5,8 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **`Toolbar` / `CardActions`** (`.toolbar`, `.toolbar-end`, `.card-actions`, `.card-actions-{elev|table|page}`, `.card-actions-host`): a `role="toolbar"` row with arrow-key focus, and a hover / focus action bar that floats over the top of a card, table or figure, fading from the host's top colour.
+- **14 icons**: download, copy, trash, eye, folder, file, image, video, clock, send, fork, regenerate, rewind, dots, in the same 16px line style.
 - **App shell** (`AppShell`, `AppRailItem`, `AppRailSpacer`; `.app-shell .app-rail .app-rail-item .app-sidebar .app-main .app-head .app-body`): icon rail and sidebar sit on the page background and the main area is one card with a hairline edge and a soft shadow, so the window has no grey frame. New token `--shadow-panel` in every theme.
 - **`--table-head-bg`**: a faint header fill one shade off the card, in every theme.
 - **Two warm light themes**: `oat` (燕麦: beige canvas, cream cards, warm near-black text, soft violet `#6c5ce0`) and `clay` (陶土: the same neutrals with a terracotta brand colour `#b04f29`). Both pass every audit pair; `setTheme`, the `ThemeName` type, Storybook and the docs page switcher know them.

@@ -48,6 +48,15 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **V**: `size` xs (24px) / sm (`--control-sm`) / md (default, `--control-md`) / lg (`--control-lg`), icon size `--icon-sm|md|lg`; `variant` ghost (default) / outline (transparent, `--border-strong` edge, like a secondary button) / primary (ink fill like a primary button); `tone` default / inverse (`.icon-btn-inverse`: light foreground for dark scrims, `--inverse-*` tokens); `shape` circle (default, matches the pill buttons) / square (`.icon-btn-square`, `--radius`, for dense toolbars). `.active` is a toggled-on state and uses the brand soft fill. `children` is the icon. · **S**: default, hover, active (`active`: `.active`, kept on hover), disabled, focus-visible.
 - **A11y**: native `<button type="button">` (`ref` lands on it); `label` becomes both `aria-label` and `title`, so always pass it. `active` renders `aria-pressed` only when passed (`true` / `false`), so a plain button has no `aria-pressed`.
 
+### Toolbar / CardActions
+`<Toolbar label align gap>` · `<CardActions label surface bg radius theme visible>` · classes `.toolbar` · `.toolbar-end` · `.card-actions` · `.card-actions-{elev|table|page}` · `.card-actions-host` · `.is-visible`
+- **Toolbar**: a row of controls with `role="toolbar"` and `aria-label={label}`. Every control stays in the Tab order; Left / Right, Home and End also move focus inside the bar.
+- **CardActions**: a Toolbar laid over the top edge of a card, table or figure, controls on the right. Put it as the first child of `.card`, `.table-wrap` or any element with `.card-actions-host` (these get `position: relative`). It takes no space and lets clicks through until the host is hovered or holds keyboard focus, then fades in (`--dur`). On touch screens (`hover: none` and `pointer: coarse`) it stays shown.
+- **Look**: 48px tall (`--sp-12`), padding `--sp-1 --sp-2 0`, gap `--sp-1`, a fade `linear-gradient(to bottom, <bg> 60%, transparent)`, top corners = host radius − 1px.
+- **Background**: `surface="auto"` follows the host (`.card` → `--bg-elev`, `.table-wrap` → `--table-head-bg`); `elev`, `table` and `page` (`--bg`, square corners, for content with no frame) force one; `bg` takes any colour. In CSS, set `--card-actions-bg` and `--card-actions-radius`.
+- **Fixed white content** (an SVG on white in every theme): `theme="light"` (`data-theme="light"` on the bar). The fade comes from the light theme's `--bg-elev` (white) and the buttons take light-theme colours, so they stay readable in Dark too, with no hard-coded colour.
+- Use `IconButton size="sm"` inside. Pass `visible` while a menu opened from the bar is open, so it doesn't fade away.
+
 ### SegmentedControl
 `<SegmentedControl options value defaultValue onChange size block iconOnly label className>` · classes `.segmented .segmented-sm .segmented-block .segmented-icon-only .segmented-item .segmented-item.active .segmented-ic`
 - **V**: pill track and pill segments; `size` md (default, outer height `--control-md`, same as buttons and inputs) / sm (`.segmented-sm`, outer height `--control-sm`); `block` stretches to full width with equal segments; `iconOnly` hides the labels. Options are `{value, label, icon?, disabled?}` (`label` is a string); `icon` renders in `.segmented-ic` (`aria-hidden`). · **S**: default, hover, selected (`.active`), disabled, focus-visible (also on the selected segment).
@@ -97,7 +106,7 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 
 ### Icon
 `<Icon name size tone>` · class `.icon .icon-{sm|lg} .icon-{muted|primary|attention|success|danger}` · sizes from `--icon-sm|md|lg`
-- Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external, help, error, star, heart, calendar, location, person, phone, mail, cart, credit-card, arrow-right, maximize, minimize. `aria-hidden` by default.
+- Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external, help, error, star, heart, calendar, location, person, phone, mail, cart, credit-card, arrow-right, maximize, minimize, download, copy, trash, eye, folder, file, image, video, clock, send, fork, regenerate, rewind, dots. All are 16px line icons (1.5 stroke, round caps). `aria-hidden` by default.
 - `tone`: default (`currentColor`) / muted (`--muted`) / primary (`--primary`) / attention (`--status-attention`) / success (`--status-done`) / danger (`--status-error`).
 
 ### StatusDot

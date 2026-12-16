@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IconButton, ListItem, SectionLabel, StatusDot, Hint, Chip, SegmentedControl, Icon } from "../react/index.js";
+import { IconButton, ListItem, SectionLabel, StatusDot, Hint, Chip, SegmentedControl, Icon, Toolbar, CardActions } from "../react/index.js";
 
 export default { title: "Primitives", tags: ["autodocs"] };
 
@@ -24,6 +24,32 @@ export const IconButtons = {
       </div>
     </div>
   ),
+};
+
+export const CardActionBar = {
+  name: "Toolbar / CardActions",
+  render: () => {
+    const bar = (props) => (
+      <CardActions label="卡片操作" {...props}>
+        <IconButton size="sm" label="下载"><Icon name="download" /></IconButton>
+        <IconButton size="sm" label="放大"><Icon name="maximize" /></IconButton>
+      </CardActions>
+    );
+    const chart = <div style={{ height: "6rem", borderRadius: "var(--radius)", background: "var(--primary-soft)" }} />;
+    return (
+      <div className="stack" style={{ "--gap": "var(--sp-4)", maxWidth: "32rem" }}>
+        <Toolbar label="编辑">
+          <IconButton size="sm" label="复制"><Icon name="copy" /></IconButton>
+          <IconButton size="sm" label="重新生成"><Icon name="regenerate" /></IconButton>
+          <IconButton size="sm" label="删除"><Icon name="trash" /></IconButton>
+        </Toolbar>
+        <div className="card">{bar()}<div className="card-body">{chart}</div></div>
+        <div className="table-wrap">{bar()}<table className="data"><thead><tr><th>商品</th><th>销量</th></tr></thead><tbody><tr><td>帆布包</td><td>128</td></tr></tbody></table></div>
+        <div className="card">{bar({ theme: "light" })}<div style={{ background: "#fff", height: "8rem" }} /></div>
+        <div className="card-actions-host">{bar({ surface: "page" })}{chart}</div>
+      </div>
+    );
+  },
 };
 
 export const ListItems = {
