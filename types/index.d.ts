@@ -242,7 +242,11 @@ export type IconName =
   | "code" | "git-branch" | "git-commit" | "git-merge" | "git-pull-request" | "diff"
   | "bug" | "database" | "server" | "cloud" | "package" | "cpu"
   | "play" | "pause" | "stop" | "upload" | "filter" | "lock"
-  | "key" | "shield" | "bell" | "sparkles" | "layers" | "hash";
+  | "key" | "shield" | "bell" | "sparkles" | "layers" | "hash"
+  | "monitor" | "laptop" | "smartphone" | "tablet" | "keyboard" | "mouse"
+  | "printer" | "hard-drive" | "memory" | "usb" | "headphones" | "mic"
+  | "battery" | "power" | "wifi" | "wifi-off" | "bluetooth" | "signal"
+  | "router" | "network" | "browser" | "activity" | "qr-code" | "gauge";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
