@@ -231,13 +231,36 @@ export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: Ic
 export type IconName =
   | "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external"
   | "help" | "error" | "star" | "heart" | "calendar" | "location" | "person" | "phone" | "mail" | "cart" | "credit-card" | "arrow-right"
-  | "maximize" | "minimize";
+  | "maximize" | "minimize" | "download" | "copy" | "trash" | "eye" | "folder" | "file" | "image" | "video"
+  | "clock" | "send" | "fork" | "regenerate" | "rewind" | "dots";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: "xs" | "sm" | "md" | "lg"; variant?: "ghost" | "outline" | "primary"; tone?: "default" | "inverse"; shape?: "circle" | "square"; active?: boolean; label?: string;
 }
 export const IconButton: React.ForwardRefExoticComponent<IconButtonProps & React.RefAttributes<HTMLButtonElement>>;
+export interface ToolbarProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Accessible name (aria-label). */
+  label?: string;
+  /** Where the controls sit. Default "start". */
+  align?: "start" | "end";
+  /** Space between controls (--sp-*). Default 1. */
+  gap?: "1" | "2" | "3";
+}
+export const Toolbar: React.ForwardRefExoticComponent<ToolbarProps & React.RefAttributes<HTMLDivElement>>;
+export interface CardActionsProps extends Omit<ToolbarProps, "align"> {
+  /** Background the bar fades from. auto follows the host: .card → --bg-elev, .table-wrap → --table-head-bg; page → --bg for content with no frame. */
+  surface?: "auto" | "elev" | "page" | "table";
+  /** Any CSS colour for the fade (e.g. "#fff" behind a white SVG); wins over surface. */
+  bg?: string;
+  /** Outer radius of the host. Default var(--radius-lg); the bar's top corners use radius − 1px. */
+  radius?: string;
+  /** A nimbus theme for the bar alone, e.g. "light" over a white SVG in any app theme: the fade comes from that theme's --bg-elev and the buttons take its colours. */
+  theme?: ThemeName;
+  /** Keep the bar shown, e.g. while a menu opened from it is open. */
+  visible?: boolean;
+}
+export const CardActions: React.ForwardRefExoticComponent<CardActionsProps & React.RefAttributes<HTMLDivElement>>;
 
 export interface ListItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"> {
   leading?: React.ReactNode; description?: React.ReactNode; trailing?: React.ReactNode; actions?: React.ReactNode;

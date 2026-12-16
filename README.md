@@ -176,6 +176,7 @@ npm run build-storybook  # 构建静态站
 | RichEditor | `.editor` | `<RichEditor>` | 富文本编辑器(工具栏) |
 | Prose | `.prose` | — | Markdown / 富文本 / 多媒体排版 |
 | IconButton | `.icon-btn .icon-btn-*` | `<IconButton>` | 纯图标按钮 · xs/sm/md/lg · ghost / outline / primary · 方 / 圆 · active(aria-pressed) |
+| Toolbar / CardActions | `.toolbar .card-actions .card-actions-host` | `<Toolbar>` `<CardActions>` | role="toolbar" 工具条 · 方向键切换焦点 · 卡片顶部悬停 / 聚焦淡入的操作条，底色跟随卡片 |
 | ListItem | `.list-item` | `<ListItem>` | 列表行:前后插槽、副文本、悬停操作区、选中 / 禁用,整行可点 |
 | SectionLabel | `.section-label` | `<SectionLabel>` | 列表分组标题,计数 + 悬停操作区 |
 | StatusDot | `.status-dot .status-dot-*` | `<StatusDot>` | 七种状态 · 实心 / 空心 / 转圈 · sm/md/lg · 光晕 |

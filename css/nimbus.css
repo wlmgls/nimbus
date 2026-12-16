@@ -576,6 +576,28 @@ table.data-brand th.sortable:hover .sort-caret { opacity: .8; }
 /* variable-height mode: rows size to content */
 .vlist-auto .vlist-item { align-items: flex-start; padding-block: var(--sp-3); }
 
+/* ---------------- Toolbar / CardActions ---------------- */
+/* A row of controls (role="toolbar"). */
+.toolbar { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; }
+.toolbar-end { justify-content: flex-end; }
+/* CardActions: a toolbar laid over the top edge of a card, table or figure. It takes no space and lets clicks
+   through until the host is hovered or holds focus. The fade starts from the host's top colour:
+   --card-actions-bg (set by surface / bg, or by the host below), and its top corners follow the host's radius minus the 1px edge. */
+.card:has(> .card-actions), .table-wrap:has(> .card-actions), .card-actions-host { position: relative; }
+.card-actions { position: absolute; top: 0; left: 0; right: 0; z-index: 1; display: flex; height: var(--sp-12); padding: var(--sp-1) var(--sp-2) 0; align-items: flex-start; justify-content: flex-end; gap: var(--sp-1);
+  background: linear-gradient(to bottom, var(--card-actions-bg, var(--bg-elev)) 60%, transparent);
+  border-radius: calc(var(--card-actions-radius, var(--radius-lg)) - 1px) calc(var(--card-actions-radius, var(--radius-lg)) - 1px) 0 0;
+  opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease); }
+.table-wrap > .card-actions { --card-actions-bg: var(--table-head-bg); }
+.card-actions-elev { --card-actions-bg: var(--bg-elev); }
+.table-wrap > .card-actions-elev { --card-actions-bg: var(--bg-elev); }
+.card-actions-table, .table-wrap > .card-actions-table { --card-actions-bg: var(--table-head-bg); }
+/* No frame: fade from the page and square the corners. */
+.card-actions-page, .table-wrap > .card-actions-page { --card-actions-bg: var(--bg); border-radius: 0; }
+:is(.card, .table-wrap, .card-actions-host):is(:hover, :focus-within) > .card-actions, .card-actions.is-visible { opacity: 1; pointer-events: auto; }
+/* Touch screens have no hover, so the bar stays shown. */
+@media (hover: none) and (pointer: coarse) { .card-actions { opacity: 1; pointer-events: auto; } }
+
 /* ---------------- RichEditor (WYSIWYG) ---------------- */
 .editor { border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-elev); overflow: hidden; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
 .editor:focus-within { border-color: var(--primary); box-shadow: var(--shadow-focus); }

@@ -30,6 +30,7 @@ export { default as Pagination } from "./Pagination.jsx";
 export { default as Icon } from "./Icon.jsx";
 export { Progress, Skeleton, Empty, Tooltip, Spinner } from "./Feedback.jsx";
 export { default as IconButton } from "./IconButton.jsx";
+export { Toolbar, CardActions } from "./Toolbar.jsx";
 export { ListItem, SectionLabel } from "./List.jsx";
 export { default as StatusDot } from "./StatusDot.jsx";
 export { default as Hint } from "./Hint.jsx";

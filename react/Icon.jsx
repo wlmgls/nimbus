@@ -24,11 +24,25 @@ const PATHS = {
   "arrow-right": "M3 8h10 M9.5 4.5L13 8l-3.5 3.5",
   "maximize": "M9.5 2.5H13.5V6.5 M13.5 2.5L9.5 6.5 M6.5 13.5H2.5V9.5 M2.5 13.5L6.5 9.5",
   "minimize": "M13.5 6.5H9.5V2.5 M9.5 6.5L13.5 2.5 M2.5 9.5H6.5V13.5 M6.5 9.5L2.5 13.5",
+  "download": "M8 2.5v7.5 M4.5 6.5L8 10l3.5-3.5 M2.5 10.5V12a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-1.5",
+  "copy": "M6.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2",
+  "trash": "M2.5 4.5h11 M6.5 4.5V3a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v1.5 M4 4.5l.7 8.1a1 1 0 0 0 1 .9h4.6a1 1 0 0 0 1-.9L12 4.5 M6.75 7v4 M9.25 7v4",
+  "eye": "M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z M8 8m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+  "folder": "M2 4.5a1 1 0 0 1 1-1h3l1.5 1.5H13a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z",
+  "file": "M9 2.5H4.5a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V5.5z M9 2.5v3h3",
+  "image": "M3 2.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z M6 6.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M13.5 10.5l-3-3-7.5 6",
+  "video": "M2.5 4h7.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M11 7l3.5-2v6L11 9",
+  "clock": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M8 5v3l2 1.5",
+  "send": "M14 2L7 9 M14 2l-4.5 12L7 9 2 6.5z",
+  "fork": "M5 3.5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M11 3.5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M8 12.5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M5 5v1a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V5 M8 8v3",
+  "regenerate": "M13.5 8a5.5 5.5 0 1 1-1.6-3.9 M13.5 2.5v3h-3",
+  "rewind": "M2.5 8a5.5 5.5 0 1 0 1.6-3.9 M2.5 2.5v3h3 M8 5.5V8l1.75 1.25",
+  "dots": "M3.5 8m-.9 0a.9.9 0 1 0 1.8 0a.9.9 0 1 0 -1.8 0 M8 8m-.9 0a.9.9 0 1 0 1.8 0a.9.9 0 1 0 -1.8 0 M12.5 8m-.9 0a.9.9 0 1 0 1.8 0a.9.9 0 1 0 -1.8 0",
 };
 
 /**
  * Icon
- * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"} name
+ * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"} name
  * @param {number|string} size  overrides the token size
  * @param {"default"|"muted"|"primary"|"attention"|"success"|"danger"} tone
  */
