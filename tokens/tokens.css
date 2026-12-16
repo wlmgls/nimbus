@@ -74,9 +74,9 @@
   --bg-overlay: var(--bg-elev);   /* menus, popovers, dialogs */
   --border: #e6e6f0; --border-strong: #d9d9e6;
   --text-strong: #1e1c35; --text: #44425c; --muted: #605d78; --subtle: #9a98b0;
-  --primary: #635bff; --primary-hover: #4a41cc; --primary-active: #4038b8; --on-primary: #fff; --on-danger: #fff;
-  --primary-bg: #635bff;   /* solid fill, white text 4.7:1 */
-  --primary-soft: #eef0ff; --primary-soft-text: #5249e0; --ring: rgba(99, 91, 255, .28);
+  --primary: #5146e5; --primary-hover: #4138c4; --primary-active: #3830ab; --on-primary: #fff; --on-danger: #fff;
+  --primary-bg: #5146e5;   /* solid fill, white text 6.25:1 */
+  --primary-soft: #eae8fd; --primary-soft-text: #4238c8; --ring: rgba(81, 70, 229, .28);
   --success: #15be53; --warning: #f5a623; --danger: #df1b41; --info: #3a8bfd;
   --success-soft: #e6f9ee; --warning-soft: #fef6e7; --danger-soft: #fdecef; --info-soft: #eaf2ff;
   --danger-bg: var(--danger);

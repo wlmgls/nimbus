@@ -95,8 +95,8 @@ For larger orgs you can add a **primitive layer** underneath (optional, non-brea
 
 ```css
 :root {                      /* primitives — raw scale */
-  --indigo-500: #635bff;
-  --indigo-600: #5249e0;
+  --indigo-500: #5146e5;
+  --indigo-600: #4138c4;
 }
 [data-theme="light"] {       /* semantic — alias to primitives */
   --primary: var(--indigo-500);

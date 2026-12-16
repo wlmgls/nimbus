@@ -32,6 +32,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- **Stripe primary is one step deeper**: `--primary` / `--primary-bg` `#635bff` → `#5146e5` (white text 4.7 → 6.25:1), hover `#4138c4`, press `#3830ab`, `--primary-soft` `#eae8fd`, `--primary-soft-text` `#4238c8`, `--ring` `rgba(81, 70, 229, .28)`. Other themes unchanged.
 - **Table header**: the default header now has the `--table-head-bg` fill and a `--divider` rule (was transparent over `--border`). `.data-subtle` / `variant="subtle"` no longer paints a grey header with dark text; it only keeps the medium-weight first column.
 - **Stripe (light) theme is softer**: the neutrals moved from cool blue-gray to a light gray with a hint of the brand violet (canvas `#f7f7fb`, sidebar `#f1f1f8`, borders `#e6e6f0`), and text from navy to violet-black (`--text-strong` `#1e1c35`, `--text` `#44425c`, `--muted` `#605d78`). Shadows take the same tint. It no longer reads as a colder Neutral.
 - **Spacing pass**: every row inside a list is 32px (`--control-md`): menu, select, combobox and command palette options, list items, tree rows and side nav items (side nav was 28px, options 38px). Underline tabs and table headers are 40px, accordion headers 48px, card headers 56px.
