@@ -39,14 +39,16 @@ export function Cluster({ gap, align, justify, wrap = true, as: Tag = "div", cla
 const cx = (...c) => c.filter(Boolean).join(" ");
 
 /**
- * AppShell — window layout: icon rail and sidebar on the page background, main content in one card.
+ * AppShell — window layout: icon rail on the page background; sidebar and main share one white panel.
+ * @param {"panel"|"split"} layout  panel (default): sidebar + main in one framed panel with a hairline
+ *                                  between them; split: sidebar on the page background, main alone is a card
  * @param {React.ReactNode} rail     icon column on the far left (use AppRailItem)
  * @param {React.ReactNode} sidebar  list column between the rail and the main card
  * @param {React.ReactNode} header   optional title bar at the top of the main card
  */
-export function AppShell({ rail, sidebar, header, className = "", children, ...props }) {
+export function AppShell({ rail, sidebar, header, layout = "panel", className = "", children, ...props }) {
   return (
-    <div className={cx("app-shell", className)} {...props}>
+    <div className={cx("app-shell", layout === "split" && "app-shell-split", className)} {...props}>
       {rail != null && <nav className="app-rail">{rail}</nav>}
       {sidebar != null && <aside className="app-sidebar">{sidebar}</aside>}
       <main className="app-main">

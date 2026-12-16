@@ -496,7 +496,7 @@
 
     <section>
       <h2>应用外框 App shell</h2>
-      <p class="sub">图标栏和侧栏直接放在页面底色上，只有主区域是一张白卡片：细线边、很淡的阴影、圆角 16px。表头带一层极淡的底色。</p>
+      <p class="sub">图标栏放在页面底色上；侧栏和主区域合成一整块白面板：外圈细边、很淡的阴影、圆角 16px，中间一条细竖线分开，两边标题栏底线对齐。想要旧版“侧栏融进底色、只有主区是卡片”，给外框加 <code>.app-shell-split</code>（React：<code>layout="split"</code>）。</p>
       <div class="demo" style="padding:0;overflow:hidden">
         <div class="app-shell" style="height:26rem">
           <nav class="app-rail" aria-label="示例应用导航">

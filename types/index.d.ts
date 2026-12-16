@@ -352,6 +352,8 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   sidebar?: React.ReactNode;
   /** Title bar at the top of the main card. */
   header?: React.ReactNode;
+  /** panel (default): sidebar and main share one framed white panel; split: sidebar on the page background, main alone is a card. */
+  layout?: "panel" | "split";
 }
 export const AppShell: React.FC<AppShellProps>;
 export interface AppRailItemProps extends React.HTMLAttributes<HTMLElement> {
