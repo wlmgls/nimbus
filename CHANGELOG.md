@@ -5,6 +5,8 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **`--on-status-*` tokens** (running / unread / attention / error / paused / done): the text colour for a solid status background, in every theme, each at 4.5:1 or better. Replaces `--on-primary` on status colours, which read at about 2.4:1 on Dark's amber.
+- **Count badge** (`.count-badge`, `.count-badge-{running|attention|error|paused|done}`): a solid status pill for unread and attention counts.
 - **`mint` theme** (薄荷, from the robot app icon): cool mint-white canvas, white cards, navy text; primary buttons are mint `#4ddfb8` with navy `#1b1e3a` text, and links, focus and switches use the deeper `#0f9a7a`. Blue info and amber warning echo the icon. Passes every audit pair.
 - **23 icons**: home, chat, tasks, workflow, bolt, files, settings, sliders, sidebar, panel-right, panel-right-open, panel-right-close, arrow-left, chevron-left, chevron-up, pen, link, folder-open, circle-check, circle-x, circle, loader, globe. `Icon spin` (`.icon-spin`) rotates one, e.g. the loader.
 - **`Card actions`**: renders a `<CardActions>` as the card's first child, outside `.card-body`.
@@ -38,6 +40,8 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- Step marks (`.step.is-done`, `.step.is-error`) draw their check in `--on-status-done` / `--on-status-error` instead of `--bg-elev`.
+- Mint `--status-unread` moves from `#3d6df2` to `#3866ea` so white count text passes 4.5:1.
 - **Stripe primary is one step deeper**: `--primary` / `--primary-bg` `#635bff` → `#5146e5` (white text 4.7 → 6.25:1), hover `#4138c4`, press `#3830ab`, `--primary-soft` `#eae8fd`, `--primary-soft-text` `#4238c8`, `--ring` `rgba(81, 70, 229, .28)`. Other themes unchanged.
 - **Table header**: the default header now has the `--table-head-bg` fill and a `--divider` rule (was transparent over `--border`). `.data-subtle` / `variant="subtle"` no longer paints a grey header with dark text; it only keeps the medium-weight first column.
 - **Stripe (light) theme is softer**: the neutrals moved from cool blue-gray to a light gray with a hint of the brand violet (canvas `#f7f7fb`, sidebar `#f1f1f8`, borders `#e6e6f0`), and text from navy to violet-black (`--text-strong` `#1e1c35`, `--text` `#44425c`, `--muted` `#605d78`). Shadows take the same tint. It no longer reads as a colder Neutral.

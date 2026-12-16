@@ -4,7 +4,7 @@
 
 | Category | Where | Examples |
 |----------|-------|----------|
-| Color (per theme) | `[data-theme]` (light also on `:root`, so it is the default) | `--bg`, `--bg-overlay`, `--text-strong`, `--primary`, `--on-primary`, `--on-danger`, `--success`, `*-soft` |
+| Color (per theme) | `[data-theme]` (light also on `:root`, so it is the default) | `--bg`, `--bg-overlay`, `--text-strong`, `--primary`, `--on-primary`, `--on-danger`, `--on-status-*`, `--success`, `*-soft` |
 | State & surfaces (per theme) | `[data-theme]` | `--status-*` (incl. halos `--status-done-halo`, `--status-error-halo`), `--divider`, `--bg-hover`, `--bg-selected`, `--bg-inset`, `--seg-on`, `--text-prose`, `--timeline-tick`, `--send-disabled` |
 | Typography | `:root` | `--font-sans/mono`, `--fs-2xs…3xl`, `--fw-*`, `--lh-xs…3xl` (rem) and `--lh-none/tight/normal/prose` (ratios), `--tracking-tight`, `--type-*` roles |
 | Spacing | `:root` | `--sp-1 … --sp-12` (4pt grid, rem) |
