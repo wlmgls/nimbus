@@ -5,6 +5,8 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+
+- **4 icons**: `terminal` (tool calls, commands), `plug` (background subtasks, plug-ins), `canvas` (node-graph canvas), `flow` (vertical flow).
 - **`--on-status-*` tokens** (running / unread / attention / error / paused / done): the text colour for a solid status background, in every theme, each at 4.5:1 or better. Replaces `--on-primary` on status colours, which read at about 2.4:1 on Dark's amber.
 - **Count badge** (`.count-badge`, `.count-badge-{running|attention|error|paused|done}`): a solid status pill for unread and attention counts.
 - **`mint` theme** (薄荷, from the robot app icon): cool mint-white canvas, white cards, navy text; primary buttons are mint `#4ddfb8` with navy `#1b1e3a` text, and links, focus and switches use the deeper `#0f9a7a`. Blue info and amber warning echo the icon. Passes every audit pair.
