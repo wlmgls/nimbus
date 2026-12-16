@@ -6,8 +6,9 @@
 |----------|-------|----------|
 | Color (per theme) | `[data-theme]` (light also on `:root`, so it is the default) | `--bg`, `--bg-overlay`, `--text-strong`, `--primary`, `--on-primary`, `--on-danger`, `--success`, `*-soft` |
 | State & surfaces (per theme) | `[data-theme]` | `--status-*` (incl. halos `--status-done-halo`, `--status-error-halo`), `--divider`, `--bg-hover`, `--bg-selected`, `--bg-inset`, `--seg-on`, `--text-prose`, `--timeline-tick`, `--send-disabled` |
-| Typography | `:root` | `--font-sans/mono`, `--fs-2xs…3xl`, `--fw-*`, `--lh-xs…3xl` (px) and `--lh-none/tight/normal/prose` (ratios), `--tracking-tight`, `--type-*` roles |
-| Spacing | `:root` | `--sp-1 … --sp-12` (4pt grid) |
+| Typography | `:root` | `--font-sans/mono`, `--fs-2xs…3xl`, `--fw-*`, `--lh-xs…3xl` (rem) and `--lh-none/tight/normal/prose` (ratios), `--tracking-tight`, `--type-*` roles |
+| Spacing | `:root` | `--sp-1 … --sp-12` (4pt grid, rem) |
+| Font scale | `:root[data-font-scale]` | `sm` 15px / `md` 16px / `lg` 18px / `xl` 20px root size |
 | Radius / Shadow (per theme) | `[data-theme]` | `--radius-xs`, `--radius(-lg/-xl)`, `--radius-full`, `--shadow-card/pop/input/seg/composer`, `--shadow-focus(-sm)` (focus rings) |
 | Overlay | `:root` | `--scrim` |
 | Motion | `:root` | `--ease`, `--dur` |
@@ -17,7 +18,7 @@
 
 ## Type roles
 
-Components and pages pick a role, not a raw size. Each role is a size with its own line height on the 4px grid, so text never lands on half pixels. Use them as `font: var(--type-*)` or through `<Text variant>`.
+Sizes below are px at the default 16px root; the tokens themselves are rem (see [Font scale](#font-scale)). Components and pages pick a role, not a raw size. Each role is a size with its own line height on the 4px grid, so text never lands on half pixels. Use them as `font: var(--type-*)` or through `<Text variant>`.
 
 | Role | Size / line height | Weight | Use for |
 |------|--------------------|--------|---------|
@@ -25,13 +26,33 @@ Components and pages pick a role, not a raw size. Each role is a size with its o
 | `--type-page` | 22 / 30 | semibold | page titles |
 | `--type-heading` | 18 / 26 | semibold | section headings |
 | `--type-title-lg` | 16 / 24 | semibold | modal and drawer titles |
-| `--type-title` | 14 / 20 | semibold | card and list titles |
-| `--type-body` | 14 / 22 | regular | reading text |
-| `--type-label` | 13 / 20 | medium | field labels, buttons |
-| `--type-ui` | 13 / 20 | regular | controls, menus, table cells, card text |
+| `--type-title` | 15 / 22 | semibold | card and list titles |
+| `--type-body` | 15 / 24 | regular | reading text |
+| `--type-label` | 14 / 22 | medium | field labels, buttons |
+| `--type-ui` | 14 / 22 | regular | controls, menus, table cells, card text |
 | `--type-caption` | 12 / 16 | regular | hints, meta, timestamps |
 
-Buttons, inputs, selects and textareas all use 13px text (14px for `.btn-lg`). `--fs-2xs` (11px) is only for digits, Latin and mono text such as keyboard keys; Chinese at 11px blurs. Negative letter-spacing is only for display numbers: on Chinese it squeezes the characters together.
+Buttons, inputs, selects and textareas all use 14px text (15px for `.btn-lg`). `--fs-2xs` (11px) is only for digits, Latin and mono text such as keyboard keys; Chinese at 11px blurs. Negative letter-spacing is only for display numbers: on Chinese it squeezes the characters together.
+
+## Font scale
+
+Every size token (text, line heights, spacing, control heights, icons, modal and container widths) is in rem, so the root font size scales the whole UI together. 1px borders, focus rings and shadows stay in px so they stay crisp.
+
+| Level | Root size | Controls / body text |
+|-------|-----------|----------------------|
+| `sm` | 15px | about 13 / 14px |
+| `md` (default) | 16px | 14 / 15px |
+| `lg` | 18px | about 16 / 17px |
+| `xl` | 20px | about 18 / 19px |
+
+Set `<html data-font-scale="lg">`, or call `setFontScale("lg")` from `nimbus-ds`. `setFontScale(1.1)` takes any multiplier from 0.75 to 1.5; `setFontScale(null)` returns to the browser default (16px unless the user changed it). Like `setTheme`, it does not persist: store the user's choice in the app's settings and apply it at startup, before the first render, to avoid a jump.
+
+Rules for app code that sits on Nimbus:
+
+- Write sizes as tokens or rem, never px, or they will not follow the setting. 1px lines are the exception.
+- Sizes passed to JS as numbers are screen px. Convert design px with `remToPx(44)` (or multiply by `getFontScale()`), for example a fixed `VirtualList` `itemHeight`.
+- Use this instead of page zoom when only the UI should grow. Page zoom (CEF `SetZoomLevel`, Electron `setZoomFactor`) also enlarges images and screenshots.
+- Retina and standard screens need no separate values: CSS px are logical pixels. Standard (1×) screens show small text and thin lines less sharply, so avoid sub-pixel borders such as 0.5px.
 
 The font stack lists Latin faces first, then Chinese faces for each platform: PingFang SC and Hiragino Sans GB (Apple), Microsoft YaHei (Windows), Noto Sans SC (Linux and Android).
 
@@ -54,7 +75,7 @@ Every component follows the same three colour roles and four shapes. Check new c
 | Item inside a list | `--radius` | Menu, select and combobox options, list items, tree rows, command palette items |
 | Container | `--radius-lg` | Cards, tables, alerts, check-cards, accordion, modals |
 
-Text roles come from [Type roles](#type-roles): controls and list items 13px, body 14px, captions and labels 12px. Disabled controls use `opacity: .45` where they have no drawn disabled look of their own.
+Text roles come from [Type roles](#type-roles): controls and list items 14px, body 15px, captions 12px. Disabled controls use `opacity: .45` where they have no drawn disabled look of their own.
 
 ## Token layering (philosophy)
 

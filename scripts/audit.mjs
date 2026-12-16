@@ -9,6 +9,8 @@
  *   1. coverage  every var(--x) used in css/nimbus.css resolves in all four themes
  *   2. sync      every theme token in tokens.css has the same value in tokens.json
  *   3. contrast  WCAG 2.1 AA for the text/background pairs the components actually render
+ *   4. units     sizes in css/nimbus.css are rem or tokens, so the font scale reaches them
+ *                (px only for 1–2px lines and nudges, borders, outlines and shadows)
  *
  * No dependencies: plain Node ≥ 18.
  */
@@ -159,6 +161,22 @@ for (const t of THEMES) {
   }
 }
 console.log(`  ✓ ${rows.filter((r) => r.ok).length} of ${rows.length} pairs pass`);
+
+/* ---------- 4. units ---------- */
+console.log("4. units — sizes follow the font scale (rem / tokens, not px)");
+{
+  const SKIP = /^(border|outline|box-shadow|text-shadow|filter|backdrop-filter|letter-spacing|text-decoration|text-underline)/;
+  let bad = 0;
+  const body = compCss.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*/g, "");
+  for (const m of body.matchAll(/([a-z-]+)\s*:\s*([^;{}]+)/g)) {
+    const [, prop, value] = m;
+    if (prop.startsWith("--") || SKIP.test(prop)) continue;
+    for (const px of value.matchAll(/(?<![\w.])(\d+(?:\.\d+)?)px/g)) {
+      if (parseFloat(px[1]) > 2) { fail(`${prop}: ${value.trim()} — use rem or a token`); bad++; }
+    }
+  }
+  if (!bad) console.log("  ✓ no px sizes above 2px outside lines and shadows");
+}
 
 if (report) {
   console.log("\n| 主题 | 前景 | 背景 | 对比度 | 要求 | 状态 |\n|---|---|---|---|---|---|");
