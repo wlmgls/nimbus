@@ -360,5 +360,14 @@ export function setTheme(name: ThemeName | "system"): void;
 export function getTheme(): ThemeName;
 export function toggleTheme(): ThemeName;
 export function isFollowingSystem(): boolean;
+export type FontScale = "sm" | "md" | "lg" | "xl";
+/** Root size per level in px (1rem). */
+export const FONT_SCALES: Record<FontScale, number>;
+/** A level, a multiplier of 16px (0.75–1.5), or null for the browser default. Not persisted. */
+export function setFontScale(scale: FontScale | number | null): void;
+/** Current root size as a multiplier of 16px. */
+export function getFontScale(): number;
+/** Design px to on-screen px at the current scale. */
+export function remToPx(px: number): number;
 declare const tokens: Record<string, any>;
 export { tokens };

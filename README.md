@@ -83,6 +83,20 @@ toggleTheme();        // 在 light / dark 间快速切换
 setTheme("system");   // 跟随系统深浅色,系统切换时自动跟着变,直到再设定别的主题
 ```
 
+### 调整整体字号
+
+所有尺寸 token(字号、行高、间距、控件高度、图标)都是 rem,改根字号就能把整个界面一起放大缩小,1px 边框和阴影不变。档位:`sm` 15px、`md` 16px(默认)、`lg` 18px、`xl` 20px。
+
+```js
+import { setFontScale, remToPx } from "nimbus/react";
+setFontScale("lg");   // 或 <html data-font-scale="lg">
+setFontScale(1.1);    // 任意倍数,0.75–1.5
+setFontScale(null);   // 回到浏览器默认
+remToPx(44);          // 设计稿 px 换算成当前档位下的屏幕 px
+```
+
+nimbus 不保存用户的选择,请在 app 设置里存下来,启动时在首次渲染前调用。app 自己的样式也请用 token 或 rem,不要写 px,否则不会跟着缩放。
+
 ### Storybook 交互 playground
 
 ```bash
@@ -91,7 +105,7 @@ npm run storybook        # 本地 6006 端口打开交互文档
 npm run build-storybook  # 构建静态站
 ```
 
-打开后左侧是各组件的 stories,右侧 Controls 面板可实时改 props(playground),顶部工具栏可在 **4 套主题**间切换预览。stories 覆盖 Foundations(色板/图表色/字号)、Inputs、Data、Overlays。
+打开后左侧是各组件的 stories,右侧 Controls 面板可实时改 props(playground),顶部工具栏可在 **4 套主题**和 **4 档字号**间切换预览。stories 覆盖 Foundations(色板/图表色/字号)、Inputs、Data、Overlays。
 
 ---
 

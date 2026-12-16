@@ -12,10 +12,10 @@
   .topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;justify-content:space-between;
     padding:var(--sp-3) var(--sp-6);background:var(--bg-elev);border-bottom:1px solid var(--border);}
   .topbar .brand{display:flex;align-items:center;gap:var(--sp-2);}
-  .topbar .brand .logo{width:28px;height:28px;border-radius:8px;background:var(--primary-bg);display:grid;place-items:center;color:#fff;font-weight:700;font-size:var(--fs-sm);}
+  .topbar .brand .logo{width:1.75rem;height:1.75rem;border-radius:8px;background:var(--primary-bg);display:grid;place-items:center;color:#fff;font-weight:700;font-size:var(--fs-sm);}
   .topbar .brand b{color:var(--text-strong);}
-  .theme-dot{width:10px;height:10px;border-radius:var(--radius-full);margin:auto;}
-  .wrap{max-width:960px;margin:0 auto;padding:var(--sp-8) var(--sp-6);}
+  .theme-dot{width:.625rem;height:.625rem;border-radius:var(--radius-full);margin:auto;}
+  .wrap{max-width:60rem;margin:0 auto;padding:var(--sp-8) var(--sp-6);}
   .lead h1{font:var(--type-page);color:var(--text-strong);margin:0 0 var(--sp-2);}
   .lead p{color:var(--muted);margin:0 0 var(--sp-8);}
   section{margin-bottom:var(--sp-10);}
@@ -28,9 +28,9 @@
   .demo>*+.lab{margin-top:var(--sp-8);}
   .demo>.lab:first-child{margin-top:0;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start;}
-  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--sp-3);}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.875rem,1fr));gap:var(--sp-3);}
   .sw{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-  .sw .sw-color{height:46px;} .sw .m{padding:6px 10px;font-size:var(--fs-xs);} .sw .m b{display:block;color:var(--text-strong);}
+  .sw .sw-color{height:2.875rem;} .sw .m{padding:.375rem .625rem;font-size:var(--fs-xs);} .sw .m b{display:block;color:var(--text-strong);}
   .sw .m span{color:var(--subtle);font-family:var(--font-mono);}
   .menu-demo .menu{position:static;}
   .menu-demo+.lab{margin-top:var(--sp-6);}
@@ -39,11 +39,19 @@
 <body>
   <div class="topbar">
     <div class="brand"><div class="logo">N</div><b>Nimbus Design System</b>&nbsp;<span class="badge badge-success"><span class="dot"></span>v1.9</span></div>
+    <div class="row" style="gap:var(--sp-2)">
+    <div class="segmented segmented-sm" id="scaleSeg" role="group" aria-label="字号">
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-scale="sm">小</button>
+      <button type="button" class="segmented-item active" aria-pressed="true" data-set-scale="md">默认</button>
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-scale="lg">大</button>
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-scale="xl">特大</button>
+    </div>
     <div class="segmented segmented-sm" id="themeSeg" role="group" aria-label="主题">
       <button type="button" class="segmented-item active" aria-pressed="true" data-set-theme="light"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#635bff"></span></span>Stripe</button>
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="dark"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#4c7df5"></span></span>Dark</button>
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="pink"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#e0528c"></span></span>Pink</button>
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="neutral"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#2f6beb"></span></span>Neutral</button>
+    </div>
     </div>
   </div>
 
@@ -88,10 +96,10 @@
           <div class="text text-page">页面标题（page · 22/30）</div>
           <div class="text text-heading">区块标题（heading · 18/26）</div>
           <div class="text text-title-lg">弹窗标题（title-lg · 16/24）</div>
-          <div class="text text-title">卡片标题（title · 14/20 · semibold）</div>
-          <div class="text text-body">正文内容（body · 14/22），用于卡片描述与对话消息。</div>
-          <div class="text text-label">字段标签（label · 13/20 · medium）</div>
-          <div class="text text-ui">界面文字（ui · 13/20），用于菜单、表格和控件。</div>
+          <div class="text text-title">卡片标题（title · 15/22 · semibold）</div>
+          <div class="text text-body">正文内容（body · 15/24），用于卡片描述与对话消息。</div>
+          <div class="text text-label">字段标签（label · 14/22 · medium）</div>
+          <div class="text text-ui">界面文字（ui · 14/22），用于菜单、表格和控件。</div>
           <div class="text text-caption">说明文字（caption · 12/16 · --muted）</div>
           <div class="cluster gap-3">
             <span class="text text-caption text-strong">strong</span>
@@ -101,10 +109,10 @@
             <span class="text text-caption text-danger">danger</span>
             <span class="text text-body text-medium">medium</span>
           </div>
-          <div class="text text-caption text-truncate" style="max-width:240px">这是一段超长的单行文本，超出容器宽度时自动省略显示</div>
+          <div class="text text-caption text-truncate" style="max-width:15rem">这是一段超长的单行文本，超出容器宽度时自动省略显示</div>
         </div>
         <div class="lab">.grid-auto — 自适应网格(窄屏自动换行,无需媒体查询)</div>
-        <div class="grid-auto" style="--grid-min:160px">
+        <div class="grid-auto" style="--grid-min:10rem">
           <div class="card"><div class="card-body">卡片 A</div></div>
           <div class="card"><div class="card-body">卡片 B</div></div>
           <div class="card"><div class="card-body">卡片 C</div></div>
@@ -252,7 +260,7 @@
           <span class="chip chip-sm"><span class="chip-main"><span class="chip-label">待处理</span><span class="chip-meta">12</span></span></span>
         </div>
         <div class="lab">ChipGroup</div>
-        <div class="field" style="max-width:420px;margin-bottom:var(--sp-3)">
+        <div class="field" style="max-width:26.25rem;margin-bottom:var(--sp-3)">
           <span class="field-label">偏好风格（ChipGroup 多选）</span>
           <div role="group" class="chip-group">
             <span class="chip is-selected is-clickable"><button type="button" class="chip-main" aria-pressed="true"><span class="chip-label">极简</span></button></span>
@@ -267,7 +275,7 @@
           <div class="segmented segmented-sm" role="group" aria-label="视图（小号）"><button type="button" class="segmented-item active" aria-pressed="true">列表</button><button type="button" class="segmented-item" aria-pressed="false">看板</button><button type="button" class="segmented-item" aria-pressed="false">日历</button></div>
           <div class="segmented segmented-icon-only" role="group" aria-label="图标视图"><button type="button" class="segmented-item active" aria-pressed="true" aria-label="列表视图" title="列表视图"><span class="segmented-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><button type="button" class="segmented-item" aria-pressed="false" aria-label="搜索" title="搜索"><span class="segmented-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button></div>
         </div>
-        <div style="max-width:360px;margin-top:var(--sp-3)">
+        <div style="max-width:22.5rem;margin-top:var(--sp-3)">
           <div class="segmented segmented-block" role="group" aria-label="视图（撑满）"><button type="button" class="segmented-item active" aria-pressed="true">列表</button><button type="button" class="segmented-item" aria-pressed="false">看板</button><button type="button" class="segmented-item" aria-pressed="false">日历</button></div>
         </div>
       </div>
@@ -330,7 +338,7 @@
           <button type="button" class="icon-btn" aria-label="disabled" title="disabled" disabled=""><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
         </div>
         <div class="lab">列表</div>
-        <div style="max-width:280px">
+        <div style="max-width:17.5rem">
           <div class="section-label"><span class="section-label-text">对话</span><span class="section-label-count">4</span><span class="section-label-actions"><button type="button" class="icon-btn icon-btn-xs" aria-label="新建" title="新建"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="icon"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></span></div>
           <div class="list-item"><div class="list-item-main"><span class="list-item-body"><span class="list-item-title">普通行</span></span></div></div>
           <div class="list-item is-selected"><div class="list-item-main" aria-current="true"><span class="list-item-body"><span class="list-item-title">选中行</span></span></div></div>
@@ -352,7 +360,7 @@
           <button class="btn btn-secondary" onclick="toast('操作已完成')">触发 Toast</button>
           <span class="tooltip"><button class="btn btn-ghost">悬停看提示<span class="bubble">这是 Tooltip</span></button></span>
         </div>
-        <div class="progress" style="max-width:320px"><div class="bar" style="width:64%"></div></div>
+        <div class="progress" style="max-width:20rem"><div class="bar" style="width:64%"></div></div>
         <div class="row" style="align-items:center">
           <span class="spinner spinner-xs" role="status" aria-label="加载中"></span>
           <span class="spinner spinner-sm" role="status" aria-label="加载中"></span>
@@ -408,7 +416,7 @@
         <div class="lab">素表头 · 浅表头（subtle）与列对齐 / 宽度 / 不换行省略 · 品牌表头（brand）</div>
         <div class="stack" style="--gap:var(--sp-4)">
           <div class="table-wrap table-wrap-plain"><table class="data data-plain"><thead><tr><th>成员</th><th>角色</th><th>最近活跃</th></tr></thead><tbody><tr><td>李明</td><td>管理员</td><td>2 分钟前</td></tr><tr><td>王芳</td><td>编辑者</td><td>1 小时前</td></tr><tr><td>张伟</td><td>访客</td><td>3 天前</td></tr></tbody></table></div>
-          <div class="table-wrap"><table class="data data-subtle"><thead><tr><th style="width:120px">成员</th><th class="cell-center">角色</th><th class="cell-nowrap">摘要</th><th class="cell-right" style="width:100px">调用量</th></tr></thead><tbody><tr><td>李明</td><td class="cell-center">管理员</td><td class="cell-nowrap">负责核心工作流编排与权限审计配置，超出宽度时自动省略</td><td class="cell-right">12,480</td></tr><tr><td>王芳</td><td class="cell-center">编辑者</td><td class="cell-nowrap">日常模板维护</td><td class="cell-right">3,210</td></tr></tbody></table></div>
+          <div class="table-wrap"><table class="data data-subtle"><thead><tr><th style="width:7.5rem">成员</th><th class="cell-center">角色</th><th class="cell-nowrap">摘要</th><th class="cell-right" style="width:6.25rem">调用量</th></tr></thead><tbody><tr><td>李明</td><td class="cell-center">管理员</td><td class="cell-nowrap">负责核心工作流编排与权限审计配置，超出宽度时自动省略</td><td class="cell-right">12,480</td></tr><tr><td>王芳</td><td class="cell-center">编辑者</td><td class="cell-nowrap">日常模板维护</td><td class="cell-right">3,210</td></tr></tbody></table></div>
           <div class="table-wrap"><table class="data data-brand"><thead><tr><th>成员</th><th>角色</th><th>最近活跃</th></tr></thead><tbody><tr><td>李明</td><td>管理员</td><td>2 分钟前</td></tr><tr><td>王芳</td><td>编辑者</td><td>1 小时前</td></tr></tbody></table></div>
         </div>
       </div>
@@ -421,7 +429,7 @@
         <div class="grid2">
           <div>
             <div class="lab">SideNav</div>
-            <nav class="sidenav" aria-label="示例导航" style="width:220px">
+            <nav class="sidenav" aria-label="示例导航" style="width:13.75rem">
               <div class="sidenav-section">工作区</div>
               <a class="nav-item is-active" href="#" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5h3l1 2h3l1-2h3"/><path d="M2.5 9.5l1.6-5h7.8l1.6 5v3.5h-11z"/></svg><span class="nav-label">收件箱</span><span class="nav-count">12</span></a>
               <a class="nav-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M7 6l3 2-3 2z"/></svg><span class="nav-label">运行</span><span class="nav-count">3</span></a>
@@ -443,7 +451,7 @@
           </div>
         </div>
         <div class="lab">Stat</div>
-        <div class="grid-auto" style="--grid-min:180px">
+        <div class="grid-auto" style="--grid-min:11.25rem">
           <div class="stat"><div class="stat-label">本周运行</div><div class="stat-value">1,284</div><div class="stat-delta is-up">+12% 较上周</div></div>
           <div class="stat"><div class="stat-label">成功率</div><div class="stat-value">96.4%</div><div class="stat-delta is-down">−1.2 个百分点</div></div>
           <div class="stat"><div class="stat-label">平均时长</div><div class="stat-value">3m 12s</div><div class="stat-delta">持平</div></div>
@@ -555,7 +563,7 @@
         <div class="tree" id="tree"></div>
 
         <div class="lab">VirtualList — 一万行虚拟滚动</div>
-        <div class="vlist" id="vl" style="height:240px"><div class="vlist-inner" id="vli"></div></div>
+        <div class="vlist" id="vl" style="height:15rem"><div class="vlist-inner" id="vli"></div></div>
 
         <div class="lab">CommandPalette — 按 ⌘K / Ctrl+K</div>
         <div class="row"><button class="btn btn-primary" onclick="openCmdk()">打开命令面板</button></div>
@@ -598,6 +606,16 @@
   }
   document.querySelectorAll('#themeSeg .segmented-item').forEach(function(b){
     b.addEventListener('click',function(){applyTheme(b.dataset.setTheme);});
+  });
+  function applyScale(level){
+    root.setAttribute('data-font-scale',level);
+    document.querySelectorAll('#scaleSeg .segmented-item').forEach(function(b){
+      var on=b.dataset.setScale===level;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  document.querySelectorAll('#scaleSeg .segmented-item').forEach(function(b){
+    b.addEventListener('click',function(){applyScale(b.dataset.setScale);});
   });
   document.querySelectorAll('.tab[data-tab]').forEach(function(t){
     function activate(){

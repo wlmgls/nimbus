@@ -9,12 +9,12 @@
   /* Latin faces first, then Chinese: PingFang (Apple), YaHei (Windows), Noto Sans SC (Linux / Android) */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  /* Size scale. 2xs (11px) is for digits, Latin and mono only (kbd, step numbers); Chinese at 11px blurs. */
-  --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 18px; --fs-2xl: 22px; --fs-3xl: 28px;
+  /* Size scale, in rem (px at the default 16px root). 2xs (11px) is for digits, Latin and mono only (kbd, step numbers); Chinese at 11px blurs. */
+  --fs-2xs: .6875rem; --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: .9375rem; --fs-lg: 1rem; --fs-xl: 1.125rem; --fs-2xl: 1.375rem; --fs-3xl: 1.75rem;
   --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
   /* Ratios for inherited text; px line heights (4px grid) pair with a size */
   --lh-none: 1; --lh-tight: 1.25; --lh-normal: 1.5; --lh-prose: 1.72;
-  --lh-xs: 16px; --lh-sm: 20px; --lh-md: 22px; --lh-lg: 24px; --lh-xl: 26px; --lh-2xl: 30px; --lh-3xl: 36px;
+  --lh-xs: 1rem; --lh-sm: 1.375rem; --lh-md: 1.5rem; --lh-lg: 1.5rem; --lh-xl: 1.625rem; --lh-2xl: 1.875rem; --lh-3xl: 2.25rem;
   --tracking-tight: -.015em; /* display numbers only; never on Chinese text */
 
   /* Type roles: weight size/line-height family, for `font: var(--type-*)` */
@@ -29,8 +29,8 @@
   --type-display:  var(--fw-semibold) var(--fs-3xl)/var(--lh-3xl) var(--font-sans); /* KPI numbers */
 
   /* Spacing (4pt grid) */
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
-  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+  --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.25rem;
+  --sp-6: 1.5rem; --sp-8: 2rem; --sp-10: 2.5rem; --sp-12: 3rem;
 
   /* Motion */
   --ease: cubic-bezier(.4, 0, .2, 1);
@@ -42,20 +42,30 @@
 
   /* Layout — breakpoints (also readable from JS), container widths, z-index scale */
   --bp-sm: 640px; --bp-md: 768px; --bp-lg: 1024px; --bp-xl: 1280px;
-  --container-sm: 640px; --container-md: 768px; --container-lg: 960px; --container-xl: 1200px;
+  --container-sm: 40rem; --container-md: 48rem; --container-lg: 60rem; --container-xl: 75rem;
   --z-base: 0; --z-raised: 1; --z-dropdown: 10; --z-sticky: 50; --z-overlay: 100; --z-toast: 200;
-  --control-sm: 28px; --control-md: 32px; --control-lg: 40px;   /* 按钮、输入框、选择器共用的高度 */
-  --modal-sm: 360px; --modal-md: 420px; --modal-lg: 600px;   /* 对话框宽度 */
+  --control-sm: 1.75rem; --control-md: 2rem; --control-lg: 2.5rem;   /* 按钮、输入框、选择器共用的高度 */
+  --modal-sm: 22.5rem; --modal-md: 26.25rem; --modal-lg: 37.5rem;   /* 对话框宽度 */
 
   /* Icon sizes */
-  --icon-xs: 12px; --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px;
-  --dot-sm: 6px; --dot-md: 8px; --dot-lg: 10px;   /* 状态点尺寸 */
+  --icon-xs: .75rem; --icon-sm: .875rem; --icon-md: 1rem; --icon-lg: 1.25rem;
+  --dot-sm: .375rem; --dot-md: .5rem; --dot-lg: .625rem;   /* 状态点尺寸 */
 
   /* Data-viz categorical palette (theme-agnostic, works on light & dark) */
   --chart-1: #2a78d6; --chart-2: #eb6834; --chart-3: #1baf7a; --chart-4: #eda100;
   --chart-ink-1: #ffffff; --chart-ink-2: #ffffff; --chart-ink-3: #0b0b0b; --chart-ink-4: #0b0b0b;
   --chart-5: #3a8bfd; --chart-6: #8b5cf6; --chart-7: #14b8a6; --chart-8: #f97316;
 }
+
+/* -------- Font scale --------
+   Every size token above (text, line heights, spacing, controls, icons, modals) is in rem,
+   so the root font size scales the whole UI except 1px lines and shadows.
+   Default (no attribute) follows the browser's root size, normally 16px = md.
+   Set <html data-font-scale="sm|md|lg|xl"> or call setFontScale() from nimbus-ds. */
+:root[data-font-scale="sm"] { font-size: 15px; }
+:root[data-font-scale="md"] { font-size: 16px; }
+:root[data-font-scale="lg"] { font-size: 18px; }
+:root[data-font-scale="xl"] { font-size: 20px; }
 
 /* -------- Light theme : Stripe (also the default when <html> has no data-theme) -------- */
 :root, [data-theme="light"] {

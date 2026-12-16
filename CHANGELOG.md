@@ -5,6 +5,8 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **Font scale**: every size token (`--fs-*`, `--lh-*`, `--sp-*`, `--control-*`, `--icon-*`, `--dot-*`, `--modal-*`, `--container-*`) is now rem, so the root font size scales text, controls and spacing together. Levels via `<html data-font-scale="sm|md|lg|xl">` (15 / 16 / 18 / 20px root); `setFontScale(level | multiplier | null)`, `getFontScale()`, `remToPx()` and `FONT_SCALES` in `nimbus-ds`. Storybook and the docs page get a size switcher.
+- **`npm run audit` units check**: fails on px sizes above 2px in `nimbus.css` outside borders, outlines and shadows.
 - **`Button` `variant="accent"`** (`.btn-accent`): the brand-colour fill, now that primary is monochrome.
 - **`Button` `variant="danger-quiet"`** (`.btn-danger-quiet`): red text and edge for toolbar and row actions; `danger` stays solid for confirm dialogs.
 - **`.btn-kbd`**: shortcut hint inside a button.
@@ -27,6 +29,8 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- **Default text is one step larger**: `--fs-sm` 14px (was 13) and `--fs-md` 15px (was 14), with `--lh-sm` 22px and `--lh-md` 24px. Controls, menus and table cells are now 14/22, body text 15/24. `data-font-scale="sm"` gives roughly the old sizes.
+- **Hard-coded sizes in `nimbus.css`** are now rem (component widths, paddings, offsets, dropdown widths and so on); only 1–2px lines and nudges stay px. Inline SVG chevrons in Accordion, Select, Tree and DatePicker get CSS sizes so they scale too. The DatePicker month arrows hover with `--bg-hover`.
 - **Consistency pass** (see "Consistency rules" in design-tokens.md): one colour role and one shape per kind of element.
 - **Hover** is `--bg-hover` everywhere: select, menu, combobox and command palette options, tree rows, virtual list rows, calendar days, icon buttons and pill tabs (they mixed `--bg-muted`, `--bg-subtle` and `--bg-hover`).
 - **Selected list items are neutral**: the current menu item, select option and tree row use `--bg-selected` with `--text-strong` (were brand purple); the select ✓ stays brand. The command palette highlight is `--bg-hover`.
