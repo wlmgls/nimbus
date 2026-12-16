@@ -48,4 +48,4 @@ export { default as SettingRow } from "./SettingRow.jsx";
 export { default as Kbd } from "./Kbd.jsx";
 
 // theme helpers
-export { setTheme, getTheme, toggleTheme, isFollowingSystem, setFontScale, getFontScale, remToPx, FONT_SCALES, default as tokens } from "./tokens.js";
+export { setTheme, getTheme, toggleTheme, isFollowingSystem, setFontScale, getFontScale, remToPx, FONT_SCALES, setPlatform, getPlatform, detectPlatform, default as tokens } from "./tokens.js";

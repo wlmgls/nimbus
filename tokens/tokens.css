@@ -52,6 +52,9 @@
   /* Big rail (AppShell railSize="lg"). Fixed px on purpose: the macOS window buttons (52px wide) don't scale with the font,
      so a fixed 72px rail keeps them centred with 10px each side. The 52px button matches their width. */
   --rail-lg-w: 72px; --rail-lg-item: 52px; --rail-lg-icon: 32px;
+  /* Window controls of a frameless window (used with data-platform). macOS buttons: 3 × 12px, 8px apart = 52px.
+     Windows caption buttons (minimise, maximise, close): 3 × 46px = 138px wide, 32px tall at 100%. */
+  --win-controls-w: 138px; --mac-controls-w: 52px;
   --dot-sm: .375rem; --dot-md: .5rem; --dot-lg: .625rem;   /* 状态点尺寸 */
 
   /* Data-viz categorical palette (theme-agnostic, works on light & dark) */
@@ -64,11 +67,12 @@
    Every size token above (text, line heights, spacing, controls, icons, modals) is in rem,
    so the root font size scales the whole UI except 1px lines and shadows.
    Default (no attribute) follows the browser's root size, normally 16px = md.
-   Set <html data-font-scale="sm|md|lg|xl"> or call setFontScale() from nimbus-ds. */
-:root[data-font-scale="sm"] { font-size: 15px; }
+   Set <html data-font-scale="md|lg|xl"> or call setFontScale() from nimbus-ds.
+   Icon sizes snap to whole px at lg and xl, so they stay sharp on 1x and 1.25x Windows screens
+   (the rem values would give 13.5, 22.5, 24.75px and so on). */
 :root[data-font-scale="md"] { font-size: 16px; }
-:root[data-font-scale="lg"] { font-size: 18px; }
-:root[data-font-scale="xl"] { font-size: 20px; }
+:root[data-font-scale="lg"] { font-size: 18px; --icon-xs: 14px; --icon-sm: 16px; --icon-md: 18px; --icon-lg: 22px; --icon-xl: 24px; }
+:root[data-font-scale="xl"] { font-size: 20px; --icon-xs: 15px; --icon-sm: 18px; --icon-md: 20px; --icon-lg: 24px; --icon-xl: 28px; }
 
 /* -------- Light theme : Stripe (also the default when <html> has no data-theme) -------- */
 :root, [data-theme="light"] {

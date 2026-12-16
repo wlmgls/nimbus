@@ -820,6 +820,21 @@ button.chip-main { cursor: pointer; }
 .app-shell-split .app-sidebar { --surface-bg: var(--bg); background: transparent; border: none; border-radius: 0; box-shadow: none; clip-path: none; padding-right: var(--sp-2); }
 .app-shell-split .app-sidebar + .app-main { border-left: 1px solid var(--border-strong); border-radius: var(--radius-xl); clip-path: none; }
 .app-shell-split .app-sidebar > .app-head { border-bottom: none; padding: 0 var(--sp-3); }
+
+/* ---------------- Platform (data-platform on <html>, see setPlatform) ----------------
+   For a frameless window.
+   mac: the traffic lights sit at the top of the rail (use railSize="lg" and put them at x 10px,
+        centred on the 3.5rem title bar), so the rail starts below the title bar.
+   win: the panel runs flush to the top and right window edges (Windows draws its own frame), and the
+        caption buttons sit in the top right corner, so the right-most title bar keeps that space free.
+   win / linux: thin scrollbars in the theme's colours (the default ones are wide and take content width). */
+[data-platform="mac"] .app-rail { padding-top: calc(3.5rem + var(--sp-2)); }
+[data-platform="win"] .app-shell { padding-top: 0; padding-right: 0; }
+[data-platform="win"] .app-sidebar { border-top-color: transparent; border-top-left-radius: 0; }
+[data-platform="win"] .app-main { border-top-color: transparent; border-right-color: transparent; border-radius: 0 0 0 var(--radius-xl); }
+[data-platform="win"] .app-main > .app-head { padding-right: calc(var(--win-controls-w) + var(--sp-3)); }
+[data-platform="win"], [data-platform="linux"] { scrollbar-color: color-mix(in srgb, var(--text) 28%, transparent) transparent; }
+[data-platform="win"] *, [data-platform="linux"] * { scrollbar-width: thin; }
 .app-shell-split .app-sidebar .sidenav { padding: 0; }
 
 /* ---------------- Steps (run timeline) ---------------- */

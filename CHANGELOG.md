@@ -6,6 +6,9 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **Windows support**: `setPlatform()` / `getPlatform()` / `detectPlatform()` set `data-platform` (`mac` | `win` | `linux`) on `<html>`. On `win` the App shell runs flush to the top and right window edges and keeps `--win-controls-w` (138px) free in the main title bar for the caption buttons; on `mac` the rail starts below the title bar for the traffic lights; `win` and `linux` get thin scrollbars in the theme's colours. New tokens `--win-controls-w`, `--mac-controls-w`.
+- **Whole-pixel icon sizes**: at `lg` and `xl` the `--icon-*` tokens snap to whole px (lg 14/16/18/22/24, xl 15/18/20/24/28), so icons stay sharp on 1× and 1.25× screens.
+
 - **Big rail sized for macOS window buttons**: `railSize="lg"` is now a fixed 72px rail with 52px buttons and 32px icons (`--rail-lg-w`, `--rail-lg-item`, `--rail-lg-icon`), so the window buttons stay centred with 10px each side at any font size. Was 4rem / 2.5rem / `--icon-xl`.
 - **Big rail and xl icons**: `<AppShell railSize="lg">` (`.app-rail-lg`) gives a 4rem rail with 2.5rem buttons and `--icon-xl` (1.375rem) icons; icons inside default to `size="xl"`. New token `--icon-xl` and class `.icon-xl`. 16 nav icons are redrawn on a 24 grid for xl (home, chat, clock, workflow, bolt, files, settings, tasks, folder, search, grid, bell, person, calendar, sparkles, plus); other icons scale with a matching thinner stroke instead of getting thicker.
 - Docs icon wall now shows all 143 icons (check, close, chevron-down, chevron-right, search, plus, info, warning, menu and external were missing); components.md notes which similar icons to use when.
@@ -46,6 +49,10 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`--on-danger`** / **`--danger-bg`**: text and fill for danger buttons (`.btn-danger` no longer hardcodes `#fff`; dark uses a deeper red so white text passes AA).
 - **`setTheme("system")`**: follows `prefers-color-scheme` (light / dark) and keeps following it until another theme is set; `isFollowingSystem()` reports it.
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
+
+### Removed
+
+- **Font scale `sm` (15px)**: three levels remain, `md` 16px, `lg` 18px, `xl` 20px. Apps label them 小 / 默认 / 大 and start on `lg`; the docs page now does the same.
 
 ### Changed
 - **App shell default is now one panel**: the sidebar and the main area share one white panel with an outer edge, a soft shadow and a hairline between them; both title bars line up on one rule. The previous look (sidebar on the page background, only the main area is a card) stays as `AppShell layout="split"` / `.app-shell-split`.

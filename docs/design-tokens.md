@@ -8,12 +8,13 @@
 | State & surfaces (per theme) | `[data-theme]` | `--status-*` (incl. halos `--status-done-halo`, `--status-error-halo`), `--divider`, `--bg-hover`, `--bg-selected`, `--bg-inset`, `--seg-on`, `--text-prose`, `--timeline-tick`, `--send-disabled` |
 | Typography | `:root` | `--font-sans/mono`, `--fs-2xs…3xl`, `--fw-*`, `--lh-xs…3xl` (rem) and `--lh-none/tight/normal/prose` (ratios), `--tracking-tight`, `--type-*` roles |
 | Spacing | `:root` | `--sp-1 … --sp-12` (4pt grid, rem) |
-| Font scale | `:root[data-font-scale]` | `sm` 15px / `md` 16px / `lg` 18px / `xl` 20px root size |
+| Font scale | `:root[data-font-scale]` | `md` 16px / `lg` 18px / `xl` 20px root size |
 | Radius / Shadow (per theme) | `[data-theme]` | `--radius-xs`, `--radius(-lg/-xl)`, `--radius-full`, `--shadow-card/pop/input/seg/composer`, `--shadow-focus(-sm)` (focus rings) |
 | Overlay | `:root` | `--scrim` |
 | Motion | `:root` | `--ease`, `--dur` |
 | Layout | `:root` | `--bp-*`, `--container-*`, `--z-*`, `--control-sm/md/lg` (button / input / select height), `--modal-sm/md/lg` (dialog width), `--dot-sm/md/lg` (status dot size) |
 | Icon | `:root` | `--icon-sm/md/lg/xl` |
+| Window controls | `:root` | `--mac-controls-w` 52px (traffic lights), `--win-controls-w` 138px (caption buttons); used with `data-platform` |
 | Big rail | `:root` | `--rail-lg-w` 72px, `--rail-lg-item` 52px, `--rail-lg-icon` 32px (fixed px, so the macOS window buttons stay centred at any font size) |
 | Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
 
@@ -39,12 +40,13 @@ Buttons, inputs, selects and textareas all use 14px text (15px for `.btn-lg`). `
 
 Every size token (text, line heights, spacing, control heights, icons, modal and container widths) is in rem, so the root font size scales the whole UI together. 1px borders, focus rings and shadows stay in px so they stay crisp.
 
-| Level | Root size | Controls / body text |
-|-------|-----------|----------------------|
-| `sm` | 15px | about 13 / 14px |
-| `md` (default) | 16px | 14 / 15px |
-| `lg` | 18px | about 16 / 17px |
-| `xl` | 20px | about 18 / 19px |
+Three levels. Apps usually label them 小 / 默认 / 大 and start on `lg`; the docs page does the same. With no attribute the root follows the browser (normally 16px, same as `md`).
+
+| Level | Root size | Controls / body text | Icons xs / sm / md / lg / xl |
+|-------|-----------|----------------------|------------------------------|
+| `md` | 16px | 14 / 15px | 12 / 14 / 16 / 20 / 22 |
+| `lg` | 18px | about 16 / 17px | 14 / 16 / 18 / 22 / 24 |
+| `xl` | 20px | about 18 / 19px | 15 / 18 / 20 / 24 / 28 |
 
 Set `<html data-font-scale="lg">`, or call `setFontScale("lg")` from `nimbus-ds`. `setFontScale(1.1)` takes any multiplier from 0.75 to 1.5; `setFontScale(null)` returns to the browser default (16px unless the user changed it). Like `setTheme`, it does not persist: store the user's choice in the app's settings and apply it at startup, before the first render, to avoid a jump.
 
@@ -53,7 +55,8 @@ Rules for app code that sits on Nimbus:
 - Write sizes as tokens or rem, never px, or they will not follow the setting. 1px lines are the exception.
 - Sizes passed to JS as numbers are screen px. Convert design px with `remToPx(44)` (or multiply by `getFontScale()`), for example a fixed `VirtualList` `itemHeight`.
 - Use this instead of page zoom when only the UI should grow. Page zoom (CEF `SetZoomLevel`, Electron `setZoomFactor`) also enlarges images and screenshots.
-- Retina and standard screens need no separate values: CSS px are logical pixels. Standard (1×) screens show small text and thin lines less sharply, so avoid sub-pixel borders such as 0.5px.
+- Retina and standard screens need no separate values: CSS px are logical pixels. Standard (1×) and 1.25× Windows screens show fractional sizes less sharply, so icon sizes snap to whole px at every level (see the table) and borders stay 1px; avoid sub-pixel values such as 0.5px.
+- Windows: Microsoft YaHei looks larger and heavier than PingFang at the same size, which is one reason the smallest level is 16px. Set the platform with `setPlatform()` so the shell makes room for the window controls and uses thin scrollbars (see App shell in components.md).
 
 The font stack lists Latin faces first, then Chinese faces for each platform: PingFang SC and Hiragino Sans GB (Apple), Microsoft YaHei (Windows), Noto Sans SC (Linux and Android).
 
