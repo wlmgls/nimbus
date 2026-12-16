@@ -317,6 +317,23 @@ export interface ClusterProps extends StackProps {
   wrap?: boolean;
 }
 export const Cluster: React.FC<ClusterProps>;
+export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Icon column on the far left; use AppRailItem. */
+  rail?: React.ReactNode;
+  /** List column between the rail and the main card. */
+  sidebar?: React.ReactNode;
+  /** Title bar at the top of the main card. */
+  header?: React.ReactNode;
+}
+export const AppShell: React.FC<AppShellProps>;
+export interface AppRailItemProps extends React.HTMLAttributes<HTMLElement> {
+  active?: boolean;
+  label: string;
+  as?: React.ElementType;
+  href?: string;
+}
+export const AppRailItem: React.FC<AppRailItemProps>;
+export const AppRailSpacer: React.FC;
 
 export type TextVariant = "display" | "page" | "heading" | "title-lg" | "title" | "body" | "label" | "ui" | "caption";
 export type TextTone = "default" | "muted" | "strong" | "subtle" | "attention" | "success" | "danger";

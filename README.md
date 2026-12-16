@@ -105,7 +105,7 @@ npm run storybook        # 本地 6006 端口打开交互文档
 npm run build-storybook  # 构建静态站
 ```
 
-打开后左侧是各组件的 stories,右侧 Controls 面板可实时改 props(playground),顶部工具栏可在 **4 套主题**和 **4 档字号**间切换预览。stories 覆盖 Foundations(色板/图表色/字号)、Inputs、Data、Overlays。
+打开后左侧是各组件的 stories,右侧 Controls 面板可实时改 props(playground),顶部工具栏可在 **6 套主题**和 **4 档字号**间切换预览。stories 覆盖 Foundations(色板/图表色/字号)、Inputs、Data、Overlays。
 
 ---
 
