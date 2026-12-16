@@ -89,11 +89,35 @@ const PATHS = {
   "sparkles": "M7 3.5c.4 2.9 1.6 4.1 4.5 4.5-2.9.4-4.1 1.6-4.5 4.5-.4-2.9-1.6-4.1-4.5-4.5 2.9-.4 4.1-1.6 4.5-4.5z M12.5 1.75v3 M11 3.25h3",
   "layers": "M8 2L14 5 8 8 2 5z M2 8l6 3 6-3 M2 11l6 3 6-3",
   "hash": "M3 6h10.5 M2.5 10H13 M6.5 2.5l-1 11 M10.5 2.5l-1 11",
+  "monitor": "M2.75 2.5h10.5a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-10.5a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1z M8 10.5v3 M5.5 13.5h5",
+  "laptop": "M4 3h8a1 1 0 0 1 1 1v5.5a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-5.5a1 1 0 0 1 1 -1z M1.5 12.75h13",
+  "smartphone": "M5.75 1.5h4.5a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1 -1.5 1.5h-4.5a1.5 1.5 0 0 1 -1.5 -1.5v-10a1.5 1.5 0 0 1 1.5 -1.5z M7.25 12.25h1.5",
+  "tablet": "M4.5 1.75h7a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1 -1.5 1.5h-7a1.5 1.5 0 0 1 -1.5 -1.5v-9.5a1.5 1.5 0 0 1 1.5 -1.5z M8 12h.01",
+  "keyboard": "M2.5 4h11a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-11a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1z M4 6.75h.01 M6.67 6.75h.01 M9.33 6.75h.01 M12 6.75h.01 M5.5 9.5h5",
+  "mouse": "M8 1.75h0a3.75 3.75 0 0 1 3.75 3.75v5a3.75 3.75 0 0 1 -3.75 3.75h-0a3.75 3.75 0 0 1 -3.75 -3.75v-5a3.75 3.75 0 0 1 3.75 -3.75z M8 4.25v2",
+  "printer": "M4.5 6V2.5h7V6 M4.5 11.5H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1h-1.5 M4.5 9.5h7v4h-7z",
+  "hard-drive": "M1.75 9l2-5h8.5l2 5 M1.75 9h12.5v2.5a1 1 0 0 1-1 1H2.75a1 1 0 0 1-1-1z M4.5 10.75h.01 M7 10.75h.01",
+  "memory": "M2.75 4h10.5a1 1 0 0 1 1 1v4.5a1 1 0 0 1 -1 1h-10.5a1 1 0 0 1 -1 -1v-4.5a1 1 0 0 1 1 -1z M4.75 6.5v1.5 M8 6.5v1.5 M11.25 6.5v1.5 M4 10.5v2 M6.67 10.5v2 M9.33 10.5v2 M12 10.5v2",
+  "usb": "M5.5 7V3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5V7 M4.5 7h7v3.5a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z M8 12.5v2 M7 4.75h.01 M9 4.75h.01",
+  "headphones": "M2.5 11V8.5a5.5 5.5 0 0 1 11 0V11 M2.5 9.5H4a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-.5a1 1 0 0 1-1-1z M13.5 9.5H12a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.5a1 1 0 0 0 1-1z",
+  "mic": "M8 1.75h0a2.25 2.25 0 0 1 2.25 2.25v3a2.25 2.25 0 0 1 -2.25 2.25h-0a2.25 2.25 0 0 1 -2.25 -2.25v-3a2.25 2.25 0 0 1 2.25 -2.25z M3.5 7.5a4.5 4.5 0 0 0 9 0 M8 12v2.25",
+  "battery": "M2.75 4.5h9a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-9a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1z M14.5 7v2 M4.5 7.25v1.5 M7 7.25v1.5",
+  "power": "M8 1.75v5.5 M11.75 4.25a5.25 5.25 0 1 1-7.5 0",
+  "wifi": "M1.75 6a9 9 0 0 1 12.5 0 M3.9 8.6a6 6 0 0 1 8.2 0 M6 11.2a3 3 0 0 1 4 0 M8 13.5h.01",
+  "wifi-off": "M1.75 6a9 9 0 0 1 12.5 0 M3.9 8.6a6 6 0 0 1 8.2 0 M6 11.2a3 3 0 0 1 4 0 M8 13.5h.01 M2 2l12 12",
+  "bluetooth": "M4.5 5l7 6-3.5 3V2l3.5 3-7 6",
+  "signal": "M3 13.5v-2 M6.33 13.5V9 M9.67 13.5v-7 M13 13.5V4",
+  "router": "M2.75 9h10.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1 -1 1h-10.5a1 1 0 0 1 -1 -1v-2.5a1 1 0 0 1 1 -1z M4.5 11.25h.01 M7 11.25h.01 M11 9V6.5 M9.6 4.6a2 2 0 0 1 2.8 0 M8.2 3.2a4 4 0 0 1 5.6 0",
+  "network": "M6.75 1.75h2.5a0.75 0.75 0 0 1 0.75 0.75v2a0.75 0.75 0 0 1 -0.75 0.75h-2.5a0.75 0.75 0 0 1 -0.75 -0.75v-2a0.75 0.75 0 0 1 0.75 -0.75z M2.5 10.75h2.5a0.75 0.75 0 0 1 0.75 0.75v2a0.75 0.75 0 0 1 -0.75 0.75h-2.5a0.75 0.75 0 0 1 -0.75 -0.75v-2a0.75 0.75 0 0 1 0.75 -0.75z M11 10.75h2.5a0.75 0.75 0 0 1 0.75 0.75v2a0.75 0.75 0 0 1 -0.75 0.75h-2.5a0.75 0.75 0 0 1 -0.75 -0.75v-2a0.75 0.75 0 0 1 0.75 -0.75z M8 5.25V8 M3.75 10.75V8h8.5v2.75",
+  "browser": "M3.25 2.5h9.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1 -1.5 1.5h-9.5a1.5 1.5 0 0 1 -1.5 -1.5v-8a1.5 1.5 0 0 1 1.5 -1.5z M1.75 6h12.5 M4 4.25h.01 M6 4.25h.01",
+  "activity": "M1.5 8h2.5l2-5 4 10 2-5h2.5",
+  "qr-code": "M2.5 2h3.5a0.5 0.5 0 0 1 0.5 0.5v3.5a0.5 0.5 0 0 1 -0.5 0.5h-3.5a0.5 0.5 0 0 1 -0.5 -0.5v-3.5a0.5 0.5 0 0 1 0.5 -0.5z M10 2h3.5a0.5 0.5 0 0 1 0.5 0.5v3.5a0.5 0.5 0 0 1 -0.5 0.5h-3.5a0.5 0.5 0 0 1 -0.5 -0.5v-3.5a0.5 0.5 0 0 1 0.5 -0.5z M2.5 9.5h3.5a0.5 0.5 0 0 1 0.5 0.5v3.5a0.5 0.5 0 0 1 -0.5 0.5h-3.5a0.5 0.5 0 0 1 -0.5 -0.5v-3.5a0.5 0.5 0 0 1 0.5 -0.5z M9.5 9.5h2 M13.5 9.5h.5 M9.5 12v2 M12 12h2v2",
+  "gauge": "M2.5 12a5.5 5.5 0 1 1 11 0 M8 11l2.75-3.25",
 };
 
 /**
  * Icon
- * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"|"terminal"|"plug"|"canvas"|"flow"|"code"|"git-branch"|"git-commit"|"git-merge"|"git-pull-request"|"diff"|"bug"|"database"|"server"|"cloud"|"package"|"cpu"|"play"|"pause"|"stop"|"upload"|"filter"|"lock"|"key"|"shield"|"bell"|"sparkles"|"layers"|"hash"} name
+ * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"|"terminal"|"plug"|"canvas"|"flow"|"code"|"git-branch"|"git-commit"|"git-merge"|"git-pull-request"|"diff"|"bug"|"database"|"server"|"cloud"|"package"|"cpu"|"play"|"pause"|"stop"|"upload"|"filter"|"lock"|"key"|"shield"|"bell"|"sparkles"|"layers"|"hash"|"monitor"|"laptop"|"smartphone"|"tablet"|"keyboard"|"mouse"|"printer"|"hard-drive"|"memory"|"usb"|"headphones"|"mic"|"battery"|"power"|"wifi"|"wifi-off"|"bluetooth"|"signal"|"router"|"network"|"browser"|"activity"|"qr-code"|"gauge"} name
  * @param {number|string} size  overrides the token size
  * @param {"default"|"muted"|"primary"|"attention"|"success"|"danger"} tone
  * @param {boolean} spin  rotate continuously (.icon-spin), e.g. name="loader" for a running state
