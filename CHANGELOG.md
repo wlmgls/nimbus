@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **Four font levels**: `sm` 14px is back, so the levels are `sm` 14 / `md` 16 / `lg` 18 / `xl` 20px (小 / 中 / 大 / 特大). Icons at `sm` snap to whole px (10/12/14/18/20). The docs page and Storybook start on `md` (中), and that is the suggested app default (was `lg`).
 - **Windows support**: `setPlatform()` / `getPlatform()` / `detectPlatform()` set `data-platform` (`mac` | `win` | `linux`) on `<html>`. On `win` the App shell runs flush to the top and right window edges and keeps `--win-controls-w` (138px) free in the main title bar for the caption buttons; on `mac` the rail starts below the title bar for the traffic lights; `win` and `linux` get thin scrollbars in the theme's colours. New tokens `--win-controls-w`, `--mac-controls-w`.
 - **Whole-pixel icon sizes**: at `lg` and `xl` the `--icon-*` tokens snap to whole px (lg 14/16/18/22/24, xl 15/18/20/24/28), so icons stay sharp on 1× and 1.25× screens.
 
@@ -55,9 +56,10 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Removed
 
-- **Font scale `sm` (15px)**: three levels remain, `md` 16px, `lg` 18px, `xl` 20px. Apps label them 小 / 默认 / 大 and start on `lg`; the docs page now does the same.
+- **Font scale `sm` 15px**: replaced by `sm` 14px (see Added).
 
 ### Changed
+- **Big rail labels are lighter**: labeled items use a 26px icon (new token `--rail-lg-label-icon`) in a 72 × 56 button (`--rail-lg-item-h`, was 60px with the 32px icon). The unlabeled big rail keeps its 32px icon.
 - **App shell default is now one panel**: the sidebar and the main area share one white panel with an outer edge, a soft shadow and a hairline between them; both title bars line up on one rule. The previous look (sidebar on the page background, only the main area is a card) stays as `AppShell layout="split"` / `.app-shell-split`.
 - App shell: the main card edge uses `--border-strong` instead of `--divider`, so it shows against the page (light theme `#d9d9e6`, about 1.3:1, was 1.1:1).
 - Step marks (`.step.is-done`, `.step.is-error`) draw their check in `--on-status-done` / `--on-status-error` instead of `--bg-elev`.

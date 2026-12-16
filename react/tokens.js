@@ -34,10 +34,10 @@ export const toggleTheme = () => {
 
 // ---- Font scale ----
 // All size tokens are rem, so the root font size scales text, controls and spacing together.
-export const FONT_SCALES = { md: 16, lg: 18, xl: 20 };
+export const FONT_SCALES = { sm: 14, md: 16, lg: 18, xl: 20 };
 
 /**
- * Set the UI size. A level ("md" | "lg" | "xl") sets data-font-scale on <html>;
+ * Set the UI size. A level ("sm" | "md" | "lg" | "xl") sets data-font-scale on <html>;
  * a number is a multiplier of the 16px base (clamped to 0.75–1.5) set as an inline root font size.
  * Pass null to go back to the browser default. Like setTheme, it does not persist: store the choice yourself.
  */

@@ -29,6 +29,7 @@ export const globalTypes = {
       icon: "zoom",
       dynamicTitle: true,
       items: [
+        { value: "sm", title: "Small (14px)" },
         { value: "md", title: "Default (16px)" },
         { value: "lg", title: "Large (18px)" },
         { value: "xl", title: "Extra large (20px)" },
