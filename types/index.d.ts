@@ -246,7 +246,12 @@ export type IconName =
   | "monitor" | "laptop" | "smartphone" | "tablet" | "keyboard" | "mouse"
   | "printer" | "hard-drive" | "memory" | "usb" | "headphones" | "mic"
   | "battery" | "power" | "wifi" | "wifi-off" | "bluetooth" | "signal"
-  | "router" | "network" | "browser" | "activity" | "qr-code" | "gauge";
+  | "router" | "network" | "browser" | "activity" | "qr-code" | "gauge"
+  | "sort" | "sort-asc" | "sort-desc" | "arrow-up" | "arrow-down" | "forward"
+  | "reply" | "share" | "toggle-on" | "toggle-off" | "minus" | "undo"
+  | "redo" | "refresh" | "save" | "eye-off" | "dots-vertical" | "grip"
+  | "pin" | "bookmark" | "tag" | "archive" | "log-in" | "log-out"
+  | "zoom-in" | "zoom-out" | "list" | "grid" | "clipboard" | "move";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

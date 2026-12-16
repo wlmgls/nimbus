@@ -113,11 +113,41 @@ const PATHS = {
   "activity": "M1.5 8h2.5l2-5 4 10 2-5h2.5",
   "qr-code": "M2.5 2h3.5a0.5 0.5 0 0 1 0.5 0.5v3.5a0.5 0.5 0 0 1 -0.5 0.5h-3.5a0.5 0.5 0 0 1 -0.5 -0.5v-3.5a0.5 0.5 0 0 1 0.5 -0.5z M10 2h3.5a0.5 0.5 0 0 1 0.5 0.5v3.5a0.5 0.5 0 0 1 -0.5 0.5h-3.5a0.5 0.5 0 0 1 -0.5 -0.5v-3.5a0.5 0.5 0 0 1 0.5 -0.5z M2.5 9.5h3.5a0.5 0.5 0 0 1 0.5 0.5v3.5a0.5 0.5 0 0 1 -0.5 0.5h-3.5a0.5 0.5 0 0 1 -0.5 -0.5v-3.5a0.5 0.5 0 0 1 0.5 -0.5z M9.5 9.5h2 M13.5 9.5h.5 M9.5 12v2 M12 12h2v2",
   "gauge": "M2.5 12a5.5 5.5 0 1 1 11 0 M8 11l2.75-3.25",
+  "sort": "M5 2.5v11 M2.5 11l2.5 2.5L7.5 11 M11 13.5v-11 M8.5 5L11 2.5 13.5 5",
+  "sort-asc": "M4.5 13V3 M2 5.5L4.5 3 7 5.5 M9.5 4.5h1.5 M9.5 8h3 M9.5 11.5h4.5",
+  "sort-desc": "M4.5 3v10 M2 10.5L4.5 13 7 10.5 M9.5 4.5H14 M9.5 8h3 M9.5 11.5H11",
+  "arrow-up": "M8 13V3 M4.5 6.5L8 3l3.5 3.5",
+  "arrow-down": "M8 3v10 M4.5 9.5L8 13l3.5-3.5",
+  "forward": "M9.5 3l4 4-4 4 M13.5 7H7a4.5 4.5 0 0 0-4.5 4.5V13",
+  "reply": "M6.5 3l-4 4 4 4 M2.5 7H9a4.5 4.5 0 0 1 4.5 4.5V13",
+  "share": "M12 3.5m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M4 8m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M12 12.5m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M5.3 7.25L10.7 4.25 M5.3 8.75l5.4 3",
+  "toggle-on": "M5.5 4h5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-5a4 4 0 0 1 -4 -4v-0a4 4 0 0 1 4 -4z M10.5 8m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+  "toggle-off": "M5.5 4h5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-5a4 4 0 0 1 -4 -4v-0a4 4 0 0 1 4 -4z M5.5 8m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+  "minus": "M3 8h10",
+  "undo": "M5.5 3.5l-3 3 3 3 M2.5 6.5h7a3.5 3.5 0 0 1 0 7H8",
+  "redo": "M10.5 3.5l3 3-3 3 M13.5 6.5h-7a3.5 3.5 0 0 0 0 7H8",
+  "refresh": "M13.25 6.25A5.5 5.5 0 0 0 3.2 5 M2.75 9.75A5.5 5.5 0 0 0 12.8 11 M13.25 2.75v3.5h-3.5 M2.75 13.25v-3.5h3.5",
+  "save": "M3.5 2.5h7.5l2.5 2.5v7.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z M5.25 2.5v3h4.5v-3 M5 13.5V9.5h6v4",
+  "eye-off": "M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z M8 8m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M2.5 2.5l11 11",
+  "dots-vertical": "M8 3.5m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0 M8 8m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0 M8 12.5m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0",
+  "grip": "M6 4m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0 M10 4m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0 M6 8m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0 M10 8m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0 M6 12m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0 M10 12m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0",
+  "pin": "M10 2l4 4 M11.75 3.75L8.75 6.75 5.25 6.25 3.75 7.75l4.5 4.5 1.5-1.5-.5-3.5 3-3 M6 10l-3.5 3.5",
+  "bookmark": "M4.5 2.5h7a.5.5 0 0 1 .5.5v10.5L8 10.75 4 13.5V3a.5.5 0 0 1 .5-.5z",
+  "tag": "M2.5 3.25v4.5l6.25 6.25 5.25-5.25L7.75 2.5h-4.5a.75.75 0 0 0-.75.75z M5.25 5.25h.01",
+  "archive": "M2.5 2.5h11a0.75 0.75 0 0 1 0.75 0.75v1.5a0.75 0.75 0 0 1 -0.75 0.75h-11a0.75 0.75 0 0 1 -0.75 -0.75v-1.5a0.75 0.75 0 0 1 0.75 -0.75z M2.75 5.5v7a1 1 0 0 0 1 1h8.5a1 1 0 0 0 1-1v-7 M6.5 8.5h3",
+  "log-in": "M9.5 2.5h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-3 M2.5 8H10 M7 5l3 3-3 3",
+  "log-out": "M6.5 2.5h-3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3 M6 8h7.5 M10.5 5l3 3-3 3",
+  "zoom-in": "M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5 M5.25 7h3.5 M7 5.25v3.5",
+  "zoom-out": "M7 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M10 10l3.5 3.5 M5.25 7h3.5",
+  "list": "M5.5 4h8 M5.5 8h8 M5.5 12h8 M2.5 4h.01 M2.5 8h.01 M2.5 12h.01",
+  "grid": "M3.25 2.5h3a0.75 0.75 0 0 1 0.75 0.75v3a0.75 0.75 0 0 1 -0.75 0.75h-3a0.75 0.75 0 0 1 -0.75 -0.75v-3a0.75 0.75 0 0 1 0.75 -0.75z M9.75 2.5h3a0.75 0.75 0 0 1 0.75 0.75v3a0.75 0.75 0 0 1 -0.75 0.75h-3a0.75 0.75 0 0 1 -0.75 -0.75v-3a0.75 0.75 0 0 1 0.75 -0.75z M3.25 9h3a0.75 0.75 0 0 1 0.75 0.75v3a0.75 0.75 0 0 1 -0.75 0.75h-3a0.75 0.75 0 0 1 -0.75 -0.75v-3a0.75 0.75 0 0 1 0.75 -0.75z M9.75 9h3a0.75 0.75 0 0 1 0.75 0.75v3a0.75 0.75 0 0 1 -0.75 0.75h-3a0.75 0.75 0 0 1 -0.75 -0.75v-3a0.75 0.75 0 0 1 0.75 -0.75z",
+  "clipboard": "M5.5 3H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-1.5 M6 1.75h4a0.5 0.5 0 0 1 0.5 0.5v1.5a0.5 0.5 0 0 1 -0.5 0.5h-4a0.5 0.5 0 0 1 -0.5 -0.5v-1.5a0.5 0.5 0 0 1 0.5 -0.5z",
+  "move": "M8 1.75v12.5 M1.75 8h12.5 M6 3.75l2-2 2 2 M6 12.25l2 2 2-2 M3.75 6l-2 2 2 2 M12.25 6l2 2-2 2",
 };
 
 /**
  * Icon
- * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"|"terminal"|"plug"|"canvas"|"flow"|"code"|"git-branch"|"git-commit"|"git-merge"|"git-pull-request"|"diff"|"bug"|"database"|"server"|"cloud"|"package"|"cpu"|"play"|"pause"|"stop"|"upload"|"filter"|"lock"|"key"|"shield"|"bell"|"sparkles"|"layers"|"hash"|"monitor"|"laptop"|"smartphone"|"tablet"|"keyboard"|"mouse"|"printer"|"hard-drive"|"memory"|"usb"|"headphones"|"mic"|"battery"|"power"|"wifi"|"wifi-off"|"bluetooth"|"signal"|"router"|"network"|"browser"|"activity"|"qr-code"|"gauge"} name
+ * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"|"terminal"|"plug"|"canvas"|"flow"|"code"|"git-branch"|"git-commit"|"git-merge"|"git-pull-request"|"diff"|"bug"|"database"|"server"|"cloud"|"package"|"cpu"|"play"|"pause"|"stop"|"upload"|"filter"|"lock"|"key"|"shield"|"bell"|"sparkles"|"layers"|"hash"|"monitor"|"laptop"|"smartphone"|"tablet"|"keyboard"|"mouse"|"printer"|"hard-drive"|"memory"|"usb"|"headphones"|"mic"|"battery"|"power"|"wifi"|"wifi-off"|"bluetooth"|"signal"|"router"|"network"|"browser"|"activity"|"qr-code"|"gauge"|"sort"|"sort-asc"|"sort-desc"|"arrow-up"|"arrow-down"|"forward"|"reply"|"share"|"toggle-on"|"toggle-off"|"minus"|"undo"|"redo"|"refresh"|"save"|"eye-off"|"dots-vertical"|"grip"|"pin"|"bookmark"|"tag"|"archive"|"log-in"|"log-out"|"zoom-in"|"zoom-out"|"list"|"grid"|"clipboard"|"move"} name
  * @param {number|string} size  overrides the token size
  * @param {"default"|"muted"|"primary"|"attention"|"success"|"danger"} tone
  * @param {boolean} spin  rotate continuously (.icon-spin), e.g. name="loader" for a running state

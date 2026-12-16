@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **30 action icons**: `sort`, `sort-asc`, `sort-desc`, `arrow-up`, `arrow-down`, `forward`, `reply`, `share`, `toggle-on`, `toggle-off`, `minus`, `undo`, `redo`, `refresh`, `save`, `eye-off`, `dots-vertical`, `grip`, `pin`, `bookmark`, `tag`, `archive`, `log-in`, `log-out`, `zoom-in`, `zoom-out`, `list`, `grid`, `clipboard`, `move`. Same 16px line style as the rest.
 - **24 hardware, network and device icons**: `monitor`, `laptop`, `smartphone`, `tablet`, `keyboard`, `mouse`, `printer`, `hard-drive`, `memory`, `usb`, `headphones`, `mic`, `battery`, `power`, `wifi`, `wifi-off`, `bluetooth`, `signal`, `router`, `network`, `browser`, `activity`, `qr-code`, `gauge`. Same 16px line style as the rest.
 - **24 developer icons**: `code`, `git-branch`, `git-commit`, `git-merge`, `git-pull-request`, `diff`, `bug`, `database`, `server`, `cloud`, `package`, `cpu`, `play`, `pause`, `stop`, `upload`, `filter`, `lock`, `key`, `shield`, `bell`, `sparkles`, `layers`, `hash`. Same 16px line style as the rest.
 - **4 icons**: `terminal` (tool calls, commands), `plug` (background subtasks, plug-ins), `canvas` (node-graph canvas), `flow` (vertical flow).
