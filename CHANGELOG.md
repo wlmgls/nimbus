@@ -40,6 +40,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- **App shell default is now one panel**: the sidebar and the main area share one white panel with an outer edge, a soft shadow and a hairline between them; both title bars line up on one rule. The previous look (sidebar on the page background, only the main area is a card) stays as `AppShell layout="split"` / `.app-shell-split`.
 - App shell: the main card edge uses `--border-strong` instead of `--divider`, so it shows against the page (light theme `#d9d9e6`, about 1.3:1, was 1.1:1).
 - Step marks (`.step.is-done`, `.step.is-error`) draw their check in `--on-status-done` / `--on-status-error` instead of `--bg-elev`.
 - Mint `--status-unread` moves from `#3d6df2` to `#3866ea` so white count text passes 4.5:1.

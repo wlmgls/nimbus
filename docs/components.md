@@ -179,8 +179,8 @@ classes `.count-badge .count-badge-{running|attention|error|paused|done}` (no mo
 - `gap` maps to `--sp-*` tokens via `.gap-*` modifier classes (or override via `style="--gap: var(--sp-2)"`). `Cluster` defaults `wrap` to `true`; pass `wrap={false}` for `.cluster-nowrap`. `as` defaults to `"div"`.
 
 ### App shell (`AppShell` / `AppRailItem` / `AppRailSpacer`)
-`<AppShell rail sidebar header className>` · `<AppRailItem active label as>` · `<AppRailSpacer>` · classes `.app-shell .app-rail .app-rail-item(.is-active) .app-rail-spacer .app-sidebar .app-main .app-head .app-body`
-- **Look**: the icon rail and the sidebar sit straight on `--bg`; the main area is one card (`--bg-elev`, 1px `--border-strong` edge, `--radius-xl`, `--shadow-panel`). There is no grey frame around the window.
+`<AppShell rail sidebar header layout className>` · `<AppRailItem active label as>` · `<AppRailSpacer>` · classes `.app-shell .app-rail .app-rail-item(.is-active) .app-rail-spacer .app-sidebar .app-main .app-head .app-body`
+- **Look**: the icon rail sits on `--bg`; the sidebar and the main area share one white panel (`--bg-elev`, 1px `--border-strong` outer edge, `--radius-xl`, `--shadow-panel`) with a `--divider` hairline between them, and both title bars share one bottom rule. `layout="split"` (`.app-shell-split`) is the older look: sidebar on `--bg`, only the main area is a card.
 - **V**: `rail` (icon column, 56px), `sidebar` (280px, scrolls), `header` (title bar of the main card, 56px, divider under it), children go in `.app-body` (scrolls). Active rail item: `--primary-soft` fill with a `--primary` icon. Selected rows in the sidebar use `--bg-selected` with no outline.
 - **A11y**: rail is a `<nav>`, sidebar an `<aside>`, main a `<main>`; `AppRailItem` needs `label` (becomes `aria-label` and `title`), active item has `aria-current="page"`.
 
