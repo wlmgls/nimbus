@@ -180,7 +180,7 @@ classes `.count-badge .count-badge-{running|attention|error|paused|done}` (no mo
 
 ### App shell (`AppShell` / `AppRailItem` / `AppRailSpacer`)
 `<AppShell rail sidebar header className>` · `<AppRailItem active label as>` · `<AppRailSpacer>` · classes `.app-shell .app-rail .app-rail-item(.is-active) .app-rail-spacer .app-sidebar .app-main .app-head .app-body`
-- **Look**: the icon rail and the sidebar sit straight on `--bg`; the main area is one card (`--bg-elev`, 1px `--divider` edge, `--radius-xl`, `--shadow-panel`). There is no grey frame around the window.
+- **Look**: the icon rail and the sidebar sit straight on `--bg`; the main area is one card (`--bg-elev`, 1px `--border-strong` edge, `--radius-xl`, `--shadow-panel`). There is no grey frame around the window.
 - **V**: `rail` (icon column, 56px), `sidebar` (280px, scrolls), `header` (title bar of the main card, 56px, divider under it), children go in `.app-body` (scrolls). Active rail item: `--primary-soft` fill with a `--primary` icon. Selected rows in the sidebar use `--bg-selected` with no outline.
 - **A11y**: rail is a `<nav>`, sidebar an `<aside>`, main a `<main>`; `AppRailItem` needs `label` (becomes `aria-label` and `title`), active item has `aria-current="page"`.
 
