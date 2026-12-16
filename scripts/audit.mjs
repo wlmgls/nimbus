@@ -132,6 +132,9 @@ const PAIRS = [
   ...["success", "warning", "danger", "info"].flatMap((k) => [[`--${k}-text`, `--${k}-soft`, T], [`--${k}-text`, "--bg-elev", T]]),
   ["--bg-elev", "--text-strong", T], // toast / tooltip
   ["--primary", "--bg-elev", UI], // focus border, switch-on, checked borders
+  ["--muted", "--table-head-bg", T], ["--text-strong", "--table-head-bg", T], // table header
+  ["--primary", "--primary-soft", UI], // app rail active icon
+  ["--text-strong", "--bg-selected", T], ["--text", "--bg-selected", T], // selected row in the sidebar
 ];
 // Known gaps that wait on a design decision. They print as warnings instead of failing the run;
 // remove an entry once the decision lands, so a regression there fails again.

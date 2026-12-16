@@ -470,6 +470,38 @@
     </section>
 
     <section>
+      <h2>应用外框 App shell</h2>
+      <p class="sub">图标栏和侧栏直接放在页面底色上，只有主区域是一张白卡片：细线边、很淡的阴影、圆角 16px。表头带一层极淡的底色。</p>
+      <div class="demo" style="padding:0;overflow:hidden">
+        <div class="app-shell" style="height:26rem">
+          <nav class="app-rail" aria-label="示例应用导航">
+            <a class="app-rail-item" href="#" aria-label="首页" title="首页"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-11z"/></svg></a>
+            <a class="app-rail-item is-active" href="#" aria-label="对话" title="对话" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h11v7.5H6l-3.5 2.5z"/></svg></a>
+            <a class="app-rail-item" href="#" aria-label="历史" title="历史"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></a>
+            <a class="app-rail-item" href="#" aria-label="应用" title="应用"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg></a>
+            <div class="app-rail-spacer" aria-hidden="true"></div>
+            <span class="avatar avatar-sm" aria-hidden="true">m</span>
+          </nav>
+          <aside class="app-sidebar">
+            <div class="app-head">对话</div>
+            <nav class="sidenav" aria-label="最近对话">
+              <div class="sidenav-section">最近对话</div>
+              <a class="nav-item is-active" href="#" aria-current="page"><span class="nav-label">调研认知边界公司</span><span class="nav-count">2 小时</span></a>
+              <a class="nav-item" href="#"><span class="nav-label">5 步待办清单</span><span class="nav-count">2 小时</span></a>
+              <a class="nav-item" href="#"><span class="nav-label">近 6 个月销量卡片</span><span class="nav-count">14 小时</span></a>
+            </nav>
+          </aside>
+          <main class="app-main">
+            <header class="app-head">调研认知边界公司</header>
+            <div class="app-body" style="padding:var(--sp-5) var(--sp-6)">
+              <div class="table-wrap"><table class="data"><thead><tr><th>名称</th><th>ID</th><th class="cell-right">大小</th></tr></thead><tbody><tr><td>女鞋主图v2-1</td><td>…e2d63558</td><td class="cell-right">268.8 KB</td></tr><tr><td>女鞋主图v2-2</td><td>…092ea3df</td><td class="cell-right">440.1 KB</td></tr><tr><td>女鞋主图v2-3</td><td>…4e0bb790</td><td class="cell-right">373.8 KB</td></tr></tbody></table></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>更多组件 More components</h2>
       <p class="sub">class 驱动组件的现场演示。DatePicker / Combobox / RichEditor 等强 React 逻辑组件请在 Storybook 体验(<code>npm run storybook</code>)。下方静态展开的菜单只展示样式，右键菜单等交互请在 Storybook 里看。</p>
       <div class="demo">

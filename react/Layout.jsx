@@ -35,3 +35,44 @@ export function Cluster({ gap, align, justify, wrap = true, as: Tag = "div", cla
   ].filter(Boolean).join(" ");
   return <Tag className={cls} {...props}>{children}</Tag>;
 }
+
+const cx = (...c) => c.filter(Boolean).join(" ");
+
+/**
+ * AppShell — window layout: icon rail and sidebar on the page background, main content in one card.
+ * @param {React.ReactNode} rail     icon column on the far left (use AppRailItem)
+ * @param {React.ReactNode} sidebar  list column between the rail and the main card
+ * @param {React.ReactNode} header   optional title bar at the top of the main card
+ */
+export function AppShell({ rail, sidebar, header, className = "", children, ...props }) {
+  return (
+    <div className={cx("app-shell", className)} {...props}>
+      {rail != null && <nav className="app-rail">{rail}</nav>}
+      {sidebar != null && <aside className="app-sidebar">{sidebar}</aside>}
+      <main className="app-main">
+        {header != null && <header className="app-head">{header}</header>}
+        <div className="app-body">{children}</div>
+      </main>
+    </div>
+  );
+}
+
+/**
+ * AppRailItem — square icon button for the AppShell rail.
+ * @param {boolean} active  current section (primary-soft fill, primary icon)
+ * @param {string} label    accessible name and tooltip
+ */
+export function AppRailItem({ active = false, label, as: Tag = "button", className = "", children, ...props }) {
+  const extra = Tag === "button" ? { type: "button" } : {};
+  return (
+    <Tag className={cx("app-rail-item", active && "is-active", className)} aria-label={label} title={label}
+      aria-current={active ? "page" : undefined} {...extra} {...props}>
+      {children}
+    </Tag>
+  );
+}
+
+/** AppRailSpacer — pushes the rail items after it to the bottom (e.g. settings, avatar). */
+export function AppRailSpacer() {
+  return <div className="app-rail-spacer" aria-hidden="true" />;
+}

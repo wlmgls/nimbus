@@ -83,6 +83,7 @@
   --success-text: #0e7a3a; --warning-text: #8a5a00; --danger-text: #c01030; --info-text: #1257a8;
   --radius-xs: 4px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
   --shadow-card: 0 1px 2px rgba(50, 45, 90, .06);
+  --shadow-panel: 0 1px 2px rgba(50, 45, 90, .04), 0 4px 16px rgba(50, 45, 90, .04);   /* app shell main card */
   --shadow-pop: 0 15px 35px rgba(50, 45, 90, .14), 0 5px 15px rgba(0, 0, 0, .06);
   --shadow-input: 0 2px 10px rgba(50, 45, 90, .08);
   --shadow-seg: 0 2px 5px rgba(50, 45, 90, .08), 0 1px 1px rgba(0, 0, 0, .04); --shadow-composer: 0 2px 10px rgba(50, 45, 90, .08);
@@ -91,6 +92,7 @@
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
   --status-error: #d93b3b; --status-paused: #8a88a2; --status-done: #2e9e5b;
   --divider: #ececf4; --bg-hover: #ededf6; --bg-selected: #e7e6f4; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --table-head-bg: #fafafd;   /* table header fill, a shade off --bg-elev */
   --text-prose: #3a3852; --bg-inset: #efeff6; --seg-on: #ffffff; --timeline-tick: #d9d9e6; --send-disabled: #d9d9e6;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
@@ -113,6 +115,7 @@
   --success-text: #6fd09a; --warning-text: #e6b866; --danger-text: #f59a94; --info-text: #84c0e3;
   --radius-xs: 4px; --radius: 8px; --radius-lg: 10px; --radius-xl: 12px; --radius-full: 999px;
   --shadow-card: none;
+  --shadow-panel: none;   /* app shell main card */
   --shadow-pop: 0 14px 38px rgba(0, 0, 0, .55);
   --shadow-input: 0 2px 12px rgba(0, 0, 0, .4);
   --shadow-seg: 0 1px 2px rgba(0, 0, 0, .4); --shadow-composer: 0 8px 28px rgba(0, 0, 0, .45);
@@ -121,6 +124,7 @@
   --status-running: var(--primary); --status-unread: #2cc4ae; --status-attention: #d9a03a; --status-attention-halo: #3a2f1c;
   --status-error: #f07068; --status-paused: #85857e; --status-done: #3fb871;
   --divider: #2a2a28; --bg-hover: #262624; --bg-selected: #2a2a28; --status-done-halo: #1f3a2a; --status-error-halo: #3d2020;
+  --table-head-bg: #222221;   /* table header fill, a shade off --bg-elev */
   --text-prose: #d6d6d1; --bg-inset: #2a2a28; --seg-on: #3a3a38; --timeline-tick: #3a3a38; --send-disabled: #3a3a38;
   /* 深色主题的图表分类色与图元墨色(设计稿 05 / 11) */
   --chart-1: #3987e5; --chart-2: #d95926; --chart-3: #199e70; --chart-4: #c98500;
@@ -145,6 +149,7 @@
   --success-text: #1d7550; --warning-text: #8a560f; --danger-text: #a8243a; --info-text: #3a54b8;
   --radius-xs: 6px; --radius: 10px; --radius-lg: 14px; --radius-xl: 20px; --radius-full: 999px;
   --shadow-card: 0 1px 2px rgba(200, 60, 120, .07);
+  --shadow-panel: 0 1px 2px rgba(200, 60, 120, .04), 0 4px 16px rgba(200, 60, 120, .04);   /* app shell main card */
   --shadow-pop: 0 15px 35px rgba(200, 60, 120, .20), 0 5px 15px rgba(0, 0, 0, .08);
   --shadow-input: 0 2px 10px rgba(200, 60, 120, .12);
   --shadow-seg: 0 1px 2px rgba(200, 60, 120, .12); --shadow-composer: 0 8px 28px rgba(200, 60, 120, .10);
@@ -153,6 +158,7 @@
   --status-running: var(--primary); --status-unread: #9b6bda; --status-attention: #e39a3b; --status-attention-halo: #fbe3cc;
   --status-error: #c42b3e; --status-paused: #9a7584; --status-done: #2e9e6b;
   --divider: #f5e4eb; --bg-hover: #fdf0f5; --bg-selected: #fce8f0; --status-done-halo: #d7eedf; --status-error-halo: #f6d3da;
+  --table-head-bg: #fff8fb;   /* table header fill, a shade off --bg-elev */
   --text-prose: #4a2a38; --bg-inset: #f6dde7; --seg-on: #ffffff; --timeline-tick: #ebc8d6; --send-disabled: #ebc8d6;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
@@ -173,6 +179,7 @@
   --success-text: #0e7a3a; --warning-text: #8a5a00; --danger-text: #c01030; --info-text: #1257a8;
   --radius-xs: 4px; --radius: 8px; --radius-lg: 10px; --radius-xl: 12px; --radius-full: 999px;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, .05);
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, .03), 0 4px 16px rgba(0, 0, 0, .03);   /* app shell main card */
   --shadow-pop: 0 8px 30px rgba(0, 0, 0, .12);
   --shadow-input: 0 2px 8px rgba(0, 0, 0, .06);
   --shadow-seg: 0 1px 2px rgba(0, 0, 0, .08); --shadow-composer: 0 8px 28px rgba(26, 26, 25, .07);
@@ -181,6 +188,7 @@
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
   --status-error: #d93b3b; --status-paused: #8a8a83; --status-done: #2e9e5b;
   --divider: #ededea; --bg-hover: #f4f4f2; --bg-selected: #f0f0ee; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --table-head-bg: #fafaf9;   /* table header fill, a shade off --bg-elev */
   --text-prose: #2a2a28; --bg-inset: #e8e8e5; --seg-on: #ffffff; --timeline-tick: #d6d6d2; --send-disabled: #d6d6d2;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
@@ -201,6 +209,7 @@
   --success-text: #0e7034; --warning-text: #7f5200; --danger-text: #b3122c; --info-text: #1250a0;
   --radius-xs: 4px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
   --shadow-card: 0 1px 2px rgba(80, 60, 35, .07);
+  --shadow-panel: 0 1px 2px rgba(80, 60, 35, .04), 0 4px 16px rgba(80, 60, 35, .04);   /* app shell main card */
   --shadow-pop: 0 12px 32px rgba(80, 60, 35, .14), 0 4px 12px rgba(0, 0, 0, .05);
   --shadow-input: 0 2px 8px rgba(80, 60, 35, .07);
   --shadow-seg: 0 1px 2px rgba(80, 60, 35, .10); --shadow-composer: 0 8px 28px rgba(80, 60, 35, .08);
@@ -209,6 +218,7 @@
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
   --status-error: #d93b3b; --status-paused: #978a7e; --status-done: #2e9e5b;
   --divider: #ebe4d9; --bg-hover: #e8e0d4; --bg-selected: #e2d8c8; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --table-head-bg: #fbf7f0;   /* table header fill, a shade off --bg-elev */
   --text-prose: #3a3028; --bg-inset: #e8e0d3; --seg-on: #fffcf7; --timeline-tick: #d5cab9; --send-disabled: #d5cab9;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
@@ -229,6 +239,7 @@
   --success-text: #0e7034; --warning-text: #7f5200; --danger-text: #b3122c; --info-text: #1250a0;
   --radius-xs: 4px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
   --shadow-card: 0 1px 2px rgba(80, 60, 35, .07);
+  --shadow-panel: 0 1px 2px rgba(80, 60, 35, .04), 0 4px 16px rgba(80, 60, 35, .04);   /* app shell main card */
   --shadow-pop: 0 12px 32px rgba(80, 60, 35, .14), 0 4px 12px rgba(0, 0, 0, .05);
   --shadow-input: 0 2px 8px rgba(80, 60, 35, .07);
   --shadow-seg: 0 1px 2px rgba(80, 60, 35, .10); --shadow-composer: 0 8px 28px rgba(80, 60, 35, .08);
@@ -237,6 +248,7 @@
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
   --status-error: #d93b3b; --status-paused: #978a7e; --status-done: #2e9e5b;
   --divider: #ebe4d9; --bg-hover: #e8e0d4; --bg-selected: #e2d8c8; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --table-head-bg: #fbf7f0;   /* table header fill, a shade off --bg-elev */
   --text-prose: #3a3028; --bg-inset: #e8e0d3; --seg-on: #fffcf7; --timeline-tick: #d5cab9; --send-disabled: #d5cab9;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }

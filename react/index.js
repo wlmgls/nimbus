@@ -38,7 +38,7 @@ export { default as ChipGroup } from "./ChipGroup.jsx";
 export { default as SegmentedControl } from "./SegmentedControl.jsx";
 export { default as Divider } from "./Divider.jsx";
 export { default as DescriptionList } from "./DescriptionList.jsx";
-export { Stack, Cluster } from "./Layout.jsx";
+export { Stack, Cluster, AppShell, AppRailItem, AppRailSpacer } from "./Layout.jsx";
 export { default as Text } from "./Text.jsx";
 export { SideNav, SideNavSection, NavItem } from "./SideNav.jsx";
 export { Steps, Step } from "./Steps.jsx";
