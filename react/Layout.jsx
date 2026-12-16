@@ -1,4 +1,8 @@
+import { createContext, useContext } from "react";
 import { IconSizeContext } from "./Icon.jsx";
+
+/** True inside AppShell railLabels: rail items show their label under the icon. */
+export const RailLabelsContext = createContext(false);
 
 /**
  * Stack — vertical flex layout consuming spacing tokens.
@@ -48,13 +52,17 @@ const cx = (...c) => c.filter(Boolean).join(" ");
  * @param {React.ReactNode} sidebar  list column between the rail and the main card
  * @param {React.ReactNode} header   optional title bar at the top of the main card
  * @param {"md"|"lg"} railSize       "lg" = big rail: fixed 80px wide, 52px buttons, 32px icons (24-grid art), sized for the macOS 26 window buttons (60px)
+ * @param {boolean} railLabels      big rail only: every AppRailItem shows its label under the icon (72 × 60 buttons, 12px text)
  */
-export function AppShell({ rail, sidebar, header, layout = "panel", railSize = "md", className = "", children, ...props }) {
+export function AppShell({ rail, sidebar, header, layout = "panel", railSize = "md", railLabels = false, className = "", children, ...props }) {
+  const labels = railSize === "lg" && railLabels;
   return (
     <div className={cx("app-shell", layout === "split" && "app-shell-split", className)} {...props}>
       {rail != null && (
-        <nav className={cx("app-rail", railSize === "lg" && "app-rail-lg")}>
-          {railSize === "lg" ? <IconSizeContext.Provider value="xl">{rail}</IconSizeContext.Provider> : rail}
+        <nav className={cx("app-rail", railSize === "lg" && "app-rail-lg", labels && "app-rail-labels")}>
+          <RailLabelsContext.Provider value={labels}>
+            {railSize === "lg" ? <IconSizeContext.Provider value="xl">{rail}</IconSizeContext.Provider> : rail}
+          </RailLabelsContext.Provider>
         </nav>
       )}
       {sidebar != null && <aside className="app-sidebar">{sidebar}</aside>}
@@ -69,14 +77,27 @@ export function AppShell({ rail, sidebar, header, layout = "panel", railSize = "
 /**
  * AppRailItem — square icon button for the AppShell rail.
  * @param {boolean} active  current section (primary-soft fill, primary icon)
- * @param {string} label    accessible name and tooltip
+ * @param {string} label    accessible name and tooltip; also the text under the icon when labels are on
+ * @param {boolean} showLabel  show the label under the icon (big rail only); defaults to AppShell railLabels
+ * @param {React.ReactNode} badge  count badge on the icon's top right corner (e.g. unread count); hidden when null, false or 0
+ * @param {"unread"|"running"|"attention"|"error"|"paused"|"done"} badgeTone  badge colour, default unread
  */
-export function AppRailItem({ active = false, label, as: Tag = "button", className = "", children, ...props }) {
+export function AppRailItem({ active = false, label, showLabel, badge, badgeTone = "unread", as: Tag = "button", className = "", children, ...props }) {
+  const railLabels = useContext(RailLabelsContext);
+  const withLabel = showLabel ?? railLabels;
+  const hasBadge = badge != null && badge !== false && badge !== 0;
   const extra = Tag === "button" ? { type: "button" } : {};
+  const wrap = withLabel || hasBadge;
   return (
-    <Tag className={cx("app-rail-item", active && "is-active", className)} aria-label={label} title={label}
+    <Tag className={cx("app-rail-item", active && "is-active", withLabel && "has-label", className)} aria-label={label} title={label}
       aria-current={active ? "page" : undefined} {...extra} {...props}>
-      {children}
+      {wrap ? (
+        <span className="app-rail-icon">
+          {children}
+          {hasBadge && <span className={cx("count-badge", badgeTone !== "unread" && `count-badge-${badgeTone}`)} aria-hidden="true">{badge}</span>}
+        </span>
+      ) : children}
+      {withLabel && <span className="app-rail-label" aria-hidden="true">{label}</span>}
     </Tag>
   );
 }

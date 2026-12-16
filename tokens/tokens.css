@@ -52,6 +52,11 @@
   /* Big rail (AppShell railSize="lg"). Fixed px on purpose: the macOS 26 window buttons (60px wide) don't scale with the font,
      so a fixed 80px rail keeps them centred with 10px each side. The 52px buttons sit centred with 14px each side. */
   --rail-lg-w: 80px; --rail-lg-item: 52px; --rail-lg-icon: 32px; --rail-lg-gap: 8px; --rail-lg-pad: 12px;
+  /* Big rail with text labels (railLabels / showLabel): a 72 × 60 button (4px from each rail edge) holds the 32px icon,
+     a 4px gap and one 12/16px line up to 68px wide; items sit 4px apart. The label is fixed px like the rest of the rail.
+     Count badge: 18px, 6px past the icon's top right. */
+  --rail-lg-label-item-w: 72px; --rail-lg-label-inset: 2px; --rail-lg-item-h: 60px; --rail-lg-label-gap: 4px; --rail-lg-label-size: 12px; --rail-lg-label-line: 16px;
+  --rail-lg-label-item-gap: 4px; --rail-lg-badge-size: 18px; --rail-lg-badge-offset: 6px; --rail-lg-badge-pad: 5px;
   /* Window controls of a frameless window (used with data-platform). macOS 26 buttons: 3 × 14px, 9px apart = 60px
      (23px left edge to left edge).
      Windows caption buttons (minimise, maximise, close): 3 × 46px = 138px wide, 32px tall at 100%. */

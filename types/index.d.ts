@@ -372,14 +372,22 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   layout?: "panel" | "split";
   /** "lg" = big rail: fixed 80px wide, 52px buttons, 32px icons (sized for the macOS 26 window buttons, 60px). Default "md". */
   railSize?: "md" | "lg";
+  /** Big rail only: every AppRailItem shows its label under the icon (72 × 60 buttons, 12px text up to 68px wide, items 4px apart). Default false. */
+  railLabels?: boolean;
 }
 export const AppShell: React.FC<AppShellProps>;
 export interface AppRailItemProps extends React.HTMLAttributes<HTMLElement> {
   active?: boolean;
   label: string;
+  /** Show the label under the icon (big rail only). Defaults to AppShell railLabels. Long labels end in an ellipsis. */
+  showLabel?: boolean;
+  /** Count badge on the icon's top right corner, e.g. an unread count. Hidden when null, false or 0. */
+  badge?: React.ReactNode;
+  badgeTone?: "unread" | "running" | "attention" | "error" | "paused" | "done";
   as?: React.ElementType;
   href?: string;
 }
+export const RailLabelsContext: React.Context<boolean>;
 export const AppRailItem: React.FC<AppRailItemProps>;
 export const AppRailSpacer: React.FC;
 

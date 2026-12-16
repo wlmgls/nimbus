@@ -16,6 +16,7 @@
 | Icon | `:root` | `--icon-sm/md/lg/xl` |
 | Window controls | `:root` | `--mac-controls-w` 60px (macOS 26 traffic lights: 3 × 14px, 9px apart), `--win-controls-w` 138px (caption buttons); used with `data-platform` |
 | Big rail | `:root` | `--rail-lg-w` 80px, `--rail-lg-item` 52px, `--rail-lg-icon` 32px, `--rail-lg-gap` 8px, `--rail-lg-pad` 12px (fixed px, so the macOS 26 window buttons stay centred with 10px each side at any font size) |
+| Big rail labels | `:root` | `--rail-lg-label-item-w` 72px, `--rail-lg-item-h` 60px, `--rail-lg-label-gap` 4px, `--rail-lg-label-size` 12px, `--rail-lg-label-line` 16px, `--rail-lg-label-item-gap` 4px, `--rail-lg-label-inset` 2px; badge `--rail-lg-badge-size` 18px, `--rail-lg-badge-offset` 6px, `--rail-lg-badge-pad` 5px (all fixed px) |
 | Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
 
 ## Type roles
