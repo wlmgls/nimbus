@@ -238,7 +238,11 @@ export type IconName =
   | "home" | "chat" | "tasks" | "workflow" | "bolt" | "files" | "settings" | "sliders"
   | "sidebar" | "panel-right" | "panel-right-open" | "panel-right-close" | "arrow-left" | "chevron-left" | "chevron-up" | "pen"
   | "link" | "folder-open" | "circle-check" | "circle-x" | "circle" | "loader" | "globe"
-  | "terminal" | "plug" | "canvas" | "flow";
+  | "terminal" | "plug" | "canvas" | "flow"
+  | "code" | "git-branch" | "git-commit" | "git-merge" | "git-pull-request" | "diff"
+  | "bug" | "database" | "server" | "cloud" | "package" | "cpu"
+  | "play" | "pause" | "stop" | "upload" | "filter" | "lock"
+  | "key" | "shield" | "bell" | "sparkles" | "layers" | "hash";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
