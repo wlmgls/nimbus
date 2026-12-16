@@ -59,7 +59,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **Font scale `sm` 15px**: replaced by `sm` 14px (see Added).
 
 ### Changed
-- **Big rail labels are lighter**: labeled items use a 26px icon (new token `--rail-lg-label-icon`) in a 72 × 56 button (`--rail-lg-item-h`, was 60px with the 32px icon). The unlabeled big rail keeps its 32px icon.
+- **Big rail labels are lighter**: labeled items use a 26px icon (new token `--rail-lg-label-icon`) in a 72 × 56 button (`--rail-lg-item-h`, was 60px with the 32px icon). The unlabeled big rail keeps its 32px icon. Labeled items now sit 8px apart (`--rail-lg-label-item-gap`, was 4px), the same as the unlabeled rail. The alignment drawing (docs/images/rail-lg-redline.png) now shows the labeled rail at the 16px default, with the window-button positions for all four font levels.
 - **App shell default is now one panel**: the sidebar and the main area share one white panel with an outer edge, a soft shadow and a hairline between them; both title bars line up on one rule. The previous look (sidebar on the page background, only the main area is a card) stays as `AppShell layout="split"` / `.app-shell-split`.
 - App shell: the main card edge uses `--border-strong` instead of `--divider`, so it shows against the page (light theme `#d9d9e6`, about 1.3:1, was 1.1:1).
 - Step marks (`.step.is-done`, `.step.is-error`) draw their check in `--on-status-done` / `--on-status-error` instead of `--bg-elev`.
