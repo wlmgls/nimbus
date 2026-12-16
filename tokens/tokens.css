@@ -52,10 +52,10 @@
   /* Big rail (AppShell railSize="lg"). Fixed px on purpose: the macOS 26 window buttons (60px wide) don't scale with the font,
      so a fixed 80px rail keeps them centred with 10px each side. The 52px buttons sit centred with 14px each side. */
   --rail-lg-w: 80px; --rail-lg-item: 52px; --rail-lg-icon: 32px; --rail-lg-gap: 8px; --rail-lg-pad: 12px;
-  /* Big rail with text labels (railLabels / showLabel): a 72 × 60 button (4px from each rail edge) holds the 32px icon,
+  /* Big rail with text labels (railLabels / showLabel): a 72 × 56 button (4px from each rail edge) holds a 26px icon,
      a 4px gap and one 12/16px line up to 68px wide; items sit 4px apart. The label is fixed px like the rest of the rail.
      Count badge: 18px, 6px past the icon's top right. */
-  --rail-lg-label-item-w: 72px; --rail-lg-label-inset: 2px; --rail-lg-item-h: 60px; --rail-lg-label-gap: 4px; --rail-lg-label-size: 12px; --rail-lg-label-line: 16px;
+  --rail-lg-label-item-w: 72px; --rail-lg-label-inset: 2px; --rail-lg-label-icon: 26px; --rail-lg-item-h: 56px; --rail-lg-label-gap: 4px; --rail-lg-label-size: 12px; --rail-lg-label-line: 16px;
   --rail-lg-label-item-gap: 4px; --rail-lg-badge-size: 18px; --rail-lg-badge-offset: 6px; --rail-lg-badge-pad: 5px;
   /* Window controls of a frameless window (used with data-platform). macOS 26 buttons: 3 × 14px, 9px apart = 60px
      (23px left edge to left edge).
@@ -73,9 +73,10 @@
    Every size token above (text, line heights, spacing, controls, icons, modals) is in rem,
    so the root font size scales the whole UI except 1px lines and shadows.
    Default (no attribute) follows the browser's root size, normally 16px = md.
-   Set <html data-font-scale="md|lg|xl"> or call setFontScale() from nimbus-ds.
-   Icon sizes snap to whole px at lg and xl, so they stay sharp on 1x and 1.25x Windows screens
-   (the rem values would give 13.5, 22.5, 24.75px and so on). */
+   Set <html data-font-scale="sm|md|lg|xl"> (14 / 16 / 18 / 20px) or call setFontScale() from nimbus-ds.
+   Icon sizes snap to whole px at sm, lg and xl, so they stay sharp on 1x and 1.25x Windows screens
+   (the rem values would give 10.5, 13.5, 22.5, 24.75px and so on). */
+:root[data-font-scale="sm"] { font-size: 14px; --icon-xs: 10px; --icon-sm: 12px; --icon-md: 14px; --icon-lg: 18px; --icon-xl: 20px; }
 :root[data-font-scale="md"] { font-size: 16px; }
 :root[data-font-scale="lg"] { font-size: 18px; --icon-xs: 14px; --icon-sm: 16px; --icon-md: 18px; --icon-lg: 22px; --icon-xl: 24px; }
 :root[data-font-scale="xl"] { font-size: 20px; --icon-xs: 15px; --icon-sm: 18px; --icon-md: 20px; --icon-lg: 24px; --icon-xl: 28px; }

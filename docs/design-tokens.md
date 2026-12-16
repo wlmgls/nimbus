@@ -16,7 +16,7 @@
 | Icon | `:root` | `--icon-sm/md/lg/xl` |
 | Window controls | `:root` | `--mac-controls-w` 60px (macOS 26 traffic lights: 3 × 14px, 9px apart), `--win-controls-w` 138px (caption buttons); used with `data-platform` |
 | Big rail | `:root` | `--rail-lg-w` 80px, `--rail-lg-item` 52px, `--rail-lg-icon` 32px, `--rail-lg-gap` 8px, `--rail-lg-pad` 12px (fixed px, so the macOS 26 window buttons stay centred with 10px each side at any font size) |
-| Big rail labels | `:root` | `--rail-lg-label-item-w` 72px, `--rail-lg-item-h` 60px, `--rail-lg-label-gap` 4px, `--rail-lg-label-size` 12px, `--rail-lg-label-line` 16px, `--rail-lg-label-item-gap` 4px, `--rail-lg-label-inset` 2px; badge `--rail-lg-badge-size` 18px, `--rail-lg-badge-offset` 6px, `--rail-lg-badge-pad` 5px (all fixed px) |
+| Big rail labels | `:root` | `--rail-lg-label-item-w` 72px, `--rail-lg-label-icon` 26px, `--rail-lg-item-h` 56px, `--rail-lg-label-gap` 4px, `--rail-lg-label-size` 12px, `--rail-lg-label-line` 16px, `--rail-lg-label-item-gap` 4px, `--rail-lg-label-inset` 2px; badge `--rail-lg-badge-size` 18px, `--rail-lg-badge-offset` 6px, `--rail-lg-badge-pad` 5px (all fixed px) |
 | Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
 
 ## Type roles
@@ -41,10 +41,11 @@ Buttons, inputs, selects and textareas all use 14px text (15px for `.btn-lg`). `
 
 Every size token (text, line heights, spacing, control heights, icons, modal and container widths) is in rem, so the root font size scales the whole UI together. 1px borders, focus rings and shadows stay in px so they stay crisp.
 
-Three levels. Apps usually label them 小 / 默认 / 大 and start on `lg`; the docs page does the same. With no attribute the root follows the browser (normally 16px, same as `md`).
+Four levels. Apps usually label them 小 / 中 / 大 / 特大 and start on `md` (中); the docs page does the same. With no attribute the root follows the browser (normally 16px, same as `md`).
 
 | Level | Root size | Controls / body text | Icons xs / sm / md / lg / xl |
 |-------|-----------|----------------------|------------------------------|
+| `sm` | 14px | about 12 / 13px | 10 / 12 / 14 / 18 / 20 |
 | `md` | 16px | 14 / 15px | 12 / 14 / 16 / 20 / 22 |
 | `lg` | 18px | about 16 / 17px | 14 / 16 / 18 / 22 / 24 |
 | `xl` | 20px | about 18 / 19px | 15 / 18 / 20 / 24 / 28 |
@@ -57,7 +58,8 @@ Rules for app code that sits on Nimbus:
 - Sizes passed to JS as numbers are screen px. Convert design px with `remToPx(44)` (or multiply by `getFontScale()`), for example a fixed `VirtualList` `itemHeight`.
 - Use this instead of page zoom when only the UI should grow. Page zoom (CEF `SetZoomLevel`, Electron `setZoomFactor`) also enlarges images and screenshots.
 - Retina and standard screens need no separate values: CSS px are logical pixels. Standard (1×) and 1.25× Windows screens show fractional sizes less sharply, so icon sizes snap to whole px at every level (see the table) and borders stay 1px; avoid sub-pixel values such as 0.5px.
-- Windows: Microsoft YaHei looks larger and heavier than PingFang at the same size, which is one reason the smallest level is 16px. Set the platform with `setPlatform()` so the shell makes room for the window controls and uses thin scrollbars (see App shell in components.md).
+- `sm` is for people who want more on screen. Its captions come out at about 10.5px, where Chinese gets soft on 1× screens, so keep `md` as the default.
+- Windows: Microsoft YaHei looks larger and heavier than PingFang at the same size, so `sm` is usually readable there, though small. Set the platform with `setPlatform()` so the shell makes room for the window controls and uses thin scrollbars (see App shell in components.md).
 
 The font stack lists Latin faces first, then Chinese faces for each platform: PingFang SC and Hiragino Sans GB (Apple), Microsoft YaHei (Windows), Noto Sans SC (Linux and Android).
 

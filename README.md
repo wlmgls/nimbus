@@ -85,7 +85,7 @@ setTheme("system");   // 跟随系统深浅色,系统切换时自动跟着变,�
 
 ### 调整整体字号
 
-所有尺寸 token(字号、行高、间距、控件高度、图标)都是 rem,改根字号就能把整个界面一起放大缩小,1px 边框和阴影不变。档位:`sm` 15px、`md` 16px(默认)、`lg` 18px、`xl` 20px。
+所有尺寸 token(字号、行高、间距、控件高度、图标)都是 rem,改根字号就能把整个界面一起放大缩小,1px 边框和阴影不变。档位:`sm` 14px(小)、`md` 16px(中,默认)、`lg` 18px(大)、`xl` 20px(特大)。
 
 ```js
 import { setFontScale, remToPx } from "nimbus/react";

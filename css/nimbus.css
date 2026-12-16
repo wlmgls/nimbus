@@ -813,6 +813,7 @@ button.chip-main { cursor: pointer; }
 .app-rail-icon { position: relative; display: inline-flex; flex: none; }
 .app-rail-icon > svg { width: var(--icon-md); height: var(--icon-md); }
 .app-rail-lg .app-rail-icon > svg { width: var(--rail-lg-icon); height: var(--rail-lg-icon); }
+.app-rail-lg .app-rail-item.has-label .app-rail-icon > svg { width: var(--rail-lg-label-icon); height: var(--rail-lg-label-icon); }
 .app-rail-icon > .count-badge { position: absolute; top: calc(-1 * var(--sp-1)); right: calc(-1 * var(--sp-2)); }
 .app-rail-lg .app-rail-icon > .count-badge { top: calc(-1 * var(--rail-lg-badge-offset)); right: calc(-1 * var(--rail-lg-badge-offset)); min-width: var(--rail-lg-badge-size); height: var(--rail-lg-badge-size); padding: 0 var(--rail-lg-badge-pad); font-size: calc(var(--rail-lg-label-size) - 1px); }
 /* Big rail with labels: icon over one line of text, one fill for both. Long labels end in an ellipsis (full text stays in the tooltip). */
