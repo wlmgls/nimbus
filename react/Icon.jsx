@@ -61,11 +61,15 @@ const PATHS = {
   "circle": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0",
   "loader": "M8 2a6 6 0 1 0 6 6",
   "globe": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M2 8h12 M8 2c1.8 1.7 2.5 3.8 2.5 6S9.8 12.3 8 14C6.2 12.3 5.5 10.2 5.5 8S6.2 3.7 8 2z",
+  "terminal": "M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1 -1.5 1.5h-8a1.5 1.5 0 0 1 -1.5 -1.5v-7a1.5 1.5 0 0 1 1.5 -1.5z M5.25 6.25l1.75 1.75-1.75 1.75 M8.75 9.75h2.25",
+  "plug": "M6 1.75v3 M10 1.75v3 M4 4.75h8v2a4 4 0 0 1-8 0z M8 10.75v3.5",
+  "canvas": "M3.5 2.5h9a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1 -1.5 1.5h-9a1.5 1.5 0 0 1 -1.5 -1.5v-8a1.5 1.5 0 0 1 1.5 -1.5z M5 5.75m-1.25 0a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0 M11 8m-1.25 0a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0 M5 10.25m-1.25 0a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0 M6.54 6.33L9.46 7.42 M6.54 9.67L9.46 8.58",
+  "flow": "M5.75 1.75h4.5a0.75 0.75 0 0 1 0.75 0.75v1.25a0.75 0.75 0 0 1 -0.75 0.75h-4.5a0.75 0.75 0 0 1 -0.75 -0.75v-1.25a0.75 0.75 0 0 1 0.75 -0.75z M5.75 6.625h4.5a0.75 0.75 0 0 1 0.75 0.75v1.25a0.75 0.75 0 0 1 -0.75 0.75h-4.5a0.75 0.75 0 0 1 -0.75 -0.75v-1.25a0.75 0.75 0 0 1 0.75 -0.75z M5.75 11.5h4.5a0.75 0.75 0 0 1 0.75 0.75v1.25a0.75 0.75 0 0 1 -0.75 0.75h-4.5a0.75 0.75 0 0 1 -0.75 -0.75v-1.25a0.75 0.75 0 0 1 0.75 -0.75z M8 4.5v2.125 M8 9.375v2.125",
 };
 
 /**
  * Icon
- * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"} name
+ * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"|"terminal"|"plug"|"canvas"|"flow"} name
  * @param {number|string} size  overrides the token size
  * @param {"default"|"muted"|"primary"|"attention"|"success"|"danger"} tone
  * @param {boolean} spin  rotate continuously (.icon-spin), e.g. name="loader" for a running state

@@ -237,7 +237,8 @@ export type IconName =
   | "clock" | "send" | "fork" | "regenerate" | "rewind" | "dots"
   | "home" | "chat" | "tasks" | "workflow" | "bolt" | "files" | "settings" | "sliders"
   | "sidebar" | "panel-right" | "panel-right-open" | "panel-right-close" | "arrow-left" | "chevron-left" | "chevron-up" | "pen"
-  | "link" | "folder-open" | "circle-check" | "circle-x" | "circle" | "loader" | "globe";
+  | "link" | "folder-open" | "circle-check" | "circle-x" | "circle" | "loader" | "globe"
+  | "terminal" | "plug" | "canvas" | "flow";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
