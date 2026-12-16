@@ -28,6 +28,7 @@ export { default as RichEditor } from "./RichEditor.jsx";
 export { Avatar, AvatarGroup } from "./Avatar.jsx";
 export { default as Pagination } from "./Pagination.jsx";
 export { default as Icon, IconSizeContext } from "./Icon.jsx";
+export { iconSvg, ICON_NAMES } from "./icons.js";
 export { Progress, Skeleton, Empty, Tooltip, Spinner } from "./Feedback.jsx";
 export { default as IconButton } from "./IconButton.jsx";
 export { Toolbar, CardActions } from "./Toolbar.jsx";

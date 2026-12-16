@@ -22,6 +22,10 @@
       "types": "./types/index.d.ts",
       "import": "./react/index.js"
     },
+    "./icons": {
+      "types": "./types/icons.d.ts",
+      "import": "./react/icons.js"
+    },
     "./css": "./css/nimbus.css",
     "./tokens.css": "./tokens/tokens.css",
     "./tokens.json": "./tokens/tokens.json"
