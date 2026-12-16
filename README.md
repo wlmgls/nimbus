@@ -74,7 +74,7 @@ export default function App() {
 
 ### 切换主题
 
-主题由 `<html data-theme="...">` 控制,可选值:`light`(Stripe)、`dark`(暖灰暗)、`pink`、`neutral`、`oat`(燕麦)、`clay`(陶土)。不写 `data-theme` 时默认就是 `light`。JS 端:
+主题由 `<html data-theme="...">` 控制,可选值:`light`(Stripe)、`dark`(暖灰暗)、`pink`、`neutral`、`oat`(燕麦)、`clay`(陶土)、`mint`(薄荷)。不写 `data-theme` 时默认就是 `light`。JS 端:
 
 ```js
 import { setTheme, toggleTheme } from "nimbus/react";
@@ -186,7 +186,7 @@ npm run build-storybook  # 构建静态站
 
 完整 API 见 [`docs/components.md`](docs/components.md);token 与 Figma 同步见 [`docs/design-tokens.md`](docs/design-tokens.md)。所有交互组件均带可见焦点环、键盘操作,Modal/Drawer 有焦点陷阱,动画尊重 `prefers-reduced-motion`。
 
-文字对比度按 WCAG AA 核算(普通文字 4.5:1,按钮边框等 UI 3:1),由 `npm run audit` 自动检查:组件真正用到的 198 组前景/背景(每个主题 33 组),外加变量覆盖和 `tokens.json` 同步。六个主题目前全部达标,包括主按钮和危险按钮上的白字、渐变的最浅一端、浮层上的文字和各状态色文字。
+文字对比度按 WCAG AA 核算(普通文字 4.5:1,按钮边框等 UI 3:1),由 `npm run audit` 自动检查:组件真正用到的 266 组前景/背景(每个主题 38 组),外加变量覆盖和 `tokens.json` 同步。七个主题目前全部达标,包括主按钮和危险按钮上的文字、渐变的最浅一端、浮层上的文字和各状态色文字。
 
 层级规则:页面是一层略深的画布(`--bg`),卡片、表格、输入框是 `--bg-elev`,菜单、弹层、对话框是 `--bg-overlay`。暗色主题里这三层依次变亮,浅色主题里画布比卡片略深。说明、计数、快捷键这类要读的次要文字用 `--muted`;`--subtle` 只留给占位符、禁用态和装饰。
 
@@ -202,6 +202,7 @@ npm run build-storybook  # 构建静态站
 | `neutral` | 暖灰画布、极简、克制 | `#2f6beb` 蓝 | 6–12px | 极轻 |
 | `oat` 燕麦 | 米色画布 + 奶白卡片、暖黑文字,长时间看不累 | `#6c5ce0` 柔紫 | 8–16px | 暖调极轻 |
 | `clay` 陶土 | 和燕麦同一套米色中性色 | `#b04f29` 橙棕 | 8–16px | 暖调极轻 |
+| `mint` 薄荷 | 浅灰绿画布、白卡片、深蓝文字,取自机器人 app 图标 | `#4ddfb8` 薄荷(按钮上是深蓝字) | 8–16px | 冷调极轻 |
 
 ---
 

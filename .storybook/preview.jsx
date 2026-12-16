@@ -17,6 +17,7 @@ export const globalTypes = {
         { value: "neutral", title: "Neutral" },
         { value: "oat", title: "Oat 燕麦" },
         { value: "clay", title: "Clay 陶土" },
+        { value: "mint", title: "Mint 薄荷" },
       ],
     },
   },

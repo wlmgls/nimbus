@@ -2,7 +2,7 @@
 // Use for inline styles, charts, canvas, or anywhere CSS vars aren't available.
 import tokens from "../tokens/tokens.json";
 
-const THEMES = ["light", "dark", "pink", "neutral", "oat", "clay"];
+const THEMES = ["light", "dark", "pink", "neutral", "oat", "clay", "mint"];
 const root = () => document.documentElement;
 
 // "system" follows the OS light/dark preference and keeps following it until another theme is set.

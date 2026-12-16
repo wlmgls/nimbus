@@ -20,7 +20,7 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
-const THEMES = ["light", "dark", "pink", "neutral", "oat", "clay"];
+const THEMES = ["light", "dark", "pink", "neutral", "oat", "clay", "mint"];
 const report = process.argv.includes("--report");
 let failures = 0;
 const fail = (msg) => { failures++; console.log("  ✗ " + msg); };

@@ -112,7 +112,7 @@ Components keep using `--primary`; only the semantic layer references primitives
 
 1. In Figma, install *Tokens Studio for Figma*.
 2. Settings → Sync → choose a provider (GitHub/URL/JSONBin) or paste the file.
-3. Import `tokens.json`. The `global` group maps to global tokens; each key under `themes` becomes a **token set** (light / dark / pink / neutral / oat / clay) → wire them to Figma **Variable modes** so designers switch theme the same way `data-theme` does in code.
+3. Import `tokens.json`. The `global` group maps to global tokens; each key under `themes` becomes a **token set** (light / dark / pink / neutral / oat / clay / mint) → wire them to Figma **Variable modes** so designers switch theme the same way `data-theme` does in code.
 4. Round-trip: edits in Figma export back to the same JSON shape → commit → CSS regenerates. Designers and engineers stay on one source.
 
 > Colors, spacing, radius, and shadows map cleanly to Figma variables. `primaryGradient` (now a solid fill in every theme) and shadow strings are stored as raw values Figma reads as strings.
@@ -130,7 +130,7 @@ Components keep using `--primary`; only the semantic layer references primitives
 
 `npm run audit` (no dependencies) checks three things and exits non-zero on a problem:
 
-1. every `var(--x)` in `css/nimbus.css` resolves in all six themes;
+1. every `var(--x)` in `css/nimbus.css` resolves in all seven themes;
 2. every theme token in `tokens.css` has the same value in `tokens.json`, and the JSON version matches `package.json`;
 3. WCAG AA contrast for the foreground/background pairs the components render (text 4.5:1, UI 3:1). Translucent fills are composited over the page, and gradients are judged by their weakest stop.
 
