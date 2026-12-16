@@ -425,7 +425,7 @@ export function setTheme(name: ThemeName | "system"): void;
 export function getTheme(): ThemeName;
 export function toggleTheme(): ThemeName;
 export function isFollowingSystem(): boolean;
-export type FontScale = "sm" | "md" | "lg" | "xl";
+export type FontScale = "md" | "lg" | "xl";
 /** Root size per level in px (1rem). */
 export const FONT_SCALES: Record<FontScale, number>;
 /** A level, a multiplier of 16px (0.75–1.5), or null for the browser default. Not persisted. */
@@ -434,5 +434,11 @@ export function setFontScale(scale: FontScale | number | null): void;
 export function getFontScale(): number;
 /** Design px to on-screen px at the current scale. */
 export function remToPx(px: number): number;
+export type Platform = "mac" | "win" | "linux";
+/** Sets data-platform on <html>: room for frameless window controls (mac left, win right) and thin scrollbars on Windows. "auto" detects; null removes. */
+export function setPlatform(name: Platform | "auto" | null): void;
+export function getPlatform(): Platform | null;
+/** Best guess from the browser. Prefer the value your shell reports. */
+export function detectPlatform(): Platform;
 declare const tokens: Record<string, any>;
 export { tokens };
