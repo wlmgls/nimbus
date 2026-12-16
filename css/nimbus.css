@@ -804,7 +804,7 @@ button.chip-main { cursor: pointer; }
 .app-rail-item.is-active { background: var(--primary-soft); color: var(--primary); }
 .app-sidebar { width: 17.5rem; flex: none; display: flex; flex-direction: column; min-height: 0; overflow: auto; padding-right: var(--sp-2); }
 .app-sidebar .list-item.is-selected, .app-sidebar .nav-item.is-active { background: var(--bg-selected); box-shadow: none; }
-.app-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--divider); border-radius: var(--radius-xl); box-shadow: var(--shadow-panel); overflow: hidden; }
+.app-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); box-shadow: var(--shadow-panel); overflow: hidden; }
 .app-head { min-height: 3.5rem; flex: none; display: flex; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-5); border-bottom: 1px solid var(--divider); font: var(--type-title); color: var(--text-strong); }
 .app-sidebar > .app-head { border-bottom: none; padding: 0 var(--sp-3); }
 .app-body { flex: 1; min-height: 0; overflow: auto; }

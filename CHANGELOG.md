@@ -40,6 +40,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- App shell: the main card edge uses `--border-strong` instead of `--divider`, so it shows against the page (light theme `#d9d9e6`, about 1.3:1, was 1.1:1).
 - Step marks (`.step.is-done`, `.step.is-error`) draw their check in `--on-status-done` / `--on-status-error` instead of `--bg-elev`.
 - Mint `--status-unread` moves from `#3d6df2` to `#3866ea` so white count text passes 4.5:1.
 - **Stripe primary is one step deeper**: `--primary` / `--primary-bg` `#635bff` → `#5146e5` (white text 4.7 → 6.25:1), hover `#4138c4`, press `#3830ab`, `--primary-soft` `#eae8fd`, `--primary-soft-text` `#4238c8`, `--ring` `rgba(81, 70, 229, .28)`. Other themes unchanged.
