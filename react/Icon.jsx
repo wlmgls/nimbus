@@ -38,19 +38,43 @@ const PATHS = {
   "regenerate": "M13.5 8a5.5 5.5 0 1 1-1.6-3.9 M13.5 2.5v3h-3",
   "rewind": "M2.5 8a5.5 5.5 0 1 0 1.6-3.9 M2.5 2.5v3h3 M8 5.5V8l1.75 1.25",
   "dots": "M3.5 8m-.9 0a.9.9 0 1 0 1.8 0a.9.9 0 1 0 -1.8 0 M8 8m-.9 0a.9.9 0 1 0 1.8 0a.9.9 0 1 0 -1.8 0 M12.5 8m-.9 0a.9.9 0 1 0 1.8 0a.9.9 0 1 0 -1.8 0",
+  "home": "M2.5 7.5L8 3l5.5 4.5 M4 6.5V13h8V6.5 M6.75 13V9.75h2.5V13",
+  "chat": "M3 3h10a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7.5L4.5 14v-2.5H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z",
+  "tasks": "M7.5 4h6 M7.5 8h6 M7.5 12h6 M2.5 4l1 1 2-2 M2.5 8l1 1 2-2 M2.5 12l1 1 2-2",
+  "workflow": "M3 2.5h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z M10 9.5h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5z M4.5 6.5v3a2 2 0 0 0 2 2h3",
+  "bolt": "M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z",
+  "files": "M10 4.5V3a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5H5 M6.5 4.5h4.5l2 2v6.5a.5.5 0 0 1-.5.5H7a.5.5 0 0 1-.5-.5z M11 4.5v2h2",
+  "settings": "M12.69 6.57L14.28 6.78L14.28 9.22L12.69 9.43L12.33 10.30L13.31 11.58L11.58 13.31L10.30 12.33L9.43 12.69L9.22 14.28L6.78 14.28L6.57 12.69L5.70 12.33L4.42 13.31L2.69 11.58L3.67 10.30L3.31 9.43L1.72 9.22L1.72 6.78L3.31 6.57L3.67 5.70L2.69 4.42L4.42 2.69L5.70 3.67L6.57 3.31L6.78 1.72L9.22 1.72L9.43 3.31L10.30 3.67L11.58 2.69L13.31 4.42L12.33 5.70z M8 8m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+  "sliders": "M2.5 4.5h6 M11.5 4.5h2 M2.5 11.5h2 M7.5 11.5h6 M10 4.5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M6 11.5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0",
+  "sidebar": "M3 2.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z M6.5 2.5v11",
+  "panel-right": "M3 2.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z M9.5 2.5v11",
+  "panel-right-open": "M3 2.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z M9.5 2.5v11 M6.5 6.25L4.75 8l1.75 1.75",
+  "panel-right-close": "M3 2.5h10a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z M9.5 2.5v11 M4.75 6.25L6.5 8l-1.75 1.75",
+  "arrow-left": "M13 8H3 M6.5 4.5L3 8l3.5 3.5",
+  "chevron-left": "M10 4L6 8l4 4",
+  "chevron-up": "M4 10l4-4 4 4",
+  "pen": "M10.5 2.75l2.75 2.75L6 12.75l-3.25.5.5-3.25z M9 4.25L11.75 7",
+  "link": "M6.75 9.25a2.5 2.5 0 0 0 3.54 0l2-2a2.5 2.5 0 0 0-3.54-3.54l-.75.75 M9.25 6.75a2.5 2.5 0 0 0-3.54 0l-2 2a2.5 2.5 0 0 0 3.54 3.54l.75-.75",
+  "folder-open": "M2 11.5V4.5a1 1 0 0 1 1-1h3l1.5 1.5H12a1 1 0 0 1 1 1V7 M2 11.5l1.55-3.9A1 1 0 0 1 4.48 7H14a.5.5 0 0 1 .47.68l-1.6 4.66a1 1 0 0 1-.94.66H2.5a.5.5 0 0 1-.5-.5z",
+  "circle-check": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M5.5 8.25l1.75 1.75L10.75 6.5",
+  "circle-x": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M6 6l4 4 M10 6l-4 4",
+  "circle": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0",
+  "loader": "M8 2a6 6 0 1 0 6 6",
+  "globe": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M2 8h12 M8 2c1.8 1.7 2.5 3.8 2.5 6S9.8 12.3 8 14C6.2 12.3 5.5 10.2 5.5 8S6.2 3.7 8 2z",
 };
 
 /**
  * Icon
- * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"} name
+ * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"} name
  * @param {number|string} size  overrides the token size
  * @param {"default"|"muted"|"primary"|"attention"|"success"|"danger"} tone
+ * @param {boolean} spin  rotate continuously (.icon-spin), e.g. name="loader" for a running state
  */
-export default function Icon({ name, size, tone = "default", className = "", ...props }) {
+export default function Icon({ name, size, tone = "default", spin = false, className = "", ...props }) {
   const d = PATHS[name] || "";
   return (
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
-      className={["icon", tone !== "default" ? `icon-${tone}` : "", className].filter(Boolean).join(" ")}
+      className={["icon", tone !== "default" ? `icon-${tone}` : "", spin ? "icon-spin" : "", className].filter(Boolean).join(" ")}
       style={size ? { width: size, height: size } : undefined}
       {...props}>
       <path d={d} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
