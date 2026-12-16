@@ -821,6 +821,9 @@ button.chip-main { cursor: pointer; }
 .app-rail-icon > svg { width: var(--icon-md); height: var(--icon-md); }
 .app-rail-lg .app-rail-icon > svg { width: var(--rail-lg-icon); height: var(--rail-lg-icon); }
 .app-rail-lg .app-rail-item.has-label .app-rail-icon > svg { width: var(--rail-lg-label-icon); height: var(--rail-lg-label-icon); }
+/* Labeled icons use a lighter line so they sit with the 12px labels: --rail-lg-label-stroke is in 24-grid units (1.5 ≈ 1.6px at 26px); 16-grid art gets the same px width. */
+.app-rail-lg .app-rail-item.has-label .app-rail-icon > svg[viewBox="0 0 24 24"] > path { stroke-width: var(--rail-lg-label-stroke); }
+.app-rail-lg .app-rail-item.has-label .app-rail-icon > svg[viewBox="0 0 16 16"] > path { stroke-width: calc(var(--rail-lg-label-stroke) * 16 / 24); }
 .app-rail-icon > .count-badge { position: absolute; top: calc(-1 * var(--sp-1)); right: calc(-1 * var(--sp-2)); }
 .app-rail-lg .app-rail-icon > .count-badge { top: calc(-1 * var(--rail-lg-badge-offset)); right: calc(-1 * var(--rail-lg-badge-offset)); min-width: var(--rail-lg-badge-size); height: var(--rail-lg-badge-size); padding: 0 var(--rail-lg-badge-pad); font-size: calc(var(--rail-lg-label-size) - 1px); }
 /* Big rail with labels: icon over one line of text, one fill for both. Long labels end in an ellipsis (full text stays in the tooltip). */
