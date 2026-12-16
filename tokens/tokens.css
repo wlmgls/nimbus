@@ -48,7 +48,7 @@
   --modal-sm: 22.5rem; --modal-md: 26.25rem; --modal-lg: 37.5rem;   /* 对话框宽度 */
 
   /* Icon sizes */
-  --icon-xs: .75rem; --icon-sm: .875rem; --icon-md: 1rem; --icon-lg: 1.25rem;
+  --icon-xs: .75rem; --icon-sm: .875rem; --icon-md: 1rem; --icon-lg: 1.25rem; --icon-xl: 1.375rem;
   --dot-sm: .375rem; --dot-md: .5rem; --dot-lg: .625rem;   /* 状态点尺寸 */
 
   /* Data-viz categorical palette (theme-agnostic, works on light & dark) */

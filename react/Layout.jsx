@@ -1,3 +1,5 @@
+import { IconSizeContext } from "./Icon.jsx";
+
 /**
  * Stack — vertical flex layout consuming spacing tokens.
  * @param {"1"|"2"|"3"|"4"|"5"|"6"|"8"|"10"|"12"} gap
@@ -45,11 +47,16 @@ const cx = (...c) => c.filter(Boolean).join(" ");
  * @param {React.ReactNode} rail     icon column on the far left (use AppRailItem)
  * @param {React.ReactNode} sidebar  list column between the rail and the main card
  * @param {React.ReactNode} header   optional title bar at the top of the main card
+ * @param {"md"|"lg"} railSize       "lg" = big rail: 4rem wide, 2.5rem buttons, xl icons (24-grid art)
  */
-export function AppShell({ rail, sidebar, header, layout = "panel", className = "", children, ...props }) {
+export function AppShell({ rail, sidebar, header, layout = "panel", railSize = "md", className = "", children, ...props }) {
   return (
     <div className={cx("app-shell", layout === "split" && "app-shell-split", className)} {...props}>
-      {rail != null && <nav className="app-rail">{rail}</nav>}
+      {rail != null && (
+        <nav className={cx("app-rail", railSize === "lg" && "app-rail-lg")}>
+          {railSize === "lg" ? <IconSizeContext.Provider value="xl">{rail}</IconSizeContext.Provider> : rail}
+        </nav>
+      )}
       {sidebar != null && <aside className="app-sidebar">{sidebar}</aside>}
       <main className="app-main">
         {header != null && <header className="app-head">{header}</header>}

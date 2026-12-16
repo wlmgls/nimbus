@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **Big rail and xl icons**: `<AppShell railSize="lg">` (`.app-rail-lg`) gives a 4rem rail with 2.5rem buttons and `--icon-xl` (1.375rem) icons; icons inside default to `size="xl"`. New token `--icon-xl` and class `.icon-xl`. 16 nav icons are redrawn on a 24 grid for xl (home, chat, clock, workflow, bolt, files, settings, tasks, folder, search, grid, bell, person, calendar, sparkles, plus); other icons scale with a matching thinner stroke instead of getting thicker.
 - Docs icon wall now shows all 143 icons (check, close, chevron-down, chevron-right, search, plus, info, warning, menu and external were missing); components.md notes which similar icons to use when.
 - **30 action icons**: `sort`, `sort-asc`, `sort-desc`, `arrow-up`, `arrow-down`, `forward`, `reply`, `share`, `toggle-on`, `toggle-off`, `minus`, `undo`, `redo`, `refresh`, `save`, `eye-off`, `dots-vertical`, `grip`, `pin`, `bookmark`, `tag`, `archive`, `log-in`, `log-out`, `zoom-in`, `zoom-out`, `list`, `grid`, `clipboard`, `move`. Same 16px line style as the rest.
 - **24 hardware, network and device icons**: `monitor`, `laptop`, `smartphone`, `tablet`, `keyboard`, `mouse`, `printer`, `hard-drive`, `memory`, `usb`, `headphones`, `mic`, `battery`, `power`, `wifi`, `wifi-off`, `bluetooth`, `signal`, `router`, `network`, `browser`, `activity`, `qr-code`, `gauge`. Same 16px line style as the rest.
