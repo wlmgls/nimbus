@@ -65,11 +65,35 @@ const PATHS = {
   "plug": "M6 1.75v3 M10 1.75v3 M4 4.75h8v2a4 4 0 0 1-8 0z M8 10.75v3.5",
   "canvas": "M3.5 2.5h9a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1 -1.5 1.5h-9a1.5 1.5 0 0 1 -1.5 -1.5v-8a1.5 1.5 0 0 1 1.5 -1.5z M5 5.75m-1.25 0a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0 M11 8m-1.25 0a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0 M5 10.25m-1.25 0a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0 M6.54 6.33L9.46 7.42 M6.54 9.67L9.46 8.58",
   "flow": "M5.75 1.75h4.5a0.75 0.75 0 0 1 0.75 0.75v1.25a0.75 0.75 0 0 1 -0.75 0.75h-4.5a0.75 0.75 0 0 1 -0.75 -0.75v-1.25a0.75 0.75 0 0 1 0.75 -0.75z M5.75 6.625h4.5a0.75 0.75 0 0 1 0.75 0.75v1.25a0.75 0.75 0 0 1 -0.75 0.75h-4.5a0.75 0.75 0 0 1 -0.75 -0.75v-1.25a0.75 0.75 0 0 1 0.75 -0.75z M5.75 11.5h4.5a0.75 0.75 0 0 1 0.75 0.75v1.25a0.75 0.75 0 0 1 -0.75 0.75h-4.5a0.75 0.75 0 0 1 -0.75 -0.75v-1.25a0.75 0.75 0 0 1 0.75 -0.75z M8 4.5v2.125 M8 9.375v2.125",
+  "code": "M5 4.5L1.75 8 5 11.5 M11 4.5L14.25 8 11 11.5 M9.25 3L6.75 13",
+  "git-branch": "M4.5 12.5m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M11.5 4m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M4.5 2v8.5 M11.5 5.5a5.9 5.9 0 0 1-5.9 5.9",
+  "git-commit": "M8 8m-2.5 0a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0 M1.75 8h3.75 M10.5 8h3.75",
+  "git-merge": "M4.5 3.5m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M11.5 12m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M4.5 5v9 M4.5 5.5a6.5 6.5 0 0 0 5.5 6.5",
+  "git-pull-request": "M4.5 3.5m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M4.5 12.5m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M11.5 12.5m-1.5 0a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0 M4.5 5v6 M11.5 11V5.5a1.5 1.5 0 0 0-1.5-1.5H8.25 M9.75 2.5L8.25 4l1.5 1.5",
+  "diff": "M8 2.5v8 M4.5 6.5h7 M4.5 13.5h7",
+  "bug": "M5 7h6v3a3 3 0 0 1-6 0z M6 7v-.5a2 2 0 0 1 4 0V7 M5 9.25H2.75 M13.25 9.25H11 M5.2 11.5L3 12.75 M10.8 11.5L13 12.75 M5 7.5L3 6.25 M11 7.5l2-1.25",
+  "database": "M3 4a5 1.75 0 1 0 10 0a5 1.75 0 1 0 -10 0 M3 4v8a5 1.75 0 0 0 10 0V4 M3 8a5 1.75 0 0 0 10 0",
+  "server": "M3.5 2.5h9.0a1 1 0 0 1 1 1v2.5a1 1 0 0 1 -1 1h-9.0a1 1 0 0 1 -1 -1v-2.5a1 1 0 0 1 1 -1z M3.5 9h9.0a1 1 0 0 1 1 1v2.5a1 1 0 0 1 -1 1h-9.0a1 1 0 0 1 -1 -1v-2.5a1 1 0 0 1 1 -1z M5 4.75h.01 M5 11.25h.01 M8 4.75h3 M8 11.25h3",
+  "cloud": "M4.5 12.5a3 3 0 0 1-.4-5.97A4 4 0 0 1 11.8 5.6a3.25 3.25 0 0 1-.3 6.9z",
+  "package": "M8 1.75l5.5 3v6.5L8 14.25l-5.5-3v-6.5z M2.5 4.75L8 7.75l5.5-3 M8 7.75v6.5 M5.25 3.25l5.5 3",
+  "cpu": "M5 4h6a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1z M6.5 6.5h3v3h-3z M6 1.75V4 M10 1.75V4 M6 12v2.25 M10 12v2.25 M1.75 6H4 M1.75 10H4 M12 6h2.25 M12 10h2.25",
+  "play": "M5 3.25v9.5a.5.5 0 0 0 .76.43l7.6-4.75a.5.5 0 0 0 0-.86L5.76 2.82A.5.5 0 0 0 5 3.25z",
+  "pause": "M4.5 3h1.5a0.5 0.5 0 0 1 0.5 0.5v9.0a0.5 0.5 0 0 1 -0.5 0.5h-1.5a0.5 0.5 0 0 1 -0.5 -0.5v-9.0a0.5 0.5 0 0 1 0.5 -0.5z M10.0 3h1.5a0.5 0.5 0 0 1 0.5 0.5v9.0a0.5 0.5 0 0 1 -0.5 0.5h-1.5a0.5 0.5 0 0 1 -0.5 -0.5v-9.0a0.5 0.5 0 0 1 0.5 -0.5z",
+  "stop": "M4.5 3.5h7.0a1 1 0 0 1 1 1v7.0a1 1 0 0 1 -1 1h-7.0a1 1 0 0 1 -1 -1v-7.0a1 1 0 0 1 1 -1z",
+  "upload": "M8 10V2.5 M4.5 6L8 2.5 11.5 6 M2.5 10.5V12a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-1.5",
+  "filter": "M2 3h12l-4.75 5.5v4.75l-2.5 1.25V8.5z",
+  "lock": "M4 7.5h8a1 1 0 0 1 1 1v4.5a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-4.5a1 1 0 0 1 1 -1z M5.25 7.5V5a2.75 2.75 0 0 1 5.5 0v2.5 M8 10.25v1",
+  "key": "M5 11m-2.75 0a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0 M6.95 9.05L13.5 2.5 M11.5 4.5L13 6 M9.75 6.25L11 7.5",
+  "shield": "M8 1.75L13 3.75v4c0 3-2.25 5.25-5 6.5-2.75-1.25-5-3.5-5-6.5v-4z",
+  "bell": "M4 11.5V7a4 4 0 0 1 8 0v4.5l1.25 1.25H2.75z M6.5 14.25a1.75 1.75 0 0 0 3 0",
+  "sparkles": "M7 3.5c.4 2.9 1.6 4.1 4.5 4.5-2.9.4-4.1 1.6-4.5 4.5-.4-2.9-1.6-4.1-4.5-4.5 2.9-.4 4.1-1.6 4.5-4.5z M12.5 1.75v3 M11 3.25h3",
+  "layers": "M8 2L14 5 8 8 2 5z M2 8l6 3 6-3 M2 11l6 3 6-3",
+  "hash": "M3 6h10.5 M2.5 10H13 M6.5 2.5l-1 11 M10.5 2.5l-1 11",
 };
 
 /**
  * Icon
- * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"|"terminal"|"plug"|"canvas"|"flow"} name
+ * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"|"terminal"|"plug"|"canvas"|"flow"|"code"|"git-branch"|"git-commit"|"git-merge"|"git-pull-request"|"diff"|"bug"|"database"|"server"|"cloud"|"package"|"cpu"|"play"|"pause"|"stop"|"upload"|"filter"|"lock"|"key"|"shield"|"bell"|"sparkles"|"layers"|"hash"} name
  * @param {number|string} size  overrides the token size
  * @param {"default"|"muted"|"primary"|"attention"|"success"|"danger"} tone
  * @param {boolean} spin  rotate continuously (.icon-spin), e.g. name="loader" for a running state
