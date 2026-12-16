@@ -278,6 +278,8 @@ export interface CardActionsProps extends Omit<ToolbarProps, "align"> {
   radius?: string;
   /** A nimbus theme for the bar alone, e.g. "light" over a white SVG in any app theme: the fade comes from that theme's --bg-elev and the buttons take its colours. */
   theme?: ThemeName;
+  /** What shows the bar. "card" (default): hovering anywhere on the host. "corner": only hovering the top right corner around the buttons; the fill is a small rounded block behind the buttons, not a full-width fade. "none": never on hover, only with `visible` or keyboard focus (also on touch screens). */
+  reveal?: "card" | "corner" | "none";
   /** Keep the bar shown, e.g. while a menu opened from it is open. */
   visible?: boolean;
 }

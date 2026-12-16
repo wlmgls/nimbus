@@ -49,11 +49,16 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 - **A11y**: native `<button type="button">` (`ref` lands on it); `label` becomes both `aria-label` and `title`, so always pass it. `active` renders `aria-pressed` only when passed (`true` / `false`), so a plain button has no `aria-pressed`.
 
 ### Toolbar / CardActions
-`<Toolbar label align gap>` · `<CardActions label surface bg radius theme visible>` · classes `.toolbar` · `.toolbar-end` · `.card-actions` · `.card-actions-{elev|table|page}` · `.card-actions-host` · `.is-visible`
+`<Toolbar label align gap>` · `<CardActions label surface reveal bg radius theme visible>` · classes `.toolbar` · `.toolbar-end` · `.card-actions` · `.card-actions-{elev|table|page}` · `.card-actions-{corner|none}` · `.card-actions-host` · `.is-visible`
 - **Toolbar**: a row of controls with `role="toolbar"` and `aria-label={label}`. Every control stays in the Tab order; Left / Right, Home and End also move focus inside the bar.
 - **CardActions**: a Toolbar laid over the top edge of a card, table or figure, controls on the right. Put it as the first child of `.card` (with the `Card` component, pass it as `actions`), `.table-wrap` or any element with `.card-actions-host` (these get `position: relative`). It takes no space and lets clicks through until the host is hovered or holds keyboard focus, then fades in (`--dur`). On touch screens (`hover: none` and `pointer: coarse`) it stays shown.
 - **Look**: 48px tall (`--sp-12`), padding `--sp-1 --sp-2 0`, gap `--sp-1`, a fade `linear-gradient(to bottom, <bg> 60%, transparent)`, top corners = host radius − 1px.
 - **Background**: `surface="auto"` follows the host (`.card` → `--bg-elev`, `.table-wrap` → `--table-head-bg`); `elev` and `table` force one; `page` is for content with no frame: square corners, and the fade comes from the surface the content sits on (`--surface-bg`: `--bg-elev` inside `.card` or the App shell's `.app-main`, `--bg-overlay` inside a dialog, drawer or popover, `--bg` on the bare window); `bg` takes any colour. In CSS, set `--card-actions-bg` and `--card-actions-radius`.
+- **Reveal**: `reveal` picks what shows the bar.
+  - `card` (default): hovering anywhere on the host, as above.
+  - `corner` (`.card-actions-corner`): only hovering the top right corner. The bar shrinks to the buttons plus `--sp-2` all round, which is also the hover area, and the fill is a rounded block (`--radius`, `--shadow-seg`) behind the buttons instead of a full-width fade, so it never covers a chart's title or the middle of an image. Use it on charts, SVG figures and images people look at with the mouse resting on them.
+  - `none` (`.card-actions-none`): never on hover, and not kept shown on touch screens; the app shows it with `visible` (`.is-visible`).
+  - In every mode the bar shows while one of its buttons has keyboard focus, and `visible` forces it. On touch screens `card` and `corner` stay shown.
 - **Fixed white content** (an SVG on white in every theme): `theme="light"` (`data-theme="light"` on the bar). The fade comes from the light theme's `--bg-elev` (white) and the buttons take light-theme colours, so they stay readable in Dark too, with no hard-coded colour.
 - Use `IconButton size="sm"` inside. Pass `visible` while a menu opened from the bar is open, so it doesn't fade away.
 

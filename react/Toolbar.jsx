@@ -47,12 +47,16 @@ Toolbar.displayName = "Toolbar";
  * @param {string} radius  outer radius of the host, default var(--radius-lg); the bar uses radius − 1px
  * @param {string} theme  a nimbus theme for the bar alone, e.g. "light" over a white SVG in any app theme:
  *        the fade comes from that theme's --bg-elev and the buttons take its colours
+ * @param {"card"|"corner"|"none"} reveal  what shows it: "card" (default) hovering anywhere on the host;
+ *        "corner" only hovering the buttons' top right corner, with a small rounded fill behind the buttons;
+ *        "none" never on hover, only with visible or keyboard focus
  * @param {boolean} visible  keep it shown (e.g. while a menu opened from it is open)
  */
-export const CardActions = forwardRef(function CardActions({ label = "Card actions", surface = "auto", bg, radius, theme, visible, className = "", style, children, ...props }, ref) {
+export const CardActions = forwardRef(function CardActions({ label = "Card actions", surface = "auto", reveal = "card", bg, radius, theme, visible, className = "", style, children, ...props }, ref) {
   const cls = [
     "card-actions",
     surface !== "auto" && `card-actions-${surface}`,
+    (reveal === "corner" || reveal === "none") && `card-actions-${reveal}`,
     visible && "is-visible",
     className,
   ].filter(Boolean).join(" ");
