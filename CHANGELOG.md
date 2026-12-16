@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **Lighter line on labeled big rail icons**: new token `--rail-lg-label-stroke` (1.5 on the 24 grid, about 1.6px at 26px; was 1.75, about 1.9px). The icon size stays 26px; only the line is thinner, so the icons no longer look heavier than the 12px labels. 16-grid icons in the labeled rail get the same px width. The unlabeled big rail keeps 1.75.
 - **6 icons**: `file-sheet`, `file-text`, `file-pdf`, `file-slides` (file types, same outline as `file`) and `volume`, `volume-off` (mute and unmute). 149 icons in all.
 - **`iconSvg(name, options)`**: returns the `<svg>` that `<Icon />` renders as an HTML string, for markdown renderers and other string-built HTML. Same classes, `aria-hidden`, size and tone; throws on an unknown name. No React, so `nimbus-ds/icons` (new export) runs in plain Node. Also exports `ICON_NAMES`. The icon drawings moved from `Icon.jsx` to `react/icons.js`, which both use.
 - **`CardActions reveal`**: `"card"` (default, unchanged) shows the bar when the host is hovered; `"corner"` (`.card-actions-corner`) only when the top right corner around the buttons is hovered, with a small rounded fill behind the buttons instead of a full-width fade; `"none"` (`.card-actions-none`) never on hover, only with `visible` or keyboard focus. Keyboard focus on a button now shows the bar in every mode.
