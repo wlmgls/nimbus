@@ -251,8 +251,23 @@ export type IconName =
   | "reply" | "share" | "toggle-on" | "toggle-off" | "minus" | "undo"
   | "redo" | "refresh" | "save" | "eye-off" | "dots-vertical" | "grip"
   | "pin" | "bookmark" | "tag" | "archive" | "log-in" | "log-out"
-  | "zoom-in" | "zoom-out" | "list" | "grid" | "clipboard" | "move";
+  | "zoom-in" | "zoom-out" | "list" | "grid" | "clipboard" | "move"
+  | "file-sheet" | "file-text" | "file-pdf" | "file-slides" | "volume" | "volume-off";
 export const Icon: React.FC<IconProps>;
+export interface IconSvgOptions {
+  /** Same as Icon size: "xl" = big nav icon; a number (px) or CSS length sets width and height. */
+  size?: "xl" | number | string;
+  tone?: IconTone;
+  spin?: boolean;
+  /** Extra classes after the icon's own, like Icon className. */
+  className?: string;
+  /** Extra attributes on <svg>. Values are escaped; false, null and undefined are left out; true writes the bare name. */
+  attrs?: Record<string, string | number | boolean | null | undefined>;
+}
+/** The <svg> that <Icon name={name} /> renders, as an HTML string. No React; runs in plain Node (also as "nimbus-ds/icons"). Throws on an unknown name or tone. */
+export function iconSvg(name: IconName, options?: IconSvgOptions): string;
+/** Every icon name. */
+export const ICON_NAMES: readonly IconName[];
 /** Default Icon size for a subtree; AppShell railSize="lg" provides "xl" for its rail. */
 export const IconSizeContext: React.Context<IconProps["size"] | undefined>;
 
