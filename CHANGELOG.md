@@ -5,6 +5,9 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **23 icons**: home, chat, tasks, workflow, bolt, files, settings, sliders, sidebar, panel-right, panel-right-open, panel-right-close, arrow-left, chevron-left, chevron-up, pen, link, folder-open, circle-check, circle-x, circle, loader, globe. `Icon spin` (`.icon-spin`) rotates one, e.g. the loader.
+- **`Card actions`**: renders a `<CardActions>` as the card's first child, outside `.card-body`.
+- **`--surface-bg`**: set by `.card`, `.app-main`, dialogs, drawers, popovers and menus; `CardActions surface="page"` fades from it, so frameless content inside the App shell's main card fades from `--bg-elev`, not the window colour.
 - **`Toolbar` / `CardActions`** (`.toolbar`, `.toolbar-end`, `.card-actions`, `.card-actions-{elev|table|page}`, `.card-actions-host`): a `role="toolbar"` row with arrow-key focus, and a hover / focus action bar that floats over the top of a card, table or figure, fading from the host's top colour.
 - **14 icons**: download, copy, trash, eye, folder, file, image, video, clock, send, fork, regenerate, rewind, dots, in the same 16px line style.
 - **App shell** (`AppShell`, `AppRailItem`, `AppRailSpacer`; `.app-shell .app-rail .app-rail-item .app-sidebar .app-main .app-head .app-body`): icon rail and sidebar sit on the page background and the main area is one card with a hairline edge and a soft shadow, so the window has no grey frame. New token `--shadow-panel` in every theme.

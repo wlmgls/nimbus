@@ -116,6 +116,8 @@ export const Badge: React.FC<BadgeProps>;
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: React.ReactNode; headerExtra?: React.ReactNode; footer?: React.ReactNode; variant?: "default" | "flat"; tone?: "default" | "attention" | "danger";
+  /** Rendered as the card's first child, outside .card-body; pass a <CardActions>. */
+  actions?: React.ReactNode;
 }
 export const Card: React.FC<CardProps>;
 
@@ -227,12 +229,15 @@ export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> { si
 export const Spinner: React.FC<SpinnerProps>;
 
 export type IconTone = "default" | "muted" | "primary" | "attention" | "success" | "danger";
-export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; tone?: IconTone; }
+export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; tone?: IconTone; /** Rotate continuously (.icon-spin), e.g. with name="loader". */ spin?: boolean; }
 export type IconName =
   | "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external"
   | "help" | "error" | "star" | "heart" | "calendar" | "location" | "person" | "phone" | "mail" | "cart" | "credit-card" | "arrow-right"
   | "maximize" | "minimize" | "download" | "copy" | "trash" | "eye" | "folder" | "file" | "image" | "video"
-  | "clock" | "send" | "fork" | "regenerate" | "rewind" | "dots";
+  | "clock" | "send" | "fork" | "regenerate" | "rewind" | "dots"
+  | "home" | "chat" | "tasks" | "workflow" | "bolt" | "files" | "settings" | "sliders"
+  | "sidebar" | "panel-right" | "panel-right-open" | "panel-right-close" | "arrow-left" | "chevron-left" | "chevron-up" | "pen"
+  | "link" | "folder-open" | "circle-check" | "circle-x" | "circle" | "loader" | "globe";
 export const Icon: React.FC<IconProps>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

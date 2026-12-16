@@ -418,6 +418,7 @@ table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; over
 .icon-attention { color: var(--status-attention); }
 .icon-success { color: var(--status-done); }
 .icon-danger { color: var(--status-error); }
+.icon-spin { animation: nm-spin .8s linear infinite; }
 
 /* ---------------- Textarea ---------------- */
 .textarea { min-height: 5.25rem; padding: var(--sp-2) var(--sp-3); width: 100%; font-family: inherit; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-strong); background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius); resize: vertical; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
@@ -592,8 +593,11 @@ table.data-brand th.sortable:hover .sort-caret { opacity: .8; }
 .card-actions-elev { --card-actions-bg: var(--bg-elev); }
 .table-wrap > .card-actions-elev { --card-actions-bg: var(--bg-elev); }
 .card-actions-table, .table-wrap > .card-actions-table { --card-actions-bg: var(--table-head-bg); }
-/* No frame: fade from the page and square the corners. */
-.card-actions-page, .table-wrap > .card-actions-page { --card-actions-bg: var(--bg); border-radius: 0; }
+/* No frame: fade from the surface the content sits on and square the corners. Containers that paint their own
+   surface set --surface-bg (cards, the App shell's main card, dialogs, drawers, popovers); on the bare window it is --bg. */
+.card, .app-main { --surface-bg: var(--bg-elev); }
+.modal, .drawer, .popover, .menu { --surface-bg: var(--bg-overlay); }
+.card-actions-page, .table-wrap > .card-actions-page { --card-actions-bg: var(--surface-bg, var(--bg)); border-radius: 0; }
 :is(.card, .table-wrap, .card-actions-host):is(:hover, :focus-within) > .card-actions, .card-actions.is-visible { opacity: 1; pointer-events: auto; }
 /* Touch screens have no hover, so the bar stays shown. */
 @media (hover: none) and (pointer: coarse) { .card-actions { opacity: 1; pointer-events: auto; } }
