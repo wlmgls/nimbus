@@ -12,7 +12,7 @@
   .topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;justify-content:space-between;
     padding:var(--sp-3) var(--sp-6);background:var(--bg-elev);border-bottom:1px solid var(--border);}
   .topbar .brand{display:flex;align-items:center;gap:var(--sp-2);}
-  .topbar .brand .logo{width:1.75rem;height:1.75rem;border-radius:8px;background:var(--primary-bg);display:grid;place-items:center;color:#fff;font-weight:700;font-size:var(--fs-sm);}
+  .topbar .brand .logo{width:1.75rem;height:1.75rem;border-radius:8px;background:var(--primary-bg);display:grid;place-items:center;color:var(--on-primary);font-weight:700;font-size:var(--fs-sm);}
   .topbar .brand b{color:var(--text-strong);}
   .theme-dot{width:.625rem;height:.625rem;border-radius:var(--radius-full);margin:auto;}
   .wrap{max-width:60rem;margin:0 auto;padding:var(--sp-8) var(--sp-6);}
@@ -53,6 +53,7 @@
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="neutral"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#2f6beb"></span></span>Neutral</button>
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="oat"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#6c5ce0"></span></span>燕麦</button>
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="clay"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#b04f29"></span></span>陶土</button>
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="mint"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#4ddfb8"></span></span>薄荷</button>
     </div>
     </div>
   </div>
@@ -60,7 +61,7 @@
   <div class="wrap">
     <div class="lead">
       <h1>组件文档</h1>
-      <p>6 套主题:<code>Stripe</code>(紫渐变) · <code>Dark</code>(暖灰暗) · <code>Pink</code>(粉嫩) · <code>Neutral</code>(暖灰浅色) · <code>燕麦</code>(米色 + 柔紫) · <code>陶土</code>(米色 + 橙棕)。本页只写页面排版，所有组件样式都来自 <code>css/nimbus.css</code>，主题取值来自 <code>tokens/tokens.css</code>。右上角切换主题,整页实时换肤。</p>
+      <p>7 套主题:<code>Stripe</code>(紫渐变) · <code>Dark</code>(暖灰暗) · <code>Pink</code>(粉嫩) · <code>Neutral</code>(暖灰浅色) · <code>燕麦</code>(米色 + 柔紫) · <code>陶土</code>(米色 + 橙棕) · <code>薄荷</code>(浅灰绿 + 薄荷)。本页只写页面排版，所有组件样式都来自 <code>css/nimbus.css</code>，主题取值来自 <code>tokens/tokens.css</code>。右上角切换主题,整页实时换肤。</p>
     </div>
 
     <section>
@@ -787,6 +788,7 @@
     {label:'切换到 Neutral 主题',run:function(){applyTheme('neutral');}},
     {label:'切换到燕麦主题',run:function(){applyTheme('oat');}},
     {label:'切换到陶土主题',run:function(){applyTheme('clay');}},
+    {label:'切换到薄荷主题',run:function(){applyTheme('mint');}},
     {label:'触发 Toast',run:function(){toast('命令已执行');}}];
   var cmdkActive=0;
   function drawCmdk(q){var list=document.getElementById('cmdkList');var f=CMDS.filter(function(c){return !q||c.label.toLowerCase().includes(q.toLowerCase());});

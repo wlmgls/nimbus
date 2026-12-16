@@ -5,6 +5,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **`mint` theme** (薄荷, from the robot app icon): cool mint-white canvas, white cards, navy text; primary buttons are mint `#4ddfb8` with navy `#1b1e3a` text, and links, focus and switches use the deeper `#0f9a7a`. Blue info and amber warning echo the icon. Passes every audit pair.
 - **23 icons**: home, chat, tasks, workflow, bolt, files, settings, sliders, sidebar, panel-right, panel-right-open, panel-right-close, arrow-left, chevron-left, chevron-up, pen, link, folder-open, circle-check, circle-x, circle, loader, globe. `Icon spin` (`.icon-spin`) rotates one, e.g. the loader.
 - **`Card actions`**: renders a `<CardActions>` as the card's first child, outside `.card-body`.
 - **`--surface-bg`**: set by `.card`, `.app-main`, dialogs, drawers, popovers and menus; `CardActions surface="page"` fades from it, so frameless content inside the App shell's main card fades from `--bg-elev`, not the window colour.
