@@ -186,6 +186,12 @@ classes `.count-badge .count-badge-{running|attention|error|paused|done}` (no mo
 - **V**: `rail` (icon column, 56px), `sidebar` (280px, scrolls), `header` (title bar of the main card, 56px, divider under it), children go in `.app-body` (scrolls). Active rail item: `--primary-soft` fill with a `--primary` icon. Selected rows in the sidebar use `--bg-selected` with no outline.
 - **Big rail** (`railSize="lg"`, `.app-rail-lg`): fixed 80px rail, 52px buttons with `--radius-xl`, 32px icons, 8px gap, 12px top and bottom padding (`--rail-lg-w/item/icon/gap/pad`). These stay in px on purpose: the macOS 26 window buttons are 60px wide (3 × 14px, 9px apart) and don't scale with the font, so the rail keeps them centred with 10px each side; the 52px buttons sit centred with 14px each side. For a hidden title bar, put the window buttons at x 10px, vertically centred on the 3.5rem title bar. Every `<Icon>` inside the rail defaults to `size="xl"` (24-grid art, line about 2.3px at 32px). With raw SVGs, use the 24-grid paths (viewBox `0 0 24 24`, stroke 1.75).
 - **Platform** (frameless window): call `setPlatform("mac" | "win" | "linux")` (or `"auto"`) to set `data-platform` on `<html>`. **mac**: the rail starts below the title bar so the traffic lights fit above it; use `railSize="lg"` and put the lights at x 10px, centred on the 3.5rem title bar. **win**: the panel runs flush to the top and right window edges, and the main title bar keeps `--win-controls-w` (138px) free on the right for the caption buttons (minimise, maximise, close; Electron `titleBarOverlay`, 32px tall). **win / linux**: thin scrollbars in the theme's colours.
+- **Alignment guides** (big rail on macOS, default font size): two axes hold at every font size.
+  - **Vertical axis, x 40**: the centre of the yellow traffic light, the rail's centre line and the centre of every rail button and icon are the same line.
+  - **Horizontal axis**: the traffic lights' centre and the title text's centre both sit on the centre line of the 3.5rem title bar (y 36 / 40.5 / 45 at the 16 / 18 / 20px font sizes).
+  - **Sizes**: traffic lights 10 · 14 · 9 · 14 · 9 · 14 · 10 across the 80px rail; window top margin 0.5rem, title bar 3.5rem, then 8px to the first button; buttons 52px with 14px each side and 8px between; icons 32px.
+
+  ![Big rail alignment guides](images/rail-lg-redline.png)
 - **A11y**: rail is a `<nav>`, sidebar an `<aside>`, main a `<main>`; `AppRailItem` needs `label` (becomes `aria-label` and `title`), active item has `aria-current="page"`.
 
 ### Divider
