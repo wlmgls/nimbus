@@ -370,7 +370,7 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   header?: React.ReactNode;
   /** panel (default): sidebar and main share one framed white panel; split: sidebar on the page background, main alone is a card. */
   layout?: "panel" | "split";
-  /** "lg" = big rail: fixed 72px wide, 52px buttons, 32px icons (sized for the macOS window buttons). Default "md". */
+  /** "lg" = big rail: fixed 80px wide, 52px buttons, 32px icons (sized for the macOS 26 window buttons, 60px). Default "md". */
   railSize?: "md" | "lg";
 }
 export const AppShell: React.FC<AppShellProps>;

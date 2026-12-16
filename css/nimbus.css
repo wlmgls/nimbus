@@ -804,9 +804,9 @@ button.chip-main { cursor: pointer; }
 .app-rail-item:hover { background: var(--bg-hover); color: var(--text-strong); }
 .app-rail-item:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 .app-rail-item.is-active { background: var(--primary-soft); color: var(--primary); }
-/* Big rail (AppShell railSize="lg"): fixed 72px rail, 52px buttons, 32px icons drawn on a 24 grid.
-   Fixed px so the macOS window buttons (52px) sit centred with 10px each side at any font size. */
-.app-rail-lg { width: var(--rail-lg-w); gap: var(--sp-2); padding: var(--sp-3) 0; }
+/* Big rail (AppShell railSize="lg"): fixed 80px rail, 52px buttons, 32px icons drawn on a 24 grid, 8px gap, 12px padding.
+   Fixed px so the macOS 26 window buttons (60px) sit centred with 10px each side at any font size. */
+.app-rail-lg { width: var(--rail-lg-w); gap: var(--rail-lg-gap); padding: var(--rail-lg-pad) 0; }
 .app-rail-lg .app-rail-item { width: var(--rail-lg-item); height: var(--rail-lg-item); border-radius: var(--radius-xl); }
 .app-rail-lg .app-rail-item > svg { width: var(--rail-lg-icon); height: var(--rail-lg-icon); }
 .app-sidebar { --surface-bg: var(--bg-elev); width: 17.5rem; flex: none; display: flex; flex-direction: column; min-height: 0; overflow: auto; background: var(--bg-elev); border: 1px solid var(--border-strong); border-right-color: var(--divider); border-radius: var(--radius-xl) 0 0 var(--radius-xl); box-shadow: var(--shadow-panel); clip-path: inset(-2rem 0 -2rem -2rem); }
@@ -829,6 +829,7 @@ button.chip-main { cursor: pointer; }
         caption buttons sit in the top right corner, so the right-most title bar keeps that space free.
    win / linux: thin scrollbars in the theme's colours (the default ones are wide and take content width). */
 [data-platform="mac"] .app-rail { padding-top: calc(3.5rem + var(--sp-2)); }
+[data-platform="mac"] .app-rail-lg { padding-top: calc(3.5rem + var(--rail-lg-gap)); }
 [data-platform="win"] .app-shell { padding-top: 0; padding-right: 0; }
 [data-platform="win"] .app-sidebar { border-top-color: transparent; border-top-left-radius: 0; }
 [data-platform="win"] .app-main { border-top-color: transparent; border-right-color: transparent; border-radius: 0 0 0 var(--radius-xl); }

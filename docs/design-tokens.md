@@ -14,8 +14,8 @@
 | Motion | `:root` | `--ease`, `--dur` |
 | Layout | `:root` | `--bp-*`, `--container-*`, `--z-*`, `--control-sm/md/lg` (button / input / select height), `--modal-sm/md/lg` (dialog width), `--dot-sm/md/lg` (status dot size) |
 | Icon | `:root` | `--icon-sm/md/lg/xl` |
-| Window controls | `:root` | `--mac-controls-w` 52px (traffic lights), `--win-controls-w` 138px (caption buttons); used with `data-platform` |
-| Big rail | `:root` | `--rail-lg-w` 72px, `--rail-lg-item` 52px, `--rail-lg-icon` 32px (fixed px, so the macOS window buttons stay centred at any font size) |
+| Window controls | `:root` | `--mac-controls-w` 60px (macOS 26 traffic lights: 3 × 14px, 9px apart), `--win-controls-w` 138px (caption buttons); used with `data-platform` |
+| Big rail | `:root` | `--rail-lg-w` 80px, `--rail-lg-item` 52px, `--rail-lg-icon` 32px, `--rail-lg-gap` 8px, `--rail-lg-pad` 12px (fixed px, so the macOS 26 window buttons stay centred with 10px each side at any font size) |
 | Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
 
 ## Type roles
