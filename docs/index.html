@@ -51,6 +51,8 @@
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="dark"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#4c7df5"></span></span>Dark</button>
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="pink"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#e0528c"></span></span>Pink</button>
       <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="neutral"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#2f6beb"></span></span>Neutral</button>
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="oat"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#6c5ce0"></span></span>燕麦</button>
+      <button type="button" class="segmented-item" aria-pressed="false" data-set-theme="clay"><span class="segmented-ic" aria-hidden="true"><span class="theme-dot" style="background:#b04f29"></span></span>陶土</button>
     </div>
     </div>
   </div>
@@ -58,7 +60,7 @@
   <div class="wrap">
     <div class="lead">
       <h1>组件文档</h1>
-      <p>4 套主题:<code>Stripe</code>(紫渐变) · <code>Dark</code>(暖灰暗) · <code>Pink</code>(粉嫩) · <code>Neutral</code>(暖灰浅色)。本页只写页面排版，所有组件样式都来自 <code>css/nimbus.css</code>，主题取值来自 <code>tokens/tokens.css</code>。右上角切换主题,整页实时换肤。</p>
+      <p>6 套主题:<code>Stripe</code>(紫渐变) · <code>Dark</code>(暖灰暗) · <code>Pink</code>(粉嫩) · <code>Neutral</code>(暖灰浅色) · <code>燕麦</code>(米色 + 柔紫) · <code>陶土</code>(米色 + 橙棕)。本页只写页面排版，所有组件样式都来自 <code>css/nimbus.css</code>，主题取值来自 <code>tokens/tokens.css</code>。右上角切换主题,整页实时换肤。</p>
     </div>
 
     <section>
@@ -699,6 +701,8 @@
     {label:'切换到浅色主题',k:'⌘L',run:function(){applyTheme('light');}},
     {label:'切换到 Pink 主题',run:function(){applyTheme('pink');}},
     {label:'切换到 Neutral 主题',run:function(){applyTheme('neutral');}},
+    {label:'切换到燕麦主题',run:function(){applyTheme('oat');}},
+    {label:'切换到陶土主题',run:function(){applyTheme('clay');}},
     {label:'触发 Toast',run:function(){toast('命令已执行');}}];
   var cmdkActive=0;
   function drawCmdk(q){var list=document.getElementById('cmdkList');var f=CMDS.filter(function(c){return !q||c.label.toLowerCase().includes(q.toLowerCase());});

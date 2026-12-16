@@ -5,6 +5,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **Two warm light themes**: `oat` (燕麦: beige canvas, cream cards, warm near-black text, soft violet `#6c5ce0`) and `clay` (陶土: the same neutrals with a terracotta brand colour `#b04f29`). Both pass every audit pair; `setTheme`, the `ThemeName` type, Storybook and the docs page switcher know them.
 - **Font scale**: every size token (`--fs-*`, `--lh-*`, `--sp-*`, `--control-*`, `--icon-*`, `--dot-*`, `--modal-*`, `--container-*`) is now rem, so the root font size scales text, controls and spacing together. Levels via `<html data-font-scale="sm|md|lg|xl">` (15 / 16 / 18 / 20px root); `setFontScale(level | multiplier | null)`, `getFontScale()`, `remToPx()` and `FONT_SCALES` in `nimbus-ds`. Storybook and the docs page get a size switcher.
 - **`npm run audit` units check**: fails on px sizes above 2px in `nimbus.css` outside borders, outlines and shadows.
 - **`Button` `variant="accent"`** (`.btn-accent`): the brand-colour fill, now that primary is monochrome.
@@ -29,6 +30,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
 ### Changed
+- **Stripe (light) theme is softer**: the neutrals moved from cool blue-gray to a light gray with a hint of the brand violet (canvas `#f7f7fb`, sidebar `#f1f1f8`, borders `#e6e6f0`), and text from navy to violet-black (`--text-strong` `#1e1c35`, `--text` `#44425c`, `--muted` `#605d78`). Shadows take the same tint. It no longer reads as a colder Neutral.
 - **Spacing pass**: every row inside a list is 32px (`--control-md`): menu, select, combobox and command palette options, list items, tree rows and side nav items (side nav was 28px, options 38px). Underline tabs and table headers are 40px, accordion headers 48px, card headers 56px.
 - **Line heights** are tokens everywhere: body text is `--lh-md` (24px) instead of a 1.5 ratio, 14px text in tab panels, accordion bodies and list items uses `--lh-sm`, and 12px descriptions and tooltips use `--lh-xs`.
 - **Field hints and errors** sit 4px below the input (label stays 8px above).

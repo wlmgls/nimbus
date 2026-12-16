@@ -1,6 +1,6 @@
 /* ============================================================
    Nimbus Design System — Design Tokens (single source of truth)
-   Light = Stripe (soft gradients) · Dark = warm-gray dark · Pink = soft rose · Neutral = warm-gray light
+   Light = Stripe (soft gradients) · Dark = warm-gray dark · Pink = soft rose · Neutral = warm-gray light · Oat = warm beige + soft violet · Clay = warm beige + terracotta
    Toggle theme via:  <html data-theme="light">  or  data-theme="dark"  (no attribute = light)
    ============================================================ */
 
@@ -70,10 +70,10 @@
 /* -------- Light theme : Stripe (also the default when <html> has no data-theme) -------- */
 :root, [data-theme="light"] {
   --color-scheme: light; color-scheme: light;
-  --bg: #f6f9fc; --bg-subtle: #eef3f8; --bg-elev: #ffffff; --bg-muted: #eef3f9;
+  --bg: #f7f7fb; --bg-subtle: #f1f1f8; --bg-elev: #ffffff; --bg-muted: #ececf5;
   --bg-overlay: var(--bg-elev);   /* menus, popovers, dialogs */
-  --border: #e6ebf1; --border-strong: #d8e0ea;
-  --text-strong: #0a2540; --text: #3c4a5e; --muted: #5f6b7f; --subtle: #9aa6b8;
+  --border: #e6e6f0; --border-strong: #d9d9e6;
+  --text-strong: #1e1c35; --text: #44425c; --muted: #605d78; --subtle: #9a98b0;
   --primary: #635bff; --primary-hover: #4a41cc; --primary-active: #4038b8; --on-primary: #fff; --on-danger: #fff;
   --primary-bg: #635bff;   /* solid fill, white text 4.7:1 */
   --primary-soft: #eef0ff; --primary-soft-text: #5249e0; --ring: rgba(99, 91, 255, .28);
@@ -82,16 +82,16 @@
   --danger-bg: var(--danger);
   --success-text: #0e7a3a; --warning-text: #8a5a00; --danger-text: #c01030; --info-text: #1257a8;
   --radius-xs: 4px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
-  --shadow-card: 0 1px 2px rgba(60, 66, 87, .06);
-  --shadow-pop: 0 15px 35px rgba(60, 66, 87, .18), 0 5px 15px rgba(0, 0, 0, .1);
-  --shadow-input: 0 2px 10px rgba(60, 66, 87, .10);
-  --shadow-seg: 0 2px 5px rgba(60, 66, 87, .08), 0 1px 1px rgba(0, 0, 0, .04); --shadow-composer: 0 2px 10px rgba(60, 66, 87, .10);
+  --shadow-card: 0 1px 2px rgba(50, 45, 90, .06);
+  --shadow-pop: 0 15px 35px rgba(50, 45, 90, .14), 0 5px 15px rgba(0, 0, 0, .06);
+  --shadow-input: 0 2px 10px rgba(50, 45, 90, .08);
+  --shadow-seg: 0 2px 5px rgba(50, 45, 90, .08), 0 1px 1px rgba(0, 0, 0, .04); --shadow-composer: 0 2px 10px rgba(50, 45, 90, .08);
   --shadow-focus: 0 0 0 3px var(--ring); --shadow-focus-sm: 0 0 0 2px var(--ring);
   --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
-  --status-error: #d93b3b; --status-paused: #8792a2; --status-done: #2e9e5b;
-  --divider: #ebeff5; --bg-hover: #f1f5f9; --bg-selected: #e9eff6; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
-  --text-prose: #3c4a5e; --bg-inset: #eef3f8; --seg-on: #ffffff; --timeline-tick: #d8e0ea; --send-disabled: #d8e0ea;
+  --status-error: #d93b3b; --status-paused: #8a88a2; --status-done: #2e9e5b;
+  --divider: #ececf4; --bg-hover: #ededf6; --bg-selected: #e7e6f4; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --text-prose: #3a3852; --bg-inset: #efeff6; --seg-on: #ffffff; --timeline-tick: #d9d9e6; --send-disabled: #d9d9e6;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
 
@@ -182,5 +182,61 @@
   --status-error: #d93b3b; --status-paused: #8a8a83; --status-done: #2e9e5b;
   --divider: #ededea; --bg-hover: #f4f4f2; --bg-selected: #f0f0ee; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
   --text-prose: #2a2a28; --bg-inset: #e8e8e5; --seg-on: #ffffff; --timeline-tick: #d6d6d2; --send-disabled: #d6d6d2;
+  --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
+}
+
+/* -------- Oat 燕麦: warm beige light, soft violet -------- */
+[data-theme="oat"] {
+  --color-scheme: light; color-scheme: light;
+  --bg: #f4efe7; --bg-subtle: #ede7dd; --bg-elev: #fffcf7; --bg-muted: #e6dece;
+  --bg-overlay: var(--bg-elev);
+  --border: #e4dccf; --border-strong: #d5cab9;
+  --text-strong: #2a221b; --text: #4a3f35; --muted: #665a4e; --subtle: #978a7e;
+  --primary: #6c5ce0; --primary-hover: #5a4bc9; --primary-active: #4e40b3; --on-primary: #fff; --on-danger: #fff;
+  --primary-bg: #6c5ce0;
+  --primary-soft: #ece8fa; --primary-soft-text: #5245c0; --ring: rgba(108, 92, 224, .22);
+  --success: #16a34a; --warning: #d97706; --danger: #d42a2a; --info: #2563eb;
+  --success-soft: #e8f3e6; --warning-soft: #fbf0d9; --danger-soft: #fbe5e0; --info-soft: #e8eef9;
+  --danger-bg: var(--danger);
+  --success-text: #0e7034; --warning-text: #7f5200; --danger-text: #b3122c; --info-text: #1250a0;
+  --radius-xs: 4px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
+  --shadow-card: 0 1px 2px rgba(80, 60, 35, .07);
+  --shadow-pop: 0 12px 32px rgba(80, 60, 35, .14), 0 4px 12px rgba(0, 0, 0, .05);
+  --shadow-input: 0 2px 8px rgba(80, 60, 35, .07);
+  --shadow-seg: 0 1px 2px rgba(80, 60, 35, .10); --shadow-composer: 0 8px 28px rgba(80, 60, 35, .08);
+  --shadow-focus: 0 0 0 3px var(--ring); --shadow-focus-sm: 0 0 0 2px var(--ring);
+  --btn-secondary-bg: #fffcf7; --btn-secondary-border: var(--border-strong);
+  --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
+  --status-error: #d93b3b; --status-paused: #978a7e; --status-done: #2e9e5b;
+  --divider: #ebe4d9; --bg-hover: #e8e0d4; --bg-selected: #e2d8c8; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --text-prose: #3a3028; --bg-inset: #e8e0d3; --seg-on: #fffcf7; --timeline-tick: #d5cab9; --send-disabled: #d5cab9;
+  --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
+}
+
+/* -------- Clay 陶土: warm beige light, terracotta -------- */
+[data-theme="clay"] {
+  --color-scheme: light; color-scheme: light;
+  --bg: #f4efe7; --bg-subtle: #ede7dd; --bg-elev: #fffcf7; --bg-muted: #e6dece;
+  --bg-overlay: var(--bg-elev);
+  --border: #e4dccf; --border-strong: #d5cab9;
+  --text-strong: #2a221b; --text: #4a3f35; --muted: #665a4e; --subtle: #978a7e;
+  --primary: #b04f29; --primary-hover: #974321; --primary-active: #80391c; --on-primary: #fff; --on-danger: #fff;
+  --primary-bg: #b04f29;
+  --primary-soft: #f6e5dc; --primary-soft-text: #93411f; --ring: rgba(176, 79, 41, .22);
+  --success: #16a34a; --warning: #d97706; --danger: #d42a2a; --info: #2563eb;
+  --success-soft: #e8f3e6; --warning-soft: #fbf0d9; --danger-soft: #fbe5e0; --info-soft: #e8eef9;
+  --danger-bg: var(--danger);
+  --success-text: #0e7034; --warning-text: #7f5200; --danger-text: #b3122c; --info-text: #1250a0;
+  --radius-xs: 4px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
+  --shadow-card: 0 1px 2px rgba(80, 60, 35, .07);
+  --shadow-pop: 0 12px 32px rgba(80, 60, 35, .14), 0 4px 12px rgba(0, 0, 0, .05);
+  --shadow-input: 0 2px 8px rgba(80, 60, 35, .07);
+  --shadow-seg: 0 1px 2px rgba(80, 60, 35, .10); --shadow-composer: 0 8px 28px rgba(80, 60, 35, .08);
+  --shadow-focus: 0 0 0 3px var(--ring); --shadow-focus-sm: 0 0 0 2px var(--ring);
+  --btn-secondary-bg: #fffcf7; --btn-secondary-border: var(--border-strong);
+  --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
+  --status-error: #d93b3b; --status-paused: #978a7e; --status-done: #2e9e5b;
+  --divider: #ebe4d9; --bg-hover: #e8e0d4; --bg-selected: #e2d8c8; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --text-prose: #3a3028; --bg-inset: #e8e0d3; --seg-on: #fffcf7; --timeline-tick: #d5cab9; --send-disabled: #d5cab9;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }

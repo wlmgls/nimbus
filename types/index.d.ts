@@ -5,7 +5,7 @@ export type Variant = "primary" | "accent" | "secondary" | "ghost" | "danger" | 
 export type Size = "sm" | "md" | "lg";
 export type Tone = "neutral" | "primary" | "success" | "warning" | "danger" | "info";
 export type AlertTone = "info" | "success" | "warning" | "danger" | "neutral";
-export type ThemeName = "light" | "dark" | "pink" | "neutral";
+export type ThemeName = "light" | "dark" | "pink" | "neutral" | "oat" | "clay";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
