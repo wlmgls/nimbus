@@ -606,9 +606,16 @@ table.data-brand th.sortable:hover .sort-caret { opacity: .8; }
 .card, .app-main { --surface-bg: var(--bg-elev); }
 .modal, .drawer, .popover, .menu { --surface-bg: var(--bg-overlay); }
 .card-actions-page, .table-wrap > .card-actions-page { --card-actions-bg: var(--surface-bg, var(--bg)); border-radius: 0; }
-:is(.card, .table-wrap, .card-actions-host):is(:hover, :focus-within) > .card-actions, .card-actions.is-visible { opacity: 1; pointer-events: auto; }
-/* Touch screens have no hover, so the bar stays shown. */
-@media (hover: none) and (pointer: coarse) { .card-actions { opacity: 1; pointer-events: auto; } }
+:is(.card, .table-wrap, .card-actions-host):is(:hover, :focus-within) > .card-actions:not(.card-actions-corner, .card-actions-none),
+.card-actions:focus-within, .card-actions.is-visible { opacity: 1; pointer-events: auto; }
+/* reveal="corner": only the top right corner reveals it. The bar shrinks to the buttons plus --sp-2 all round, which is
+   also the hover area, and the fill is a rounded block behind the buttons instead of a full-width fade. */
+.card-actions-corner { left: auto; height: auto; padding: var(--sp-2); background: none; border-radius: 0; isolation: isolate; pointer-events: auto; }
+.card-actions-corner::before { content: ""; position: absolute; inset: var(--sp-1); z-index: -1; border-radius: var(--radius); background: var(--card-actions-bg, var(--bg-elev)); box-shadow: var(--shadow-seg); }
+.card-actions-corner:hover { opacity: 1; }
+/* reveal="none": no hover reveal; shown only with visible / .is-visible or while a button in it has keyboard focus. */
+/* Touch screens have no hover, so the bar stays shown, except with reveal="none". */
+@media (hover: none) and (pointer: coarse) { .card-actions:not(.card-actions-none) { opacity: 1; pointer-events: auto; } }
 
 /* ---------------- RichEditor (WYSIWYG) ---------------- */
 .editor { border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-elev); overflow: hidden; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
