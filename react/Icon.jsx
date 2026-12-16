@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 // Icon — single component, token-sized SVG set. Add paths as needed.
 const PATHS = {
   "check": "M3.5 8.5l3 3 6-7",
@@ -145,21 +146,50 @@ const PATHS = {
   "move": "M8 1.75v12.5 M1.75 8h12.5 M6 3.75l2-2 2 2 M6 12.25l2 2 2-2 M3.75 6l-2 2 2 2 M12.25 6l2 2-2 2",
 };
 
+/** 24-grid versions for size="xl" (big nav icons). Other names fall back to the 16-grid path with a matching thinner stroke. */
+const PATHS_24 = {
+  "home": "M3.75 10.75L12 4l8.25 6.75 M5.75 9.25V19a1.25 1.25 0 0 0 1.25 1.25h10a1.25 1.25 0 0 0 1.25-1.25V9.25 M9.75 20.25v-5.5h4.5v5.5",
+  "chat": "M5.25 4.75h13.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-8.5l-4.5 3.5v-3.5h-.5a1.5 1.5 0 0 1-1.5-1.5v-9a1.5 1.5 0 0 1 1.5-1.5z",
+  "clock": "M12 12m-8.5 0a8.5 8.5 0 1 0 17.0 0a8.5 8.5 0 1 0 -17.0 0 M12 7.5V12l3 2",
+  "workflow": "M5.25 3.75h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1 -1.5 1.5h-3a1.5 1.5 0 0 1 -1.5 -1.5v-3a1.5 1.5 0 0 1 1.5 -1.5z M15.75 14.25h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1 -1.5 1.5h-3a1.5 1.5 0 0 1 -1.5 -1.5v-3a1.5 1.5 0 0 1 1.5 -1.5z M6.75 9.75v4a3.5 3.5 0 0 0 3.5 3.5h4",
+  "bolt": "M13.25 3L5.5 13.25h6l-.75 7.75 7.75-10.25h-6z",
+  "files": "M9.25 7.25h6l3.5 3.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5v-10.5a1.5 1.5 0 0 1 1.5-1.5z M15.25 7.25v3.5h3.5 M5.25 16.25V4.75a1.5 1.5 0 0 1 1.5-1.5h6.5",
+  "settings": "M 19.035 9.855 L 21.42 10.17 L 21.42 13.83 L 19.035 14.145 L 18.495 15.45 L 19.965 17.37 L 17.37 19.965 L 15.45 18.495 L 14.145 19.035 L 13.83 21.42 L 10.17 21.42 L 9.855 19.035 L 8.55 18.495 L 6.63 19.965 L 4.035 17.37 L 5.505 15.45 L 4.965 14.145 L 2.58 13.83 L 2.58 10.17 L 4.965 9.855 L 5.505 8.55 L 4.035 6.63 L 6.63 4.035 L 8.55 5.505 L 9.855 4.965 L 10.17 2.58 L 13.83 2.58 L 14.145 4.965 L 15.45 5.505 L 17.37 4.035 L 19.965 6.63 L 18.495 8.55 z M 12 12 m -3 0 a 3 3 0 1 0 6 0 a 3 3 0 1 0 -6 0",
+  "tasks": "M4 6.5l1.5 1.5 3-3 M4 12.5l1.5 1.5 3-3 M4 18.5l1.5 1.5 3-3 M11.75 6.5h8.25 M11.75 12.5h8.25 M11.75 18.5h8.25",
+  "folder": "M3.75 7.25a1.5 1.5 0 0 1 1.5-1.5h4.25l2 2h7.25a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-13.5a1.5 1.5 0 0 1-1.5-1.5z",
+  "search": "M10.5 10.5m-6.25 0a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0 M15.25 15.25l4.75 4.75",
+  "grid": "M5.25 3.75h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1 -1.5 1.5h-3.5a1.5 1.5 0 0 1 -1.5 -1.5v-3.5a1.5 1.5 0 0 1 1.5 -1.5z M15.25 3.75h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1 -1.5 1.5h-3.5a1.5 1.5 0 0 1 -1.5 -1.5v-3.5a1.5 1.5 0 0 1 1.5 -1.5z M5.25 13.75h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1 -1.5 1.5h-3.5a1.5 1.5 0 0 1 -1.5 -1.5v-3.5a1.5 1.5 0 0 1 1.5 -1.5z M15.25 13.75h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1 -1.5 1.5h-3.5a1.5 1.5 0 0 1 -1.5 -1.5v-3.5a1.5 1.5 0 0 1 1.5 -1.5z",
+  "bell": "M6 16.75V11a6 6 0 0 1 12 0v5.75l1.75 1.75H4.25z M10 21a2 2 0 0 0 4 0",
+  "person": "M12 8.25m-3.75 0a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0 M4.75 20.25a7.25 7.25 0 0 1 14.5 0",
+  "calendar": "M5.75 5h12.5a2 2 0 0 1 2 2v11.25a2 2 0 0 1 -2 2h-12.5a2 2 0 0 1 -2 -2v-11.25a2 2 0 0 1 2 -2z M3.75 10h16.5 M8 3v4 M16 3v4",
+  "sparkles": "M 10.5 5.25 c 0.6 4.35 2.4 6.15 6.75 6.75 -4.35 0.6 -6.15 2.4 -6.75 6.75 -0.6 -4.35 -2.4 -6.15 -6.75 -6.75 4.35 -0.6 6.15 -2.4 6.75 -6.75 z M 18.75 2.625 v 4.5 M 16.5 4.875 h 4.5",
+  "plus": "M12 4.75v14.5 M4.75 12h14.5",
+};
+
+/** Default icon size for an area, e.g. AppShell railSize="lg" sets "xl" for the rail. */
+export const IconSizeContext = createContext(undefined);
+
 /**
  * Icon
  * @param {"check"|"close"|"chevron-down"|"chevron-right"|"search"|"plus"|"info"|"warning"|"menu"|"external"|"help"|"error"|"star"|"heart"|"calendar"|"location"|"person"|"phone"|"mail"|"cart"|"credit-card"|"arrow-right"|"maximize"|"minimize"|"download"|"copy"|"trash"|"eye"|"folder"|"file"|"image"|"video"|"clock"|"send"|"fork"|"regenerate"|"rewind"|"dots"|"home"|"chat"|"tasks"|"workflow"|"bolt"|"files"|"settings"|"sliders"|"sidebar"|"panel-right"|"panel-right-open"|"panel-right-close"|"arrow-left"|"chevron-left"|"chevron-up"|"pen"|"link"|"folder-open"|"circle-check"|"circle-x"|"circle"|"loader"|"globe"|"terminal"|"plug"|"canvas"|"flow"|"code"|"git-branch"|"git-commit"|"git-merge"|"git-pull-request"|"diff"|"bug"|"database"|"server"|"cloud"|"package"|"cpu"|"play"|"pause"|"stop"|"upload"|"filter"|"lock"|"key"|"shield"|"bell"|"sparkles"|"layers"|"hash"|"monitor"|"laptop"|"smartphone"|"tablet"|"keyboard"|"mouse"|"printer"|"hard-drive"|"memory"|"usb"|"headphones"|"mic"|"battery"|"power"|"wifi"|"wifi-off"|"bluetooth"|"signal"|"router"|"network"|"browser"|"activity"|"qr-code"|"gauge"|"sort"|"sort-asc"|"sort-desc"|"arrow-up"|"arrow-down"|"forward"|"reply"|"share"|"toggle-on"|"toggle-off"|"minus"|"undo"|"redo"|"refresh"|"save"|"eye-off"|"dots-vertical"|"grip"|"pin"|"bookmark"|"tag"|"archive"|"log-in"|"log-out"|"zoom-in"|"zoom-out"|"list"|"grid"|"clipboard"|"move"} name
- * @param {number|string} size  overrides the token size
+ * @param {number|string} size  "xl" = big nav icon (24-grid art, --icon-xl); any other value overrides the width and height
  * @param {"default"|"muted"|"primary"|"attention"|"success"|"danger"} tone
  * @param {boolean} spin  rotate continuously (.icon-spin), e.g. name="loader" for a running state
  */
 export default function Icon({ name, size, tone = "default", spin = false, className = "", ...props }) {
-  const d = PATHS[name] || "";
+  const ctxSize = useContext(IconSizeContext);
+  const sz = size ?? ctxSize;
+  const xl = sz === "xl";
+  const big = xl && PATHS_24[name];
+  const d = big || PATHS[name] || "";
+  // xl keeps the line at 1.75 / 24 of the icon size: 24-grid art uses 1.75, 16-grid art uses 1.75 × 16 / 24.
+  const sw = xl ? (big ? 1.75 : 1.1667) : 1.5;
   return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
-      className={["icon", tone !== "default" ? `icon-${tone}` : "", spin ? "icon-spin" : "", className].filter(Boolean).join(" ")}
-      style={size ? { width: size, height: size } : undefined}
+    <svg viewBox={big ? "0 0 24 24" : "0 0 16 16"} fill="none" aria-hidden="true"
+      className={["icon", xl ? "icon-xl" : "", tone !== "default" ? `icon-${tone}` : "", spin ? "icon-spin" : "", className].filter(Boolean).join(" ")}
+      style={sz && !xl ? { width: sz, height: sz } : undefined}
       {...props}>
-      <path d={d} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

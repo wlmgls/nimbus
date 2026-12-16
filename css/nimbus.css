@@ -420,6 +420,7 @@ table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; over
 .icon { width: var(--icon-md); height: var(--icon-md); display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .icon-sm { width: var(--icon-sm); height: var(--icon-sm); }
 .icon-lg { width: var(--icon-lg); height: var(--icon-lg); }
+.icon-xl { width: var(--icon-xl); height: var(--icon-xl); }
 .icon-muted { color: var(--muted); }
 .icon-primary { color: var(--primary); }
 .icon-attention { color: var(--status-attention); }
@@ -803,6 +804,11 @@ button.chip-main { cursor: pointer; }
 .app-rail-item:hover { background: var(--bg-hover); color: var(--text-strong); }
 .app-rail-item:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 .app-rail-item.is-active { background: var(--primary-soft); color: var(--primary); }
+/* Big rail (AppShell railSize="lg"): 4rem wide, 2.5rem buttons, xl icons drawn on a 24 grid.
+   At an 18px root that is a 72px rail, 45px buttons and 25px icons. */
+.app-rail-lg { width: 4rem; gap: var(--sp-2); padding: var(--sp-3) 0; }
+.app-rail-lg .app-rail-item { width: 2.5rem; height: 2.5rem; border-radius: var(--radius-xl); }
+.app-rail-lg .app-rail-item > svg { width: var(--icon-xl); height: var(--icon-xl); }
 .app-sidebar { --surface-bg: var(--bg-elev); width: 17.5rem; flex: none; display: flex; flex-direction: column; min-height: 0; overflow: auto; background: var(--bg-elev); border: 1px solid var(--border-strong); border-right-color: var(--divider); border-radius: var(--radius-xl) 0 0 var(--radius-xl); box-shadow: var(--shadow-panel); clip-path: inset(-2rem 0 -2rem -2rem); }
 .app-sidebar .list-item.is-selected, .app-sidebar .nav-item.is-active { background: var(--bg-selected); box-shadow: none; }
 .app-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); box-shadow: var(--shadow-panel); overflow: hidden; }

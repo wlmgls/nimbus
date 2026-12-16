@@ -13,7 +13,7 @@
 | Overlay | `:root` | `--scrim` |
 | Motion | `:root` | `--ease`, `--dur` |
 | Layout | `:root` | `--bp-*`, `--container-*`, `--z-*`, `--control-sm/md/lg` (button / input / select height), `--modal-sm/md/lg` (dialog width), `--dot-sm/md/lg` (status dot size) |
-| Icon | `:root` | `--icon-sm/md/lg` |
+| Icon | `:root` | `--icon-sm/md/lg/xl` |
 | Data-viz | `:root` (`dark` theme overrides `--chart-1…4` and `--chart-ink-1…4`) | `--chart-1 … --chart-8`, `--chart-ink-1 … --chart-ink-4` |
 
 ## Type roles

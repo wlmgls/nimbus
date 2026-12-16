@@ -229,7 +229,7 @@ export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> { si
 export const Spinner: React.FC<SpinnerProps>;
 
 export type IconTone = "default" | "muted" | "primary" | "attention" | "success" | "danger";
-export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; size?: number | string; tone?: IconTone; /** Rotate continuously (.icon-spin), e.g. with name="loader". */ spin?: boolean; }
+export interface IconProps extends React.SVGAttributes<SVGSVGElement> { name: IconName; /** "xl" = big nav icon (--icon-xl, 24-grid art where drawn); a number or CSS length sets width and height. Inside AppShell railSize="lg" the default is "xl". */ size?: "xl" | number | string; tone?: IconTone; /** Rotate continuously (.icon-spin), e.g. with name="loader". */ spin?: boolean; }
 export type IconName =
   | "check" | "close" | "chevron-down" | "chevron-right" | "search" | "plus" | "info" | "warning" | "menu" | "external"
   | "help" | "error" | "star" | "heart" | "calendar" | "location" | "person" | "phone" | "mail" | "cart" | "credit-card" | "arrow-right"
@@ -253,6 +253,8 @@ export type IconName =
   | "pin" | "bookmark" | "tag" | "archive" | "log-in" | "log-out"
   | "zoom-in" | "zoom-out" | "list" | "grid" | "clipboard" | "move";
 export const Icon: React.FC<IconProps>;
+/** Default Icon size for a subtree; AppShell railSize="lg" provides "xl" for its rail. */
+export const IconSizeContext: React.Context<IconProps["size"] | undefined>;
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: "xs" | "sm" | "md" | "lg"; variant?: "ghost" | "outline" | "primary"; tone?: "default" | "inverse"; shape?: "circle" | "square"; active?: boolean; label?: string;
@@ -368,6 +370,8 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   header?: React.ReactNode;
   /** panel (default): sidebar and main share one framed white panel; split: sidebar on the page background, main alone is a card. */
   layout?: "panel" | "split";
+  /** "lg" = big rail: 4rem wide, 2.5rem buttons, xl icons. Default "md". */
+  railSize?: "md" | "lg";
 }
 export const AppShell: React.FC<AppShellProps>;
 export interface AppRailItemProps extends React.HTMLAttributes<HTMLElement> {
