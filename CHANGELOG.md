@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **`canvas` at xl**: a 24-grid drawing (a board with three linked nodes, stroke 1.75 like the other big nav icons), so a big rail's canvas entry matches home, chat and the rest. The 16-grid `canvas` is unchanged.
 - **Lighter line on labeled big rail icons**: new token `--rail-lg-label-stroke` (1.5 on the 24 grid, about 1.6px at 26px; was 1.75, about 1.9px). The icon size stays 26px; only the line is thinner, so the icons no longer look heavier than the 12px labels. 16-grid icons in the labeled rail get the same px width. The unlabeled big rail keeps 1.75.
 - **6 icons**: `file-sheet`, `file-text`, `file-pdf`, `file-slides` (file types, same outline as `file`) and `volume`, `volume-off` (mute and unmute). 149 icons in all.
 - **`iconSvg(name, options)`**: returns the `<svg>` that `<Icon />` renders as an HTML string, for markdown renderers and other string-built HTML. Same classes, `aria-hidden`, size and tone; throws on an unknown name. No React, so `nimbus-ds/icons` (new export) runs in plain Node. Also exports `ICON_NAMES`. The icon drawings moved from `Icon.jsx` to `react/icons.js`, which both use.
