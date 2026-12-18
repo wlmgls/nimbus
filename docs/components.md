@@ -111,7 +111,7 @@ Legend: **V** = variants · **S** = states · **A11y** = accessibility notes.
 
 ### Icon
 `<Icon name size tone>` · class `.icon .icon-{sm|lg|xl} .icon-{muted|primary|attention|success|danger}` · sizes from `--icon-sm|md|lg|xl`
-- Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external, help, error, star, heart, calendar, location, person, phone, mail, cart, credit-card, arrow-right, maximize, minimize, download, copy, trash, eye, folder, file, image, video, clock, send, fork, regenerate, rewind, dots, home, chat, tasks, workflow, bolt, files, settings, sliders, sidebar, panel-right, panel-right-open, panel-right-close, arrow-left, chevron-left, chevron-up, pen, link, folder-open, circle-check, circle-x, circle, loader, globe, terminal, plug, canvas, flow, code, git-branch, git-commit, git-merge, git-pull-request, diff, bug, database, server, cloud, package, cpu, play, pause, stop, upload, filter, lock, key, shield, bell, sparkles, layers, hash, monitor, laptop, smartphone, tablet, keyboard, mouse, printer, hard-drive, memory, usb, headphones, mic, battery, power, wifi, wifi-off, bluetooth, signal, router, network, browser, activity, qr-code, gauge, sort, sort-asc, sort-desc, arrow-up, arrow-down, forward, reply, share, toggle-on, toggle-off, minus, undo, redo, refresh, save, eye-off, dots-vertical, grip, pin, bookmark, tag, archive, log-in, log-out, zoom-in, zoom-out, list, grid, clipboard, move, file-sheet, file-text, file-pdf, file-slides, volume, volume-off. All are 16px line icons (1.5 stroke, round caps). `aria-hidden` by default. `spin` adds `.icon-spin` (continuous rotation, stops under reduced motion), e.g. `<Icon name="loader" spin />`.
+- Names: check, close, chevron-down, chevron-right, search, plus, info, warning, menu, external, help, error, star, heart, calendar, location, person, phone, mail, cart, credit-card, arrow-right, maximize, minimize, download, copy, trash, eye, folder, file, image, video, clock, send, fork, regenerate, rewind, dots, home, chat, tasks, workflow, bolt, files, settings, sliders, sidebar, panel-right, panel-right-open, panel-right-close, arrow-left, chevron-left, chevron-up, pen, link, folder-open, circle-check, circle-x, circle, loader, globe, terminal, plug, canvas, flow, code, git-branch, git-commit, git-merge, git-pull-request, diff, bug, database, server, cloud, package, cpu, play, pause, stop, upload, filter, lock, key, shield, bell, sparkles, layers, hash, monitor, laptop, smartphone, tablet, keyboard, mouse, printer, hard-drive, memory, usb, headphones, mic, battery, power, wifi, wifi-off, bluetooth, signal, router, network, browser, activity, qr-code, gauge, sort, sort-asc, sort-desc, arrow-up, arrow-down, forward, reply, share, toggle-on, toggle-off, minus, undo, redo, refresh, save, eye-off, dots-vertical, grip, pin, bookmark, tag, archive, log-in, log-out, zoom-in, zoom-out, list, grid, clipboard, move, file-sheet, file-text, file-pdf, file-slides, volume, volume-off, circle-bolt, circle-dashed, circle-pause, circle-stop, circle-limit. All are 16px line icons (1.5 stroke, round caps). `aria-hidden` by default. `spin` adds `.icon-spin` (continuous rotation, stops under reduced motion), e.g. `<Icon name="loader" spin />`.
 - Similar pairs: `regenerate` (redo an AI answer) vs `refresh` (reload data); `fork` (branch a conversation) vs `git-branch` (code branches); `menu` (open navigation) vs `list` (list view); `maximize`/`minimize` (window or panel size) vs `zoom-in`/`zoom-out` (content scale); `send` (send a message) vs `forward` (pass a message on) vs `share` vs `external` (open elsewhere).
 - **Big nav icons** (`size="xl"`, `--icon-xl` = 1.375rem, about 25px at an 18px root): for a big rail or other large entry points. Scaling the 16px art up thickens the line and looks soft, so these 17 are redrawn on a 24 grid: home, chat, clock, workflow, bolt, files, settings, tasks, folder, search, grid, bell, person, calendar, sparkles, plus, canvas. Other names still work at xl; they reuse the 16px drawing with a thinner stroke, so the line weight matches. Don't stretch icons with CSS `zoom`, `transform: scale()` or as images; set the size instead.
 - **File types**: `file` (any file), `file-text` (docx, md, txt), `file-sheet` (xlsx, xls, csv, tsv), `file-pdf` (pdf), `file-slides` (pptx), plus `image` and `code`. The five file icons share one outline, so they read as a set side by side. `volume` / `volume-off` are mute and unmute.
@@ -128,6 +128,29 @@ classes `.count-badge .count-badge-{running|attention|error|paused|done}` (no mo
 `<StatusDot status variant size halo label>` · classes `.status-dot .status-dot-{running|unread|attention|error|paused|done|neutral} .status-dot-{md|lg} .status-dot-ring .status-dot-spin .status-dot-halo`
 - **V**: `status` running / unread / attention / error / paused / done / neutral (default, `--subtle`), colors from `--status-*`; `variant` solid (default) / ring (outlined) / spin (rotating arc, `.status-dot-track` + `.status-dot-arc` svg). `size` sm (default, `--dot-sm`) / md / lg applies to solid only: ring is always `--dot-lg`, spin always `--icon-sm`. `halo` adds a 3px ring of `--status-done-halo` / `--status-attention-halo` / `--status-error-halo` for done / attention / error only, and never for spin.
 - **A11y**: with `label` the dot is `role="img"` + `aria-label`; without it, `aria-hidden="true"`. The spin animation stops under `prefers-reduced-motion`.
+
+### StatusIcon
+`<StatusIcon status size label>` · `statusIconSvg(status, options)` · classes `.status-icon .status-icon-{idle|queued|running|loading|background|pending|warning|failed|paused|limit|stopped|done}`
+- **What it is for**: a run state, "what is the situation now". Each state is one circle-framed mark in one colour, so a list of tasks reads at a glance. Actions ("what happens if I press it") are not states: use plain `play`, `pause`, `stop`, `refresh`, `close` icons in the text colour, inside buttons.
+
+| status | label | icon | colour | matching StatusDot |
+|---|---|---|---|---|
+| idle | 未开始 | circle | `--subtle` | neutral |
+| queued | 排队中 | clock | `--status-paused` | paused |
+| running | 运行中 | circle-bolt | `--status-running` | running |
+| loading | 加载中 | loader (spins) | `--status-running` | running (spin) |
+| background | 后台中 | circle-dashed | `--info` | running |
+| pending | 待确认 | error (! in a circle) | `--status-attention` | attention |
+| warning | 有异常 | warning | `--status-error` | error |
+| failed | 已失败 | circle-x | `--status-error` | error |
+| paused | 已暂停 | circle-pause | `--status-paused` | paused |
+| limit | 达上限 | circle-limit (top line, arrow up) | `--status-attention` | attention |
+| stopped | 已停止 | circle-stop | `--status-paused` | paused |
+| done | 已完成 | circle-check | `--status-done` | done |
+
+- **V**: `size` as Icon (default `--icon-md`; `"xl"` for the big rail). `loading` always spins and stops under `prefers-reduced-motion`. An unknown `status` throws.
+- **A11y**: with `label` the svg is `role="img"` + `aria-label`; without it, `aria-hidden="true"` (put the state in nearby text instead).
+- **String form**: `statusIconSvg(status, { size, label, className, attrs })` returns the same `<svg>` for HTML built as text (also from `nimbus-ds/icons`). `STATUS_ICONS` maps each state to its icon name; `STATUS_NAMES` lists the states.
 
 ### Hint
 `<Hint icon tone>` · classes `.hint .hint-{warning|danger|success} .hint-ic .hint-text`

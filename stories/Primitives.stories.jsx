@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IconButton, ListItem, SectionLabel, StatusDot, Hint, Chip, SegmentedControl, Icon, Toolbar, CardActions } from "../react/index.js";
+import { IconButton, ListItem, SectionLabel, StatusDot, StatusIcon, Hint, Chip, SegmentedControl, Icon, Toolbar, CardActions } from "../react/index.js";
 
 export default { title: "Primitives", tags: ["autodocs"] };
 
@@ -75,6 +75,19 @@ export const SectionLabels = {
     <div style={{ maxWidth: 320 }}>
       <SectionLabel count={3} actions={<IconButton size="xs" label="新建"><Icon name="plus" /></IconButton>}>置顶</SectionLabel>
       <SectionLabel count={0}>最近</SectionLabel>
+    </div>
+  ),
+};
+
+export const StatusIcons = {
+  render: () => (
+    <div style={{ display: "grid", gap: 16 }}>
+      <div style={row}>
+        {["idle", "queued", "running", "loading", "background", "pending", "warning", "failed", "paused", "limit", "stopped", "done"].map((s) => <StatusIcon key={s} status={s} label={s} />)}
+      </div>
+      <div style={row}>
+        {["play", "pause", "stop", "refresh", "close"].map((n) => <Icon key={n} name={n} />)}
+      </div>
     </div>
   ),
 };

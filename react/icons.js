@@ -150,6 +150,11 @@ export const PATHS = {
   "file-slides": "M9 2.5H4.5a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V5.5z M9 2.5v3h3 M6.5 12v-2 M9.5 12v-4",
   "volume": "M2.25 6.5v3a.5.5 0 0 0 .5.5h1.75l3 2.5v-9l-3 2.5H2.75a.5.5 0 0 0-.5.5z M10 6a2.75 2.75 0 0 1 0 4 M12 4a5.5 5.5 0 0 1 0 8",
   "volume-off": "M2.25 6.5v3a.5.5 0 0 0 .5.5h1.75l3 2.5v-9l-3 2.5H2.75a.5.5 0 0 0-.5.5z M10.25 6.25l3.5 3.5 M13.75 6.25l-3.5 3.5",
+  "circle-bolt": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M8.75 4.75L6.25 8.5h3.5l-2.5 3.75",
+  "circle-dashed": "M8.63 2.03A6 6 0 0 1 11.78 3.34 M12.66 4.22A6 6 0 0 1 13.97 7.37 M13.97 8.63A6 6 0 0 1 12.66 11.78 M11.78 12.66A6 6 0 0 1 8.63 13.97 M7.37 13.97A6 6 0 0 1 4.22 12.66 M3.34 11.78A6 6 0 0 1 2.03 8.63 M2.03 7.37A6 6 0 0 1 3.34 4.22 M4.22 3.34A6 6 0 0 1 7.37 2.03 M8 8m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0",
+  "circle-pause": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M6.75 6v4 M9.25 6v4",
+  "circle-stop": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M6.75 6h2.5a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1 -.75.75h-2.5a.75.75 0 0 1 -.75 -.75v-2.5a.75.75 0 0 1 .75 -.75z",
+  "circle-limit": "M8 8m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M5.75 5.5h4.5 M8 11.25V7.75 M6.5 9.25L8 7.75l1.5 1.5",
 };
 
 /** 24-grid versions for size="xl" (big nav icons). Other names fall back to the 16-grid path with a matching thinner stroke. */
@@ -222,4 +227,54 @@ export function iconSvg(name, options = {}) {
   const style = p.style ? ` style="width:${esc(len(p.style.width))};height:${esc(len(p.style.height))}"` : "";
   return `<svg viewBox="${p.viewBox}" fill="none" aria-hidden="true" class="${esc(p.className)}"${style}${extra}>`
     + `<path d="${p.d}" stroke="currentColor" stroke-width="${p.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+}
+
+
+/**
+ * The run-state set: each state is one circle-framed icon in one status colour (.status-icon-{state}).
+ * Actions (play, pause, stop, refresh, close) stay plain icons in the text colour, inside buttons.
+ */
+export const STATUS_ICONS = Object.freeze({
+  idle: "circle",
+  queued: "clock",
+  running: "circle-bolt",
+  loading: "loader",
+  background: "circle-dashed",
+  pending: "error",
+  warning: "warning",
+  failed: "circle-x",
+  paused: "circle-pause",
+  limit: "circle-limit",
+  stopped: "circle-stop",
+  done: "circle-check",
+});
+
+/** Every run state, in the order above. */
+export const STATUS_NAMES = Object.freeze(Object.keys(STATUS_ICONS));
+
+/** The parts of one status icon, shared by <StatusIcon /> and statusIconSvg(). loading always spins. */
+export function statusIconParts(status, { className = "" } = {}) {
+  if (typeof status !== "string" || !Object.prototype.hasOwnProperty.call(STATUS_ICONS, status)) {
+    throw new Error(`nimbus status icon: unknown status "${status}"`);
+  }
+  return {
+    name: STATUS_ICONS[status],
+    spin: status === "loading",
+    className: ["status-icon", `status-icon-${status}`, className].filter(Boolean).join(" "),
+  };
+}
+
+/**
+ * statusIconSvg — the same <svg> as <StatusIcon status=… />, as an HTML string.
+ * @param {string} status  one of STATUS_NAMES; unknown states throw
+ * @param {{ size?: "xl"|number|string, label?: string, className?: string, attrs?: Record<string, string|number|boolean> }} [options]
+ *   label: accessible name; the svg then gets role="img" and aria-label instead of aria-hidden
+ * @returns {string}
+ */
+export function statusIconSvg(status, options = {}) {
+  const { size, label, className, attrs } = options;
+  const p = statusIconParts(status, { className });
+  if (!label) return iconSvg(p.name, { size, spin: p.spin, className: p.className, attrs });
+  const svg = iconSvg(p.name, { size, spin: p.spin, className: p.className, attrs: { role: "img", "aria-label": label, ...attrs } });
+  return svg.replace(' aria-hidden="true"', "");
 }

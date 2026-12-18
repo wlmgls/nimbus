@@ -252,7 +252,8 @@ export type IconName =
   | "redo" | "refresh" | "save" | "eye-off" | "dots-vertical" | "grip"
   | "pin" | "bookmark" | "tag" | "archive" | "log-in" | "log-out"
   | "zoom-in" | "zoom-out" | "list" | "grid" | "clipboard" | "move"
-  | "file-sheet" | "file-text" | "file-pdf" | "file-slides" | "volume" | "volume-off";
+  | "file-sheet" | "file-text" | "file-pdf" | "file-slides" | "volume" | "volume-off"
+  | "circle-bolt" | "circle-dashed" | "circle-pause" | "circle-stop" | "circle-limit";
 export const Icon: React.FC<IconProps>;
 export interface IconSvgOptions {
   /** Same as Icon size: "xl" = big nav icon; a number (px) or CSS length sets width and height. */
@@ -315,6 +316,16 @@ export interface StatusDotProps extends React.HTMLAttributes<HTMLSpanElement> {
   status?: DotStatus; variant?: "solid" | "ring" | "spin"; size?: "sm" | "md" | "lg"; halo?: boolean; label?: string;
 }
 export const StatusDot: React.FC<StatusDotProps>;
+
+export type RunStatus = "idle" | "queued" | "running" | "loading" | "background" | "pending" | "warning" | "failed" | "paused" | "limit" | "stopped" | "done";
+export interface StatusIconProps extends React.SVGAttributes<SVGSVGElement> {
+  status?: RunStatus; size?: "xl" | number | string; label?: string;
+}
+export const StatusIcon: React.FC<StatusIconProps>;
+export interface StatusIconSvgOptions { size?: "xl" | number | string; label?: string; className?: string; attrs?: Record<string, string | number | boolean | null | undefined>; }
+export function statusIconSvg(status: RunStatus, options?: StatusIconSvgOptions): string;
+export const STATUS_ICONS: Readonly<Record<RunStatus, IconName>>;
+export const STATUS_NAMES: readonly RunStatus[];
 
 export interface HintProps extends React.HTMLAttributes<HTMLParagraphElement> { icon?: React.ReactNode; tone?: "default" | "warning" | "danger" | "success"; }
 export const Hint: React.FC<HintProps>;

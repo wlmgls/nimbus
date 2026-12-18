@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **`StatusIcon` and the run-state set**: 12 states (idle, queued, running, loading, background, pending, warning, failed, paused, limit, stopped, done), each one circle-framed icon in one status colour (`.status-icon-{state}`). New icons `circle-bolt`, `circle-dashed`, `circle-pause`, `circle-stop`, `circle-limit`; the rest reuse `circle`, `clock`, `loader`, `error`, `warning`, `circle-x`, `circle-check`. `statusIconSvg()`, `STATUS_ICONS` and `STATUS_NAMES` give the same for string-built HTML (also from `nimbus-ds/icons`). Actions stay plain icons (`play`, `pause`, `stop`, `refresh`, `close`). 154 icons in all.
 - **`canvas` at xl**: a 24-grid drawing (a board with three linked nodes, stroke 1.75 like the other big nav icons), so a big rail's canvas entry matches home, chat and the rest. The 16-grid `canvas` is unchanged.
 - **Lighter line on labeled big rail icons**: new token `--rail-lg-label-stroke` (1.5 on the 24 grid, about 1.6px at 26px; was 1.75, about 1.9px). The icon size stays 26px; only the line is thinner, so the icons no longer look heavier than the 12px labels. 16-grid icons in the labeled rail get the same px width. The unlabeled big rail keeps 1.75.
 - **6 icons**: `file-sheet`, `file-text`, `file-pdf`, `file-slides` (file types, same outline as `file`) and `volume`, `volume-off` (mute and unmute). 149 icons in all.
