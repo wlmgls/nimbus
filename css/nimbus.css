@@ -704,6 +704,14 @@ button.list-item-main:focus-visible::after { box-shadow: var(--shadow-focus-sm);
 .status-dot-halo.status-dot-done { box-shadow: 0 0 0 3px var(--status-done-halo); }
 .status-dot-halo.status-dot-attention { box-shadow: 0 0 0 3px var(--status-attention-halo); }
 .status-dot-halo.status-dot-error { box-shadow: 0 0 0 3px var(--status-error-halo); }
+/* StatusIcon: one run state, circle-framed icon in its status colour */
+.status-icon-idle { color: var(--subtle); }
+.status-icon-queued, .status-icon-paused, .status-icon-stopped { color: var(--status-paused); }
+.status-icon-running, .status-icon-loading { color: var(--status-running); }
+.status-icon-background { color: var(--info); }
+.status-icon-pending, .status-icon-limit { color: var(--status-attention); }
+.status-icon-warning, .status-icon-failed { color: var(--status-error); }
+.status-icon-done { color: var(--status-done); }
 
 /* ---------------- Hint ---------------- */
 .hint { display: flex; align-items: center; gap: var(--sp-1); margin: 0; font-size: var(--fs-xs); color: var(--muted); }
