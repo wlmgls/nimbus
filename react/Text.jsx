@@ -1,7 +1,7 @@
 /**
  * Text — typography primitive. Each variant is a type role (size + line height + weight).
  * @param {"display"|"page"|"heading"|"title-lg"|"title"|"body"|"label"|"ui"|"caption"} variant
- * @param {"default"|"muted"|"strong"|"subtle"|"attention"|"success"|"danger"} tone
+ * @param {"default"|"inherit"|"muted"|"strong"|"subtle"|"attention"|"success"|"danger"} tone  inherit: the parent's colour (default already inherits inside buttons, chips, tabs and other controls)
  * @param {"regular"|"medium"|"semibold"} weight
  * @param {React.ElementType} as  defaults to "div" for display / page / heading / title-lg / title, "span" otherwise
  * @param {boolean} truncate  single-line ellipsis

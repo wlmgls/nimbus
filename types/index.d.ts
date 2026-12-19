@@ -420,7 +420,7 @@ export const AppRailItem: React.FC<AppRailItemProps>;
 export const AppRailSpacer: React.FC;
 
 export type TextVariant = "display" | "page" | "heading" | "title-lg" | "title" | "body" | "label" | "ui" | "caption";
-export type TextTone = "default" | "muted" | "strong" | "subtle" | "attention" | "success" | "danger";
+export type TextTone = "default" | "inherit" | "muted" | "strong" | "subtle" | "attention" | "success" | "danger";
 export type TextWeight = "regular" | "medium" | "semibold";
 export interface TextProps extends React.HTMLAttributes<HTMLElement> {
   variant?: TextVariant;
