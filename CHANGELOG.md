@@ -6,6 +6,12 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Changed
 
+- **Misty light themes, less glare (Stripe, Pink, Neutral, Mint)**: each light theme is one step dimmer. The page `--bg` and sidebar `--bg-subtle` keep a light tint of the theme colour, the main area and cards (`--bg-elev`) move from pure white to a misty white, and borders, dividers, hover, selection, inset, table head and segmented fills follow.
+  - Stripe: `--bg` #e6e6ee, `--bg-elev` #f5f5f9; buttons keep #463dc7.
+  - Pink: `--bg` #f1e3e8, `--bg-elev` #faf5f7; buttons slightly less saturated (`--btn-bg` #b2477a, was #c03a75).
+  - Neutral: `--bg` #e6e6e3, `--bg-elev` #f6f6f4; buttons keep warm charcoal.
+  - Mint: `--bg` #e4ebe8, `--bg-elev` #f4f7f6; button mint less saturated (`--btn-bg` #3cc7a3, was #4ddfb8).
+  Links, focus rings and other `--primary` uses are unchanged. Oat, Clay and Dark are unchanged.
 - **Calmer button colours, set per theme**: buttons now read new `--btn-*` tokens (`--btn-bg`, `--btn-bg-hover`, `--btn-bg-active`, `--btn-fg`, `--btn-soft`, `--btn-soft-text`, `--btn-edge`) instead of the `--primary-*` set directly, so a theme can give its buttons a calmer colour without changing links, progress bars or selection. Stripe keeps its indigo one step darker (`#463dc7`), Neutral uses a warm charcoal (`#302b27`) and Oat a cocoa brown (`#6b4f3a`), so the three no longer look alike. Pink, Mint, Clay and Dark map the tokens to their primary colours as before. All pairs are in the contrast audit.
 - **Buttons follow the theme colour**: `primary` is now the theme colour (`--primary-bg` / `--on-primary`, was the `--text-strong` ink fill), `secondary` the soft theme tint (`--primary-soft` / `--primary-soft-text`, no edge), `accent` a theme-colour outline, `ghost` theme-colour text. Disabled buttons show a faint theme tint with faded text instead of an empty outlined pill. `IconButton variant="primary"` matches. Danger, danger-quiet and inverse are unchanged.
 
