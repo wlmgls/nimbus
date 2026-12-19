@@ -4,6 +4,10 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+### Changed
+
+- **Buttons follow the theme colour**: `primary` is now the theme colour (`--primary-bg` / `--on-primary`, was the `--text-strong` ink fill), `secondary` the soft theme tint (`--primary-soft` / `--primary-soft-text`, no edge), `accent` a theme-colour outline, `ghost` theme-colour text. Disabled buttons show a faint theme tint with faded text instead of an empty outlined pill. `IconButton variant="primary"` matches. Danger, danger-quiet and inverse are unchanged.
+
 ### Fixed
 
 - **Alert with long text and several actions**: the body now shrinks and wraps long strings (paths, URLs), and `.alert-action` is a flex row with a gap (`--sp-2`, `--sp-1` in `.alert-sm`), so buttons no longer touch or spill past the frame. When the body can't keep 12em beside the action, the action moves to its own line.
