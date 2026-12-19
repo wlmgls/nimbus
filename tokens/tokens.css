@@ -84,9 +84,9 @@
 /* -------- Light theme : Stripe (also the default when <html> has no data-theme) -------- */
 :root, [data-theme="light"] {
   --color-scheme: light; color-scheme: light;
-  --bg: #f7f7fb; --bg-subtle: #f1f1f8; --bg-elev: #ffffff; --bg-muted: #ececf5;
+  --bg: #e6e6ee; --bg-subtle: #ededf3; --bg-elev: #f5f5f9; --bg-muted: #dcdce8;
   --bg-overlay: var(--bg-elev);   /* menus, popovers, dialogs */
-  --border: #e6e6f0; --border-strong: #d9d9e6;
+  --border: #d7d7e3; --border-strong: #c6c6d6;
   --text-strong: #1e1c35; --text: #44425c; --muted: #605d78; --subtle: #9a98b0;
   --primary: #5146e5; --primary-hover: #4138c4; --primary-active: #3830ab; --on-primary: #fff; --on-danger: #fff;
   --primary-bg: #5146e5;   /* solid fill, white text 6.25:1 */
@@ -102,15 +102,15 @@
   --shadow-input: 0 2px 10px rgba(50, 45, 90, .08);
   --shadow-seg: 0 2px 5px rgba(50, 45, 90, .08), 0 1px 1px rgba(0, 0, 0, .04); --shadow-composer: 0 2px 10px rgba(50, 45, 90, .08);
   --shadow-focus: 0 0 0 3px var(--ring); --shadow-focus-sm: 0 0 0 2px var(--ring);
-  --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
-  --btn-bg: #463dc7; --btn-bg-hover: #3b33ab; --btn-bg-active: #332c94; --btn-fg: #ffffff; --btn-soft: #eae8fd; --btn-soft-text: #3d34b8; --btn-edge: #5146e5;
+  --btn-secondary-bg: #f5f5f9; --btn-secondary-border: var(--border-strong);
+  --btn-bg: #463dc7; --btn-bg-hover: #3b33ab; --btn-bg-active: #332c94; --btn-fg: #ffffff; --btn-soft: #e1dff7; --btn-soft-text: #3d34b8; --btn-edge: #5146e5;
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
   --status-error: #d93b3b; --status-paused: #8a88a2; --status-done: #2e9e5b;
-  --divider: #ececf4; --bg-hover: #ededf6; --bg-selected: #e7e6f4; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --divider: #dfdfe9; --bg-hover: #e4e4ee; --bg-selected: #dcdbee; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
   --on-status-running: #ffffff; --on-status-unread: #1e1c35; --on-status-attention: #1e1c35;
   --on-status-error: #ffffff; --on-status-paused: #1e1c35; --on-status-done: #1e1c35;
-  --table-head-bg: #fafafd;   /* table header fill, a shade off --bg-elev */
-  --text-prose: #3a3852; --bg-inset: #efeff6; --seg-on: #ffffff; --timeline-tick: #d9d9e6; --send-disabled: #d9d9e6;
+  --table-head-bg: #f0f0f5;   /* table header fill, a shade off --bg-elev */
+  --text-prose: #3a3852; --bg-inset: #e2e2ec; --seg-on: #f5f5f9; --timeline-tick: #d9d9e6; --send-disabled: #d9d9e6;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
 
@@ -155,9 +155,9 @@
 /* -------- Pink theme : soft rose (light) -------- */
 [data-theme="pink"] {
   --color-scheme: light; color-scheme: light;
-  --bg: #fbeff3; --bg-subtle: #fdf5f8; --bg-elev: #ffffff; --bg-muted: #f6d7e3;
+  --bg: #f1e3e8; --bg-subtle: #f5ebef; --bg-elev: #faf5f7; --bg-muted: #eed8e1;
   --bg-overlay: var(--bg-elev);
-  --border: #f2dce4; --border-strong: #edcfda;
+  --border: #e8d3db; --border-strong: #dcc1cc;
   --text-strong: #3e1f2d; --text: #5c3a49; --muted: #7d5566; --subtle: #9a7584;
   --primary: #e0528c; --primary-hover: #a82f63; --primary-active: #8f2754; --on-primary: #fff; --on-danger: #fff;
   --primary-bg: #c03a75;   /* deeper rose than the accent so white text reads (5.1:1) */
@@ -174,24 +174,24 @@
   --shadow-input: 0 2px 10px rgba(200, 60, 120, .12);
   --shadow-seg: 0 1px 2px rgba(200, 60, 120, .12); --shadow-composer: 0 8px 28px rgba(200, 60, 120, .10);
   --shadow-focus: 0 0 0 3px var(--ring); --shadow-focus-sm: 0 0 0 2px var(--ring);
-  --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
-  --btn-bg: var(--primary-bg); --btn-bg-hover: var(--primary-hover); --btn-bg-active: var(--primary-active); --btn-fg: var(--on-primary); --btn-soft: var(--primary-soft); --btn-soft-text: var(--primary-soft-text); --btn-edge: var(--primary);
+  --btn-secondary-bg: #faf5f7; --btn-secondary-border: var(--border-strong);
+  --btn-bg: #b2477a; --btn-bg-hover: #9d3d6b; --btn-bg-active: #8a355e; --btn-fg: var(--on-primary); --btn-soft: #f3dde7; --btn-soft-text: var(--primary-soft-text); --btn-edge: var(--primary);
   --status-running: var(--primary); --status-unread: #9b6bda; --status-attention: #e39a3b; --status-attention-halo: #fbe3cc;
   --status-error: #c42b3e; --status-paused: #9a7584; --status-done: #2e9e6b;
-  --divider: #f5e4eb; --bg-hover: #fdf0f5; --bg-selected: #fce8f0; --status-done-halo: #d7eedf; --status-error-halo: #f6d3da;
+  --divider: #ecdbe2; --bg-hover: #f0e3e9; --bg-selected: #eedbe4; --status-done-halo: #d7eedf; --status-error-halo: #f6d3da;
   --on-status-running: #221119; --on-status-unread: #221119; --on-status-attention: #221119;
   --on-status-error: #ffffff; --on-status-paused: #221119; --on-status-done: #221119;
-  --table-head-bg: #fff8fb;   /* table header fill, a shade off --bg-elev */
-  --text-prose: #4a2a38; --bg-inset: #f6dde7; --seg-on: #ffffff; --timeline-tick: #ebc8d6; --send-disabled: #ebc8d6;
+  --table-head-bg: #f7f0f3;   /* table header fill, a shade off --bg-elev */
+  --text-prose: #4a2a38; --bg-inset: #ebd6df; --seg-on: #faf5f7; --timeline-tick: #ebc8d6; --send-disabled: #ebc8d6;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
 
 /* -------- Neutral theme : warm-gray light — #f2f2f0 canvas, white cards -------- */
 [data-theme="neutral"] {
   --color-scheme: light; color-scheme: light;
-  --bg: #f2f2f0; --bg-subtle: #f7f7f5; --bg-elev: #ffffff; --bg-muted: #e3e3e0;
+  --bg: #e6e6e3; --bg-subtle: #ededea; --bg-elev: #f6f6f4; --bg-muted: #e1e1dd;
   --bg-overlay: var(--bg-elev);
-  --border: #e4e4e0; --border-strong: #dcdcd8;
+  --border: #d9d9d4; --border-strong: #c9c9c3;
   --text-strong: #1a1a19; --text: #3d3d3a; --muted: #646460; --subtle: #8a8a83;
   --primary: #2f6beb; --primary-hover: #1f4fb8; --primary-active: #1a439c; --on-primary: #fff; --on-danger: #fff;
   --primary-bg: #2f6beb;
@@ -207,15 +207,15 @@
   --shadow-input: 0 2px 8px rgba(0, 0, 0, .06);
   --shadow-seg: 0 1px 2px rgba(0, 0, 0, .08); --shadow-composer: 0 8px 28px rgba(26, 26, 25, .07);
   --shadow-focus: 0 0 0 3px var(--ring); --shadow-focus-sm: 0 0 0 2px var(--ring);
-  --btn-secondary-bg: #fff; --btn-secondary-border: var(--border-strong);
+  --btn-secondary-bg: #f6f6f4; --btn-secondary-border: var(--border-strong);
   --btn-bg: #302b27; --btn-bg-hover: #423c37; --btn-bg-active: #524b45; --btn-fg: #ffffff; --btn-soft: #f0ece7; --btn-soft-text: #302b27; --btn-edge: #7a716a;
   --status-running: var(--primary); --status-unread: #0f9d8a; --status-attention: #c98a1b; --status-attention-halo: #f6e7cc;
   --status-error: #d93b3b; --status-paused: #8a8a83; --status-done: #2e9e5b;
-  --divider: #ededea; --bg-hover: #f4f4f2; --bg-selected: #f0f0ee; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --divider: #e1e1dd; --bg-hover: #e8e8e5; --bg-selected: #e2e2de; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
   --on-status-running: #ffffff; --on-status-unread: #1a1a19; --on-status-attention: #1a1a19;
   --on-status-error: #ffffff; --on-status-paused: #1a1a19; --on-status-done: #1a1a19;
-  --table-head-bg: #fafaf9;   /* table header fill, a shade off --bg-elev */
-  --text-prose: #2a2a28; --bg-inset: #e8e8e5; --seg-on: #ffffff; --timeline-tick: #d6d6d2; --send-disabled: #d6d6d2;
+  --table-head-bg: #f0f0ee;   /* table header fill, a shade off --bg-elev */
+  --text-prose: #2a2a28; --bg-inset: #dededa; --seg-on: #f6f6f4; --timeline-tick: #d6d6d2; --send-disabled: #d6d6d2;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
 
