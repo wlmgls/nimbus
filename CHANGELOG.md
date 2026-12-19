@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Changed
 
+- **Calmer button colours, set per theme**: buttons now read new `--btn-*` tokens (`--btn-bg`, `--btn-bg-hover`, `--btn-bg-active`, `--btn-fg`, `--btn-soft`, `--btn-soft-text`, `--btn-edge`) instead of the `--primary-*` set directly, so a theme can give its buttons a calmer colour without changing links, progress bars or selection. Stripe keeps its indigo one step darker (`#463dc7`), Neutral uses a warm charcoal (`#302b27`) and Oat a cocoa brown (`#6b4f3a`), so the three no longer look alike. Pink, Mint, Clay and Dark map the tokens to their primary colours as before. All pairs are in the contrast audit.
 - **Buttons follow the theme colour**: `primary` is now the theme colour (`--primary-bg` / `--on-primary`, was the `--text-strong` ink fill), `secondary` the soft theme tint (`--primary-soft` / `--primary-soft-text`, no edge), `accent` a theme-colour outline, `ghost` theme-colour text. Disabled buttons show a faint theme tint with faded text instead of an empty outlined pill. `IconButton variant="primary"` matches. Danger, danger-quiet and inverse are unchanged.
 
 ### Fixed

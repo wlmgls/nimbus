@@ -71,7 +71,8 @@ Every component follows the same three colour roles and four shapes. Check new c
 
 | Role | Token | Used for |
 |---|---|---|
-| Ink | `--text-strong` fill, `--bg-elev` text | Actions and solid "chosen" fills: primary button, primary icon button, current page, selected calendar day, active tab underline |
+| Button | `--btn-*` (`--btn-bg`, `--btn-soft`, `--btn-soft-text`, …) | Buttons and primary icon buttons: theme colour fill, soft tint, outline and text. Each theme sets these, usually to its `--primary-*` colours |
+| Ink | `--text-strong` fill, `--bg-elev` text | Solid "chosen" fills: current page, selected calendar day, active tab underline |
 | Brand | `--primary`, `--primary-soft` | Small on / checked indicators: checkbox, radio, switch, selected chip, checked check-button and check-card, toggled icon button, focus ring, progress, slider, active nav icon, the ✓ in a select |
 | Neutral | `--bg-hover`, `--bg-selected` | Hover and keyboard highlight everywhere use `--bg-hover`; the current item in a list (menu, select, tree, side nav) uses `--bg-selected` with `--text-strong` |
 
