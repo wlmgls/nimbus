@@ -288,7 +288,7 @@ body {
 
 /* ---------------- Progress / Skeleton / Empty ---------------- */
 .progress { height: .5rem; background: var(--bg-muted); border-radius: var(--radius-full); overflow: hidden; }
-.progress .bar { display: block; height: 100%; background: var(--primary-bg); border-radius: var(--radius-full); transition: width .4s var(--ease); }
+.progress .bar { display: block; height: 100%; background: var(--btn-bg); border-radius: var(--radius-full); transition: width .4s var(--ease); }
 /* Inline meter for table cells: <span class="meter"><span class="meter-val">92</span><span class="progress progress-xs"><span class="bar" style="width:92%"></span></span></span> */
 .progress-xs { height: .25rem; width: 4rem; flex: none; }
 .progress .bar-success { background: var(--success); } .progress .bar-warning { background: var(--warning); } .progress .bar-danger { background: var(--danger); }
@@ -330,7 +330,7 @@ table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
 /* Hairline table: a header fill one shade off the card (--table-head-bg), no zebra stripes; rows are separated by --divider and light up on hover. */
 table.data thead th { text-align: left; background: var(--table-head-bg); color: var(--muted); font-weight: var(--fw-medium); font-size: var(--fs-xs); border-bottom: 1px solid var(--divider); text-transform: none; letter-spacing: normal; height: 2.5rem; padding: 0 var(--sp-4); line-height: var(--lh-xs); white-space: nowrap; }
 /* Brand header: the primary-filled header that used to be the default. */
-table.data-brand thead th { background: var(--primary-bg); color: var(--on-primary); font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: .04em; border-bottom: none; }
+table.data-brand thead th { background: var(--btn-bg); color: var(--btn-fg); font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: .04em; border-bottom: none; }
 table.data-brand thead th + th { box-shadow: inset 1px 0 0 rgba(255,255,255,.18); }
 table.data tbody td { padding: 0 var(--sp-4); height: 2.75rem; border-bottom: 1px solid var(--divider); color: var(--text); }
 table.data tbody td:first-child { color: var(--text-strong); }
@@ -543,13 +543,13 @@ table.data th.cell-nowrap, table.data td.cell-nowrap { white-space: nowrap; over
 .datatable-count { font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
 table.data th.sortable { cursor: pointer; user-select: none; }
 table.data th.sortable:hover { color: var(--text-strong); }
-table.data-brand th.sortable:hover { color: var(--on-primary); background: var(--primary-hover); }
+table.data-brand th.sortable:hover { color: var(--btn-fg); background: var(--btn-bg-hover); }
 table.data th .sort-caret { display: inline-block; width: .75rem; height: .75rem; margin-left: .25rem; vertical-align: -2px; opacity: 0; transition: opacity var(--dur) var(--ease); }
 table.data th.sortable:hover .sort-caret { opacity: .55; }
 table.data th:is([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--text-strong); }
 table.data th:is([aria-sort="ascending"], [aria-sort="descending"]) .sort-caret { opacity: 1; }
 table.data th[aria-sort="ascending"] .sort-caret { transform: rotate(180deg); }
-table.data-brand th[aria-sort] { color: var(--on-primary); }
+table.data-brand th[aria-sort] { color: var(--btn-fg); }
 table.data-brand th.sortable:hover .sort-caret { opacity: .8; }
 .datatable-empty { padding: var(--sp-8); text-align: center; color: var(--muted); font-size: var(--fs-sm); }
 
