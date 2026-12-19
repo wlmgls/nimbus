@@ -56,21 +56,21 @@ body {
 .btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 .btn-sm { height: var(--control-sm); font-size: var(--fs-xs); padding: 0 .6875rem; }
 .btn-lg { height: var(--control-lg); font-size: var(--fs-md); padding: 0 1.125rem; }
-/* Buttons follow the theme colour: primary is the theme colour, secondary its soft tint, accent its outline, ghost its text. Danger stays red. */
+/* Buttons follow the theme colour through the --btn-* tokens (each theme maps them to its primary colours, or to calmer ones): primary is the fill, secondary its soft tint, accent its outline, ghost its text. Danger stays red. */
 /* Primary: the one main action on a view. */
-.btn-primary { background: var(--primary-bg); color: var(--on-primary); }
-.btn-primary:hover { background: var(--primary-hover); }
-.btn-primary:active { background: var(--primary-active); }
+.btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+.btn-primary:hover { background: var(--btn-bg-hover); }
+.btn-primary:active { background: var(--btn-bg-active); }
 /* Accent: a theme-colour outline, for an action that should stand out without competing with the primary. */
-.btn-accent { background: transparent; color: var(--primary-soft-text); border-color: color-mix(in srgb, var(--primary) 55%, transparent); }
-.btn-accent:hover { background: var(--primary-soft); }
-.btn-accent:active { background: color-mix(in srgb, var(--primary-soft) 85%, var(--primary)); }
-.btn-secondary { background: var(--primary-soft); color: var(--primary-soft-text); border-color: transparent; }
-.btn-secondary:hover { background: color-mix(in srgb, var(--primary-soft) 90%, var(--primary)); }
-.btn-secondary:active { background: color-mix(in srgb, var(--primary-soft) 85%, var(--primary)); }
-.btn-ghost { background: transparent; color: var(--primary-soft-text); }
-.btn-ghost:hover { background: var(--primary-soft); }
-.btn-ghost:active { background: color-mix(in srgb, var(--primary-soft) 88%, var(--primary)); }
+.btn-accent { background: transparent; color: var(--btn-soft-text); border-color: color-mix(in srgb, var(--btn-edge) 55%, transparent); }
+.btn-accent:hover { background: var(--btn-soft); }
+.btn-accent:active { background: color-mix(in srgb, var(--btn-soft) 85%, var(--btn-edge)); }
+.btn-secondary { background: var(--btn-soft); color: var(--btn-soft-text); border-color: transparent; }
+.btn-secondary:hover { background: color-mix(in srgb, var(--btn-soft) 90%, var(--btn-edge)); }
+.btn-secondary:active { background: color-mix(in srgb, var(--btn-soft) 85%, var(--btn-edge)); }
+.btn-ghost { background: transparent; color: var(--btn-soft-text); }
+.btn-ghost:hover { background: var(--btn-soft); }
+.btn-ghost:active { background: color-mix(in srgb, var(--btn-soft) 88%, var(--btn-edge)); }
 /* Danger, quiet: red text and a red-tinted edge, for toolbar or row actions. */
 .btn-danger-quiet { background: transparent; color: var(--danger-text); border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
 .btn-danger-quiet:hover { background: var(--danger-soft); }
@@ -85,7 +85,7 @@ body {
 .btn-inverse:not(:disabled):active { background: var(--inverse-bg-active); }
 .btn-inverse:focus-visible { box-shadow: var(--inverse-ring); }
 /* Disabled: a faint theme tint with faded text, instead of fading the whole button. A loading button (aria-busy) keeps its colour. */
-.btn:disabled:not([aria-busy="true"]), .btn:disabled:not([aria-busy="true"]):hover, .btn:disabled:not([aria-busy="true"]):active { background: color-mix(in srgb, var(--primary-soft) 60%, var(--bg-elev)); color: color-mix(in srgb, var(--primary-soft-text) 45%, var(--bg-elev)); border-color: transparent; cursor: not-allowed; }
+.btn:disabled:not([aria-busy="true"]), .btn:disabled:not([aria-busy="true"]):hover, .btn:disabled:not([aria-busy="true"]):active { background: color-mix(in srgb, var(--btn-soft) 60%, var(--bg-elev)); color: color-mix(in srgb, var(--btn-soft-text) 45%, var(--bg-elev)); border-color: transparent; cursor: not-allowed; }
 .btn-ghost:disabled:not([aria-busy="true"]), .btn-ghost:disabled:not([aria-busy="true"]):hover { background: transparent; }
 .btn-inverse:disabled:not([aria-busy="true"]), .btn-inverse:disabled:not([aria-busy="true"]):hover { background: transparent; color: var(--inverse-text); opacity: .45; }
 /* Spinner: the ring takes currentColor. Standalone it is --primary; inside a button it follows the button's text colour, so it shows on every variant. */
@@ -651,8 +651,8 @@ table.data-brand th.sortable:hover .sort-caret { opacity: .8; }
 .icon-btn-lg { width: var(--control-lg); height: var(--control-lg); }
 .icon-btn-lg svg { width: var(--icon-lg); height: var(--icon-lg); }
 .icon-btn-outline { background: transparent; border-color: var(--border-strong); }
-.icon-btn-primary { background: var(--primary-bg); color: var(--on-primary); }
-:where(.icon-btn-primary:not(:disabled)):hover { background: var(--primary-hover); color: var(--on-primary); }
+.icon-btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+:where(.icon-btn-primary:not(:disabled)):hover { background: var(--btn-bg-hover); color: var(--btn-fg); }
 .icon-btn-circle { border-radius: var(--radius-full); }
 .icon-btn-square { border-radius: var(--radius); }
 .icon-btn.active { background: var(--primary-soft); color: var(--primary-soft-text); }

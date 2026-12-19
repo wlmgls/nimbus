@@ -128,6 +128,8 @@ const PAIRS = [
   ["--primary-soft-text", "--bg", T], ["--primary-soft-text", "--bg-elev", T],
   ["--primary-soft-text", "--bg-subtle", T], ["--primary-soft-text", "--primary-soft", T],
   ["--on-primary", "--primary-bg", T], ["--on-primary", "--primary-hover", T], ["--on-primary", "--primary-active", T],
+  ["--btn-fg", "--btn-bg", T], ["--btn-fg", "--btn-bg-hover", T], ["--btn-fg", "--btn-bg-active", T], // buttons
+  ["--btn-soft-text", "--btn-soft", T], ["--btn-soft-text", "--bg-elev", T], ["--btn-soft-text", "--bg", T],
   ["--on-danger", "--danger-bg", T],
   ...["running", "unread", "attention", "error", "paused", "done"].map((k) => [`--on-status-${k}`, `--status-${k}`, T]), // count badges, step marks
   ...["success", "warning", "danger", "info"].flatMap((k) => [[`--${k}-text`, `--${k}-soft`, T], [`--${k}-text`, "--bg-elev", T]]),
