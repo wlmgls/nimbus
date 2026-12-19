@@ -285,16 +285,16 @@
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
 
-/* -------- Mint 薄荷: from the robot app icon — mint buttons with navy text, cool white canvas -------- */
+/* -------- Mint 薄荷: from the robot app icon — mint buttons with navy text, misty grey-green canvas (dimmed to cut glare) -------- */
 [data-theme="mint"] {
   --color-scheme: light; color-scheme: light;
-  --bg: #f2f6f5; --bg-subtle: #eaf1ef; --bg-elev: #ffffff; --bg-muted: #dce8e4;
+  --bg: #e4ebe8; --bg-subtle: #ecf1ef; --bg-elev: #f4f7f6; --bg-muted: #d5e0dc;
   --bg-overlay: var(--bg-elev);
-  --border: #dfe8e5; --border-strong: #c9d7d3;
+  --border: #d3ddd9; --border-strong: #bfcdc8;
   --text-strong: #1b1e3a; --text: #373c59; --muted: #5a607a; --subtle: #8a90a7;
   --primary: #0f9a7a; --primary-hover: #38d4ab; --primary-active: #25c099; --on-primary: #1b1e3a; --on-danger: #fff;
   --primary-bg: #4ddfb8;
-  --primary-soft: #daf6ee; --primary-soft-text: #0a6b55; --ring: rgba(37, 192, 153, .32);
+  --primary-soft: #e0f2ec; --primary-soft-text: #0a6b55; --ring: rgba(37, 192, 153, .32);
   --success: #16a34a; --warning: #e08a00; --danger: #d42a2a; --info: #3d6df2;
   --success-soft: #e8f3e6; --warning-soft: #fff2d6; --danger-soft: #fbe5e0; --info-soft: #e7edfd;
   --danger-bg: var(--danger);
@@ -306,14 +306,14 @@
   --shadow-input: 0 2px 8px rgba(27, 30, 58, .06);
   --shadow-seg: 0 1px 2px rgba(27, 30, 58, .10); --shadow-composer: 0 8px 28px rgba(27, 30, 58, .08);
   --shadow-focus: 0 0 0 3px var(--ring); --shadow-focus-sm: 0 0 0 2px var(--ring);
-  --btn-secondary-bg: #ffffff; --btn-secondary-border: var(--border-strong);
-  --btn-bg: var(--primary-bg); --btn-bg-hover: var(--primary-hover); --btn-bg-active: var(--primary-active); --btn-fg: var(--on-primary); --btn-soft: var(--primary-soft); --btn-soft-text: var(--primary-soft-text); --btn-edge: var(--primary);
+  --btn-secondary-bg: #f4f7f6; --btn-secondary-border: var(--border-strong);
+  --btn-bg: #3cc7a3; --btn-bg-hover: #34b593; --btn-bg-active: #2fae8e; --btn-fg: var(--on-primary); --btn-soft: #d5ebe3; --btn-soft-text: var(--primary-soft-text); --btn-edge: var(--primary);
   --status-running: var(--primary); --status-unread: #3866ea; --status-attention: #e08a00; --status-attention-halo: #fdeccc;
   --status-error: #d93b3b; --status-paused: #8a90a7; --status-done: #2e9e5b;
-  --divider: #e6eeeb; --bg-hover: #e6eeec; --bg-selected: #d9ebe5; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
+  --divider: #dce5e1; --bg-hover: #e2eae7; --bg-selected: #d3e5de; --status-done-halo: #d7eedf; --status-error-halo: #f6d5d5;
   --on-status-running: #1b1e3a; --on-status-unread: #ffffff; --on-status-attention: #1b1e3a;
   --on-status-error: #ffffff; --on-status-paused: #1b1e3a; --on-status-done: #1b1e3a;
-  --table-head-bg: #f6faf9;   /* table header fill, a shade off --bg-elev */
-  --text-prose: #2b3050; --bg-inset: #e2ebe8; --seg-on: #ffffff; --timeline-tick: #c9d7d3; --send-disabled: #c9d7d3;
+  --table-head-bg: #eef3f1;   /* table header fill, a shade off --bg-elev */
+  --text-prose: #2b3050; --bg-inset: #dce6e2; --seg-on: #f4f7f6; --timeline-tick: #c9d7d3; --send-disabled: #c9d7d3;
   --inverse-text: #ffffff; --inverse-bg-hover: rgba(255, 255, 255, .14); --inverse-bg-active: rgba(255, 255, 255, .22); --inverse-border: rgba(255, 255, 255, .28); --inverse-ring: 0 0 0 3px rgba(255, 255, 255, .45);
 }
