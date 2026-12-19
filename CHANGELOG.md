@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Changed
 
+- **One brand colour per theme**: Oat and Neutral now use their button colour as the theme colour too, so checkboxes, switches, focus rings, selected chips, links and the active nav icon match the buttons. Oat: `--primary` #8a6a4f, `--primary-bg` #6b4f3a, `--primary-soft` #f1e9e1 (was violet #6c5ce0). Neutral: `--primary` #4a4540, `--primary-bg` #302b27, `--primary-soft` #f0ece7 (was blue #2f6beb); Neutral's running status stays blue. The brand table header (`table.data-brand`) and the progress bar now use `--btn-bg`, so in every theme they match the buttons. The theme dots on the docs page show each theme's button colour.
 - **Misty light themes, less glare (Stripe, Pink, Neutral, Mint)**: each light theme is one step dimmer. The page `--bg` and sidebar `--bg-subtle` keep a light tint of the theme colour, the main area and cards (`--bg-elev`) move from pure white to a misty white, and borders, dividers, hover, selection, inset, table head and segmented fills follow.
   - Stripe: `--bg` #e6e6ee, `--bg-elev` #f5f5f9; buttons keep #463dc7.
   - Pink: `--bg` #f1e3e8, `--bg-elev` #faf5f7; buttons slightly less saturated (`--btn-bg` #b2477a, was #c03a75).
