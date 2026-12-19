@@ -279,7 +279,11 @@ body {
 .alert-elevated { box-shadow: var(--shadow-pop); }
 .alert-sm { padding: var(--sp-2) var(--sp-3); gap: var(--sp-2); align-items: center; border-radius: var(--radius); }
 .alert .ico svg { width: var(--icon-md); height: var(--icon-md); display: block; }
-.alert-action { margin-left: auto; flex: none; }
+/* Body shrinks and wraps long strings (paths, URLs); when it can't keep 12em beside the action, the action moves to its own line, right-aligned. */
+.alert { flex-wrap: wrap; }
+.alert-body, .alert > :not(.ico, .alert-action) { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.alert-action { margin-left: auto; flex: none; display: flex; align-items: center; gap: var(--sp-2); }
+.alert-sm .alert-action { gap: var(--sp-1); }
 
 /* ---------------- Progress / Skeleton / Empty ---------------- */
 .progress { height: .5rem; background: var(--bg-muted); border-radius: var(--radius-full); overflow: hidden; }
@@ -784,6 +788,10 @@ button.chip-main { cursor: pointer; }
 .text-heading  { font: var(--type-heading);  color: var(--text-strong); }
 .text-page     { font: var(--type-page);     color: var(--text-strong); }
 .text-display  { font: var(--type-display);  color: var(--text-strong); letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
+.text-inherit { color: inherit; }
+/* Text inside a control that sets its own foreground (button, chip, tab, menu item…): take the control's colour and type, so labels stay readable in every theme and in the disabled state. An explicit tone still wins. */
+:where(.btn, .icon-btn, .chip, .badge, .count-badge, .tab, .segmented-item, .menu-item, .select-option, .combobox-option, .cmdk-item, .page-btn, .editor-btn, .toast, .avatar) .text { font: inherit; letter-spacing: inherit; }
+:where(.btn, .icon-btn, .chip, .badge, .count-badge, .tab, .segmented-item, .menu-item, .select-option, .combobox-option, .cmdk-item, .page-btn, .editor-btn, .toast, .avatar) .text:not(.text-muted, .text-strong, .text-subtle, .text-attention, .text-success, .text-danger) { color: inherit; }
 .text-muted { color: var(--muted); }
 .text-strong { color: var(--text-strong); }
 .text-subtle { color: var(--subtle); }
