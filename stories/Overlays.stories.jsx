@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Modal, Drawer, Popover, Menu, Alert, Tooltip, Icon } from "../react/index.js";
+import { Button, Modal, Drawer, Popover, Menu, Alert, Tooltip, Icon, Spinner } from "../react/index.js";
 
 export default { title: "Overlays/Feedback", tags: ["autodocs"] };
 
@@ -87,6 +87,19 @@ export const AlertVariants = {
       <Alert tone="warning" size="sm" icon={false}>不带图标的紧凑提示。</Alert>
       <Alert tone="success" icon={<svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>} title="自定义图标">图标节点替换默认字符。</Alert>
       <Alert tone="danger" size="sm" action={<Button size="sm" variant="secondary">重试</Button>}>同步失败。</Alert>
+    </div>
+  ),
+};
+
+export const AlertPills = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
+      <Alert shape="pill" elevated tone="neutral" icon={<Spinner size="xs" />}>正在连接…</Alert>
+      <Alert shape="pill" elevated tone="info">暂时取不到最新数据</Alert>
+      <Alert shape="pill" elevated tone="success">已重新连接</Alert>
+      <Alert shape="pill" elevated tone="warning" icon={<Spinner size="xs" />}>连接已断开，正在重连…</Alert>
+      <Alert shape="pill" elevated tone="danger" action={<Button size="sm" variant="ghost">重试</Button>}>和服务端的连接出错了</Alert>
+      <Alert shape="pill" elevated tone="warning" style={{ maxWidth: "22rem" }}>账户余额不足，正在运行的任务会在当前步骤结束后暂停，请联系管理员充值</Alert>
     </div>
   ),
 };

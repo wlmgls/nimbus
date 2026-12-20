@@ -388,6 +388,21 @@
         <div class="row"><button class="btn btn-primary"><span class="text text-body">提交</span></button><button class="btn btn-secondary"><span class="text text-body">取消</span></button><button class="btn btn-primary" disabled><span class="text text-body">提交</span></button></div>
         <div class="lab" style="margin-top:var(--sp-3)">中性色调 · 浮起</div>
         <div class="alert alert-neutral alert-elevated" role="status"><div class="alert-body"><b>已切换到离线模式</b>恢复联网后会自动同步。</div><div class="alert-action"><button type="button" class="btn btn-secondary btn-sm">知道了</button></div></div>
+        <div class="lab" style="margin-top:var(--sp-3)">浮层胶囊 · 五种等级（shape="pill"，配合 elevated）</div>
+        <div class="row" style="align-items:center;flex-wrap:wrap;gap:var(--sp-2)">
+          <div class="alert alert-neutral alert-pill alert-elevated" role="status"><span class="ico" aria-hidden="true"><span class="spinner spinner-xs"></span></span><div class="alert-body">正在连接…</div></div>
+          <div class="alert alert-info alert-pill alert-elevated" role="status"><span class="ico" aria-hidden="true">ℹ</span><div class="alert-body">暂时取不到最新数据</div></div>
+          <div class="alert alert-success alert-pill alert-elevated" role="status"><span class="ico" aria-hidden="true">✓</span><div class="alert-body">已重新连接</div></div>
+          <div class="alert alert-warning alert-pill alert-elevated" role="status"><span class="ico" aria-hidden="true"><span class="spinner spinner-xs"></span></span><div class="alert-body">连接已断开，正在重连…</div></div>
+          <div class="alert alert-danger alert-pill alert-elevated" role="status"><span class="ico" aria-hidden="true">✕</span><div class="alert-body">和服务端的连接出错了</div><div class="alert-action"><button type="button" class="btn btn-ghost btn-sm">重试</button></div></div>
+        </div>
+        <div class="lab" style="margin-top:var(--sp-3)">超长省略（消费方给 max-width，title 显示全文）</div>
+        <div><div class="alert alert-warning alert-pill alert-elevated" role="status" style="max-width:22rem"><span class="ico" aria-hidden="true">⚠</span><div class="alert-body" title="账户余额不足，正在运行的任务会在当前步骤结束后暂停，请联系管理员充值">账户余额不足，正在运行的任务会在当前步骤结束后暂停，请联系管理员充值</div><div class="alert-action"><button type="button" class="btn btn-ghost btn-sm">查看</button></div></div></div>
+        <div class="lab" style="margin-top:var(--sp-3)">浮在标题栏正中（左：当前主题；右：dark，底色不透明，标题不会透出来）</div>
+        <div class="row" style="gap:var(--sp-3);flex-wrap:wrap">
+          <div style="position:relative;flex:1 1 20rem;height:2.5rem;display:flex;align-items:center;justify-content:center;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-strong);font-weight:var(--fw-semibold)">抓取竞品店铺近期上新，整理成对比表<div class="alert alert-warning alert-pill alert-elevated" role="status" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - var(--sp-4))"><span class="ico" aria-hidden="true"><span class="spinner spinner-xs"></span></span><div class="alert-body">连接已断开，正在重连…</div></div></div>
+          <div data-theme="dark" style="position:relative;flex:1 1 20rem;height:2.5rem;display:flex;align-items:center;justify-content:center;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-strong);font-weight:var(--fw-semibold)">抓取竞品店铺近期上新，整理成对比表<div class="alert alert-danger alert-pill alert-elevated" role="status" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - var(--sp-4))"><span class="ico" aria-hidden="true">✕</span><div class="alert-body">和服务端的连接出错了</div><div class="alert-action"><button type="button" class="btn btn-ghost btn-sm">重试</button></div></div></div>
+        </div>
         <div class="lab" style="margin-top:var(--sp-3)">状态点</div>
         <div class="row">
           <span class="status-dot status-dot-running" role="img" aria-label="running" title="running"></span>
