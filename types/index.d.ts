@@ -146,7 +146,7 @@ export interface AccordionItem { key: string; title: React.ReactNode; content: R
 export interface AccordionProps { items: AccordionItem[]; defaultOpen?: string[]; multiple?: boolean; }
 export const Accordion: React.FC<AccordionProps>;
 
-export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: AlertTone; title?: React.ReactNode; size?: "sm" | "md"; icon?: React.ReactNode | false; action?: React.ReactNode; elevated?: boolean; }
+export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: AlertTone; title?: React.ReactNode; size?: "sm" | "md"; shape?: "rect" | "pill"; icon?: React.ReactNode | false; action?: React.ReactNode; elevated?: boolean; bodyTitle?: string; }
 export const Alert: React.FC<AlertProps>;
 
 export interface ModalProps { open: boolean; onClose?: () => void; title?: React.ReactNode; footer?: React.ReactNode; size?: Size; children?: React.ReactNode; }

@@ -4,6 +4,10 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+### Added
+
+- **Alert pill** (`<Alert shape="pill">`, `.alert-pill`): a one-line floating status as tall as a chip, with fully rounded ends. It sizes to its content (no wrapping inside a `max-content` overlay), ends long text with an ellipsis once the consumer's `max-width` is reached, and keeps one small ghost action (such as Retry) inside the pill without making it taller. `icon={<Spinner size="xs" />}` lines up with the pill and takes the tone colour. New `bodyTitle` prop for a native tooltip on the body; a pill with plain-text children sets it automatically. Docs: Feedback section examples for all five tones, spinner, action, ellipsis and a dark title bar.
+
 ### Changed
 
 - **One brand colour per theme**: Oat and Neutral now use their button colour as the theme colour too, so checkboxes, switches, focus rings, selected chips, links and the active nav icon match the buttons. Oat: `--primary` #8a6a4f, `--primary-bg` #6b4f3a, `--primary-soft` #f1e9e1 (was violet #6c5ce0). Neutral: `--primary` #4a4540, `--primary-bg` #302b27, `--primary-soft` #f0ece7 (was blue #2f6beb); Neutral's running status stays blue. The brand table header (`table.data-brand`) and the progress bar now use `--btn-bg`, so in every theme they match the buttons. The theme dots on the docs page show each theme's button colour.
@@ -18,6 +22,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Fixed
 
+- **Floating alerts no longer see-through in dark**: `.alert-elevated` (and the new pill) now lay the tone tint over a solid `--bg-elev`. Dark's soft colours are 14% translucent, so an elevated tinted alert used to be about half transparent and showed the content behind it. Flat alerts look exactly as before in every theme.
 - **Alert with long text and several actions**: the body now shrinks and wraps long strings (paths, URLs), and `.alert-action` is a flex row with a gap (`--sp-2`, `--sp-1` in `.alert-sm`), so buttons no longer touch or spill past the frame. When the body can't keep 12em beside the action, the action moves to its own line.
 - **Text inside buttons and other controls**: a default-tone `Text` inside `.btn`, `.chip`, `.tab`, `.menu-item` and other controls that set their own foreground now inherits the control's colour and type, instead of its own `--text` / `--muted`, which was nearly invisible on a dark primary button (and light-on-light in dark themes). The disabled colour reaches it too. New `tone="inherit"` (`.text-inherit`) for other containers.
 
