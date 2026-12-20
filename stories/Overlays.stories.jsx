@@ -95,7 +95,7 @@ export const AlertPills = {
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
       <Alert shape="pill" elevated tone="neutral" icon={<Spinner size="xs" />}>正在连接…</Alert>
-      <Alert shape="pill" elevated tone="info">暂时取不到最新数据</Alert>
+      <Alert shape="pill" elevated tone="info" action={<Button size="sm" variant="ghost">重试</Button>}>暂时取不到最新数据</Alert>
       <Alert shape="pill" elevated tone="success">已重新连接</Alert>
       <Alert shape="pill" elevated tone="warning" icon={<Spinner size="xs" />}>连接已断开，正在重连…</Alert>
       <Alert shape="pill" elevated tone="danger" action={<Button size="sm" variant="ghost">重试</Button>}>和服务端的连接出错了</Alert>

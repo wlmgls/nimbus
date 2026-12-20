@@ -296,6 +296,9 @@ body {
 .alert-pill b { display: inline; margin: 0 .375em 0 0; }
 .alert-pill .alert-action { margin-left: 0; margin-right: calc(var(--sp-1) - var(--sp-3)); gap: var(--sp-1); }
 .alert-pill .alert-action .btn { height: calc(var(--control-sm) - 2 * var(--sp-1)); padding: 0 var(--sp-2); font-size: var(--fs-xs); }
+/* Buttons in a pill follow the alert's tone: ghost text, secondary and accent take --alert-tone, hover and press a light tint of it (6% and 7%, light enough that the small text keeps 4.5:1 in every theme and tone). A neutral pill (no tone) keeps neutral ink. Disabled and focus rules are the usual button ones. */
+.alert-pill .alert-action { --btn-soft-text: var(--alert-tone, var(--text-strong)); --btn-soft: color-mix(in srgb, var(--alert-tone, var(--text-strong)) 6%, transparent); --btn-edge: var(--alert-tone, var(--border-strong)); }
+.alert-pill .alert-action :is(.btn-secondary, .btn-accent):not(:disabled):hover, .alert-pill .alert-action :is(.btn-ghost, .btn-secondary, .btn-accent):not(:disabled):active { background: color-mix(in srgb, var(--alert-tone, var(--text-strong)) 7%, transparent); }
 
 /* ---------------- Progress / Skeleton / Empty ---------------- */
 .progress { height: .5rem; background: var(--bg-muted); border-radius: var(--radius-full); overflow: hidden; }

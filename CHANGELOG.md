@@ -22,6 +22,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Fixed
 
+- **Pill alert actions follow the tone**: a ghost (or secondary, accent) button inside `.alert-pill` now takes the alert's tone colour (`--alert-tone`), with a 6% / 7% tint of it on hover and press, instead of the theme's button colour, so a red error pill gets a red Retry. A neutral pill keeps neutral ink. Rectangular alerts are unchanged.
 - **Floating alerts no longer see-through in dark**: `.alert-elevated` (and the new pill) now lay the tone tint over a solid `--bg-elev`. Dark's soft colours are 14% translucent, so an elevated tinted alert used to be about half transparent and showed the content behind it. Flat alerts look exactly as before in every theme.
 - **Alert with long text and several actions**: the body now shrinks and wraps long strings (paths, URLs), and `.alert-action` is a flex row with a gap (`--sp-2`, `--sp-1` in `.alert-sm`), so buttons no longer touch or spill past the frame. When the body can't keep 12em beside the action, the action moves to its own line.
 - **Text inside buttons and other controls**: a default-tone `Text` inside `.btn`, `.chip`, `.tab`, `.menu-item` and other controls that set their own foreground now inherits the control's colour and type, instead of its own `--text` / `--muted`, which was nearly invisible on a dark primary button (and light-on-light in dark themes). The disabled colour reaches it too. New `tone="inherit"` (`.text-inherit`) for other containers.
