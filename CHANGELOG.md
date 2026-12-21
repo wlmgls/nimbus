@@ -4,30 +4,12 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+## [1.10.0] — 2026-12-21
+
 ### Added
 
 - **Alert pill** (`<Alert shape="pill">`, `.alert-pill`): a one-line floating status as tall as a chip, with fully rounded ends. It sizes to its content (no wrapping inside a `max-content` overlay), ends long text with an ellipsis once the consumer's `max-width` is reached, and keeps one small ghost action (such as Retry) inside the pill without making it taller. `icon={<Spinner size="xs" />}` lines up with the pill and takes the tone colour. New `bodyTitle` prop for a native tooltip on the body; a pill with plain-text children sets it automatically. Docs: Feedback section examples for all five tones, spinner, action, ellipsis and a dark title bar.
 
-### Changed
-
-- **One brand colour per theme**: Oat and Neutral now use their button colour as the theme colour too, so checkboxes, switches, focus rings, selected chips, links and the active nav icon match the buttons. Oat: `--primary` #8a6a4f, `--primary-bg` #6b4f3a, `--primary-soft` #f1e9e1 (was violet #6c5ce0). Neutral: `--primary` #4a4540, `--primary-bg` #302b27, `--primary-soft` #f0ece7 (was blue #2f6beb); Neutral's running status stays blue. The brand table header (`table.data-brand`) and the progress bar now use `--btn-bg`, so in every theme they match the buttons. The theme dots on the docs page show each theme's button colour.
-- **Misty light themes, less glare (Stripe, Pink, Neutral, Mint)**: each light theme is one step dimmer. The page `--bg` and sidebar `--bg-subtle` keep a light tint of the theme colour, the main area and cards (`--bg-elev`) move from pure white to a misty white, and borders, dividers, hover, selection, inset, table head and segmented fills follow.
-  - Stripe: `--bg` #e6e6ee, `--bg-elev` #f5f5f9; buttons keep #463dc7.
-  - Pink: `--bg` #f1e3e8, `--bg-elev` #faf5f7; buttons slightly less saturated (`--btn-bg` #b2477a, was #c03a75).
-  - Neutral: `--bg` #e6e6e3, `--bg-elev` #f6f6f4; buttons keep warm charcoal.
-  - Mint: `--bg` #e4ebe8, `--bg-elev` #f4f7f6; button mint less saturated (`--btn-bg` #3cc7a3, was #4ddfb8).
-  Links, focus rings and other `--primary` uses are unchanged. Oat, Clay and Dark are unchanged.
-- **Calmer button colours, set per theme**: buttons now read new `--btn-*` tokens (`--btn-bg`, `--btn-bg-hover`, `--btn-bg-active`, `--btn-fg`, `--btn-soft`, `--btn-soft-text`, `--btn-edge`) instead of the `--primary-*` set directly, so a theme can give its buttons a calmer colour without changing links, progress bars or selection. Stripe keeps its indigo one step darker (`#463dc7`), Neutral uses a warm charcoal (`#302b27`) and Oat a cocoa brown (`#6b4f3a`), so the three no longer look alike. Pink, Mint, Clay and Dark map the tokens to their primary colours as before. All pairs are in the contrast audit.
-- **Buttons follow the theme colour**: `primary` is now the theme colour (`--primary-bg` / `--on-primary`, was the `--text-strong` ink fill), `secondary` the soft theme tint (`--primary-soft` / `--primary-soft-text`, no edge), `accent` a theme-colour outline, `ghost` theme-colour text. Disabled buttons show a faint theme tint with faded text instead of an empty outlined pill. `IconButton variant="primary"` matches. Danger, danger-quiet and inverse are unchanged.
-
-### Fixed
-
-- **Pill alert actions follow the tone**: a ghost (or secondary, accent) button inside `.alert-pill` now takes the alert's tone colour (`--alert-tone`), with a 6% / 7% tint of it on hover and press, instead of the theme's button colour, so a red error pill gets a red Retry. A neutral pill keeps neutral ink. Rectangular alerts are unchanged.
-- **Floating alerts no longer see-through in dark**: `.alert-elevated` (and the new pill) now lay the tone tint over a solid `--bg-elev`. Dark's soft colours are 14% translucent, so an elevated tinted alert used to be about half transparent and showed the content behind it. Flat alerts look exactly as before in every theme.
-- **Alert with long text and several actions**: the body now shrinks and wraps long strings (paths, URLs), and `.alert-action` is a flex row with a gap (`--sp-2`, `--sp-1` in `.alert-sm`), so buttons no longer touch or spill past the frame. When the body can't keep 12em beside the action, the action moves to its own line.
-- **Text inside buttons and other controls**: a default-tone `Text` inside `.btn`, `.chip`, `.tab`, `.menu-item` and other controls that set their own foreground now inherits the control's colour and type, instead of its own `--text` / `--muted`, which was nearly invisible on a dark primary button (and light-on-light in dark themes). The disabled colour reaches it too. New `tone="inherit"` (`.text-inherit`) for other containers.
-
-### Added
 
 - **`StatusIcon` and the run-state set**: 12 states (idle, queued, running, loading, background, pending, warning, failed, paused, limit, stopped, done), each one circle-framed icon in one status colour (`.status-icon-{state}`). New icons `circle-bolt`, `circle-dashed`, `circle-pause`, `circle-stop`, `circle-limit`; the rest reuse `circle`, `clock`, `loader`, `error`, `warning`, `circle-x`, `circle-check`. `statusIconSvg()`, `STATUS_ICONS` and `STATUS_NAMES` give the same for string-built HTML (also from `nimbus-ds/icons`). Actions stay plain icons (`play`, `pause`, `stop`, `refresh`, `close`). 154 icons in all.
 - **`canvas` at xl**: a 24-grid drawing (a board with three linked nodes, stroke 1.75 like the other big nav icons), so a big rail's canvas entry matches home, chat and the rest. The 16-grid `canvas` is unchanged.
@@ -83,11 +65,18 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`setTheme("system")`**: follows `prefers-color-scheme` (light / dark) and keeps following it until another theme is set; `isFollowingSystem()` reports it.
 - **`Spinner`**: `label` prop as a shorthand for `aria-label`.
 
-### Removed
-
-- **Font scale `sm` 15px**: replaced by `sm` 14px (see Added).
-
 ### Changed
+
+- **One brand colour per theme**: Oat and Neutral now use their button colour as the theme colour too, so checkboxes, switches, focus rings, selected chips, links and the active nav icon match the buttons. Oat: `--primary` #8a6a4f, `--primary-bg` #6b4f3a, `--primary-soft` #f1e9e1 (was violet #6c5ce0). Neutral: `--primary` #4a4540, `--primary-bg` #302b27, `--primary-soft` #f0ece7 (was blue #2f6beb); Neutral's running status stays blue. The brand table header (`table.data-brand`) and the progress bar now use `--btn-bg`, so in every theme they match the buttons. The theme dots on the docs page show each theme's button colour.
+- **Misty light themes, less glare (Stripe, Pink, Neutral, Mint)**: each light theme is one step dimmer. The page `--bg` and sidebar `--bg-subtle` keep a light tint of the theme colour, the main area and cards (`--bg-elev`) move from pure white to a misty white, and borders, dividers, hover, selection, inset, table head and segmented fills follow.
+  - Stripe: `--bg` #e6e6ee, `--bg-elev` #f5f5f9; buttons keep #463dc7.
+  - Pink: `--bg` #f1e3e8, `--bg-elev` #faf5f7; buttons slightly less saturated (`--btn-bg` #b2477a, was #c03a75).
+  - Neutral: `--bg` #e6e6e3, `--bg-elev` #f6f6f4; buttons keep warm charcoal.
+  - Mint: `--bg` #e4ebe8, `--bg-elev` #f4f7f6; button mint less saturated (`--btn-bg` #3cc7a3, was #4ddfb8).
+  Links, focus rings and other `--primary` uses are unchanged. Oat, Clay and Dark are unchanged.
+- **Calmer button colours, set per theme**: buttons now read new `--btn-*` tokens (`--btn-bg`, `--btn-bg-hover`, `--btn-bg-active`, `--btn-fg`, `--btn-soft`, `--btn-soft-text`, `--btn-edge`) instead of the `--primary-*` set directly, so a theme can give its buttons a calmer colour without changing links, progress bars or selection. Stripe keeps its indigo one step darker (`#463dc7`), Neutral uses a warm charcoal (`#302b27`) and Oat a cocoa brown (`#6b4f3a`), so the three no longer look alike. Pink, Mint, Clay and Dark map the tokens to their primary colours as before. All pairs are in the contrast audit.
+- **Buttons follow the theme colour**: `primary` is now the theme colour (`--primary-bg` / `--on-primary`, was the `--text-strong` ink fill), `secondary` the soft theme tint (`--primary-soft` / `--primary-soft-text`, no edge), `accent` a theme-colour outline, `ghost` theme-colour text. Disabled buttons show a faint theme tint with faded text instead of an empty outlined pill. `IconButton variant="primary"` matches. Danger, danger-quiet and inverse are unchanged.
+
 - **Big rail labels are lighter**: labeled items use a 26px icon (new token `--rail-lg-label-icon`) in a 72 × 56 button (`--rail-lg-item-h`, was 60px with the 32px icon). The unlabeled big rail keeps its 32px icon. Labeled items now sit 8px apart (`--rail-lg-label-item-gap`, was 4px), the same as the unlabeled rail. The alignment drawing (docs/images/rail-lg-redline.png) now shows the labeled rail at the 16px default, with the window-button positions for all four font levels.
 - **App shell default is now one panel**: the sidebar and the main area share one white panel with an outer edge, a soft shadow and a hairline between them; both title bars line up on one rule. The previous look (sidebar on the page background, only the main area is a card) stays as `AppShell layout="split"` / `.app-shell-split`.
 - App shell: the main card edge uses `--border-strong` instead of `--divider`, so it shows against the page (light theme `#d9d9e6`, about 1.3:1, was 1.1:1).
@@ -142,6 +131,17 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 - **`Tooltip`**: also opens on keyboard focus (`:focus-within`), and a single element child gets `aria-describedby` pointing at the bubble.
 - **Transitions**: `transition: all` replaced by explicit properties (background, border-color, color, box-shadow, filter) on buttons, select trigger, pagination, chips, icon buttons, segmented items and the code-block copy button.
 - **`tokens.json`**: version now tracks the package (was `1.1.0`).
+
+### Removed
+
+- **Font scale `sm` 15px**: replaced by `sm` 14px (see Added).
+
+### Fixed
+
+- **Pill alert actions follow the tone**: a ghost (or secondary, accent) button inside `.alert-pill` now takes the alert's tone colour (`--alert-tone`), with a 6% / 7% tint of it on hover and press, instead of the theme's button colour, so a red error pill gets a red Retry. A neutral pill keeps neutral ink. Rectangular alerts are unchanged.
+- **Floating alerts no longer see-through in dark**: `.alert-elevated` (and the new pill) now lay the tone tint over a solid `--bg-elev`. Dark's soft colours are 14% translucent, so an elevated tinted alert used to be about half transparent and showed the content behind it. Flat alerts look exactly as before in every theme.
+- **Alert with long text and several actions**: the body now shrinks and wraps long strings (paths, URLs), and `.alert-action` is a flex row with a gap (`--sp-2`, `--sp-1` in `.alert-sm`), so buttons no longer touch or spill past the frame. When the body can't keep 12em beside the action, the action moves to its own line.
+- **Text inside buttons and other controls**: a default-tone `Text` inside `.btn`, `.chip`, `.tab`, `.menu-item` and other controls that set their own foreground now inherits the control's colour and type, instead of its own `--text` / `--muted`, which was nearly invisible on a dark primary button (and light-on-light in dark themes). The disabled colour reaches it too. New `tone="inherit"` (`.text-inherit`) for other containers.
 
 ## [1.9.0] — 2026-12
 
