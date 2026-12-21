@@ -34,6 +34,14 @@
   .sw .m span{color:var(--subtle);font-family:var(--font-mono);}
   .menu-demo .menu{position:static;}
   .menu-demo+.lab{margin-top:var(--sp-6);}
+  .page{display:grid;grid-template-columns:12.5rem minmax(0,60rem);gap:var(--sp-6);justify-content:center;padding:0 var(--sp-6);}
+  .page>.wrap{margin:0;padding-left:0;padding-right:0;}
+  .docnav{position:sticky;top:calc(var(--topbar-h,3.5rem) + var(--sp-4));align-self:start;margin-top:var(--sp-8);max-height:calc(100vh - var(--topbar-h,3.5rem) - 2 * var(--sp-4));overflow-y:auto;overscroll-behavior:contain;}
+  .docnav .nav-item.docnav-sub{padding-left:var(--sp-5);height:var(--control-sm);font-size:var(--fs-xs);color:var(--muted);}
+  .docnav .nav-item.docnav-sub.is-active{color:var(--text-strong);}
+  section{scroll-margin-top:calc(var(--topbar-h,3.5rem) + var(--sp-4));}
+  .lab[id]{scroll-margin-top:calc(var(--topbar-h,3.5rem) + var(--sp-4));}
+  @media (max-width:56rem){.page{grid-template-columns:minmax(0,1fr);}.docnav{display:none;}}
 </style>
 </head>
 <body>
@@ -58,13 +66,15 @@
     </div>
   </div>
 
+  <div class="page">
+  <nav class="sidenav docnav" id="docnav" aria-label="文档目录"></nav>
   <div class="wrap">
     <div class="lead">
       <h1>组件文档</h1>
-      <p>7 套主题:<code>Stripe</code>(紫渐变) · <code>Dark</code>(暖灰暗) · <code>Pink</code>(粉嫩) · <code>Neutral</code>(暖灰浅色) · <code>燕麦</code>(米色 + 柔紫) · <code>陶土</code>(米色 + 橙棕) · <code>薄荷</code>(浅灰绿 + 薄荷)。本页只写页面排版，所有组件样式都来自 <code>css/nimbus.css</code>，主题取值来自 <code>tokens/tokens.css</code>。右上角切换主题,整页实时换肤。</p>
+      <p>7 套主题:<code>Stripe</code>(紫渐变) · <code>Dark</code>(暖灰暗) · <code>Pink</code>(粉嫩) · <code>Neutral</code>(暖灰浅色) · <code>燕麦</code>(米色 + 可可) · <code>陶土</code>(米色 + 橙棕) · <code>薄荷</code>(浅灰绿 + 薄荷)。本页只写页面排版，所有组件样式都来自 <code>css/nimbus.css</code>，主题取值来自 <code>tokens/tokens.css</code>。右上角切换主题,整页实时换肤。</p>
     </div>
 
-    <section>
+    <section id="palette">
       <h2>调色板 Palette</h2>
       <p class="sub">当前主题取值，切换时整页换肤。</p>
       <div class="demo"><div class="swatches">
@@ -77,7 +87,7 @@
       </div></div>
     </section>
 
-    <section>
+    <section id="layout">
       <h2>布局 Layout</h2>
       <p class="sub">布局机制(flex/grid)不 tokenize,但间距、断点、容器宽度、层级都走 token。以下是布局原语工具类,可用 <code>--gap</code> / <code>--grid-min</code> 覆盖。</p>
       <div class="demo">
@@ -133,7 +143,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="button">
       <h2>按钮 Button</h2>
       <p class="sub">变体 · 尺寸 · 状态。</p>
       <div class="demo">
@@ -156,7 +166,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="form">
       <h2>表单 Form</h2>
       <p class="sub">输入框与自定义下拉。</p>
       <div class="demo grid2">
@@ -218,7 +228,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="choice">
       <h2>选择 · 开关 · 标签</h2>
       <div class="demo">
         <div class="lab">复选 / 单选 / 开关</div>
@@ -293,7 +303,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="card-tabs">
       <h2>卡片 · 标签页</h2>
       <p class="sub">胶囊与小号标签页只展示静态状态，交互请在 Storybook 里看。</p>
       <div class="demo grid2">
@@ -332,7 +342,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="list">
       <h2>列表 · 图标按钮</h2>
       <p class="sub">只展示静态状态，悬停操作、选中切换等交互请在 Storybook 里看。</p>
       <div class="demo">
@@ -360,7 +370,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="feedback">
       <h2>反馈 Feedback</h2>
       <div class="demo" style="display:flex;flex-direction:column;gap:var(--sp-3)">
         <div class="alert alert-info"><span class="ico">ℹ</span><div><b>提示</b>新版本组件库已发布。</div></div>
@@ -450,7 +460,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="card-actions">
       <h2>卡片操作条 Card actions</h2>
       <p class="sub">悬停卡片或用 Tab 进到卡片里，顶部会淡入一条操作条；不悬停时不占位、不挡点击。第一张加了 is-visible，常显示方便看样子。图表那张用了 reveal="corner"：只有鼠标进到右上角按钮那块才出现，底色只垫在按钮后面。白底 SVG 卡片的条加了 data-theme="light"，深色主题下按钮也看得清。最后两块是没有外框的内容（surface="page"）：一块直接在窗口底色上，从 --bg 渐变；一块在卡片里（和 App shell 的主区一样），自动从 --bg-elev 渐变。</p>
       <div class="demo">
@@ -466,7 +476,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="table">
       <h2>表格 Table</h2>
       <div class="demo">
         <div class="table-wrap"><table class="data">
@@ -495,7 +505,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="navigation">
       <h2>导航 · 进度 · 数据 Navigation &amp; status</h2>
       <p class="sub">SideNav 侧边导航 · Steps 运行时间线 · Stat 指标卡 · SettingRow 设置行 · Kbd 快捷键。</p>
       <div class="demo">
@@ -540,7 +550,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="outline">
       <h2>目录导航 Outline</h2>
       <p class="sub">长文档左侧的刻度条：一个标题一根横线，级别越高越长，当前章节高亮。鼠标移上去或用 Tab 聚焦时，在原位置浮出标题列表；上下键移动、Enter 跳转、Esc 收起。下面是一个 400px 宽、带 overflow: hidden 的预览栏，展开的卡片不会被它裁掉；当前章节在中段，正文里有几块 position: relative 的「页面」，展开的卡片会盖在它们上面。</p>
       <div class="demo" style="display:flex;gap:var(--sp-4);flex-wrap:wrap;align-items:flex-start">
@@ -558,7 +568,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="app-shell">
       <h2>应用外框 App shell</h2>
       <p class="sub">图标栏放在页面底色上；侧栏和主区域合成一整块白面板：外圈细边、很淡的阴影、圆角 16px，中间一条细竖线分开，两边标题栏底线对齐。想要旧版“侧栏融进底色、只有主区是卡片”，给外框加 <code>.app-shell-split</code>（React：<code>layout="split"</code>）。</p>
       <div class="demo" style="padding:0;overflow:hidden">
@@ -590,7 +600,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="more">
       <h2>更多组件 More components</h2>
       <p class="sub">class 驱动组件的现场演示。DatePicker / Combobox / RichEditor 等强 React 逻辑组件请在 Storybook 体验(<code>npm run storybook</code>)。下方静态展开的菜单只展示样式，右键菜单等交互请在 Storybook 里看。</p>
       <div class="demo">
@@ -870,6 +880,7 @@
       </div>
     </section>
   </div>
+  </div>
 
   <!-- Drawer -->
   <div class="drawer-scrim" id="dws" onclick="this.classList.remove('open');document.getElementById('dw').classList.remove('open')"></div>
@@ -1055,6 +1066,32 @@
     addEventListener('scroll',function(){if(ol.classList.contains('is-open'))place();},true);
     sc.addEventListener('scroll',function(){var cur=heads[0][0];doc.querySelectorAll('[data-h]').forEach(function(h){if(h.offsetTop-sc.offsetTop-sc.scrollTop<40)cur=h.dataset.h;});if(cur!==active)setActive(cur);});
     var mid=doc.querySelector('[data-h="a8"]');sc.scrollTop=mid.offsetTop-sc.offsetTop-8;setActive('a8');
+  })();
+  // 左侧文档目录：从各节标题自动生成；「更多组件」下列出其中各个示例；滚动时高亮当前一节
+  (function(){
+    var nav=document.getElementById('docnav'),top=document.querySelector('.topbar');
+    function setTop(){root.style.setProperty('--topbar-h',top.offsetHeight+'px');}
+    setTop();addEventListener('resize',setTop);
+    var targets=[];
+    function add(el,label,sub){var a=document.createElement('a');a.className='nav-item'+(sub?' docnav-sub':'');a.href='#'+el.id;
+      a.innerHTML='<span class="nav-label"></span>';a.firstChild.textContent=label;a.title=label;nav.appendChild(a);targets.push({el:el,a:a});}
+    function short(t){return t.replace(/\s+[A-Za-z][A-Za-z &;]*$/,'').trim()||t;}
+    document.querySelectorAll('.wrap > section[id]').forEach(function(sec){
+      var h=sec.querySelector('h2'),label=h.textContent.trim();
+      if(sec.id==='more'){var hd=document.createElement('div');hd.className='sidenav-section';hd.textContent=short(label);nav.appendChild(hd);
+        add(sec,'总览',true);
+        sec.querySelectorAll('.lab').forEach(function(l,i){l.id=l.id||'more-'+(i+1);add(l,l.textContent.split(/[（—]/)[0].trim(),true);});
+      } else add(sec,short(label),false);
+    });
+    var cur=null;
+    function spy(){var line=(top.offsetHeight||0)+innerHeight*0.25,hit=targets[0];
+      targets.forEach(function(t){if(t.el.getBoundingClientRect().top<=line)hit=t;});
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)hit=targets[targets.length-1];
+      if(hit===cur)return;if(cur){cur.a.classList.remove('is-active');cur.a.removeAttribute('aria-current');}
+      cur=hit;cur.a.classList.add('is-active');cur.a.setAttribute('aria-current','location');
+      var r=cur.a.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+      if(r.top<nr.top||r.bottom>nr.bottom)nav.scrollTop+=r.top-nr.top-nav.clientHeight/2;}
+    addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
   })();
 </script>
 </body>
