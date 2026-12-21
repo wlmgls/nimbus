@@ -153,7 +153,7 @@ const OUTLINE_ITEMS = [
 function OutlineDemo() {
   const [active, setActive] = useState("s7");
   const scroller = useRef(null);
-  const go = (id) => { const el = scroller.current?.querySelector(`[data-h="${id}"]`); if (el) scroller.current.scrollTop = el.offsetTop - scroller.current.offsetTop - 8; setActive(id); };
+  const go = (id) => { const el = scroller.current?.querySelector(`[data-h="${id}"]`); if (el) scroller.current.scrollTo({ top: el.offsetTop - scroller.current.offsetTop - 8, behavior: "smooth" }); setActive(id); };
   return (
     <div style={{ width: 400, height: 420, overflow: "hidden", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", background: "var(--bg-elev)" }}>
       <div ref={scroller} style={{ height: "100%", overflow: "auto", display: "flex", gap: 12, padding: "16px 16px 16px 8px" }}>

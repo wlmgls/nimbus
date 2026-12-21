@@ -12,6 +12,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Fixed
 
+- **Outline cancelled smooth scrolling in `onSelect`**: after a heading was chosen the Outline moved focus back to the rail with a plain `focus()`, which made Chrome stop a smooth `scrollTo` the consumer had just started, so the page did not move. All focus moves inside the Outline (back to the rail, arrow keys in the list, Esc) now use `preventScroll`, and the card keeps the focused row in view itself. The docs and Storybook examples now jump with `behavior: "smooth"` as a regression case.
 - **Outline card covered by positioned content**: a sticky Outline is its own stacking context, so its card could not rise above later siblings with `position: relative` (such as docx preview pages) and their right half covered it. `.outline.is-open` now takes `z-index: var(--z-dropdown)`. The docs example has positioned blocks as a regression case.
 
 ## [1.10.0] — 2026-12-21
