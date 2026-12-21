@@ -4,6 +4,10 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ## [Unreleased]
 
+### Added
+
+- **Outline** (`<Outline>`, `.outline`): a document table of contents for long content. A narrow tick rail (one tick per heading, longer for higher levels, the current section highlighted) opens a card with the heading list on hover or keyboard focus: left track with a marker beside the current heading, hover rows, one-line ellipsis, indent by level, inner scroll that opens on the current heading. Props `items`, `activeId`, `onSelect`, `label`, `density` (`compact`), `sticky`, `closeOnSelect`, `openDelay`, `closeDelay`. Ticks squeeze to fit `--outline-max-h`, then the rail scrolls. The card is `position: fixed` inside the viewport, so a parent's `overflow: hidden` does not clip it and it fits a 400px side pane. Keyboard: Tab, ↓ / ↑, Home / End, Enter, Esc. Docs: a long-document example in a 400px pane.
+
 ## [1.10.0] — 2026-12-21
 
 ### Added

@@ -934,6 +934,33 @@ button.chip-main { cursor: pointer; }
 /* ============================================================
    ACCESSIBILITY — respect reduced-motion preference
    ============================================================ */
+/* Outline: document table of contents as a narrow tick rail that opens a heading list on hover or focus. One tick per heading, longer for higher levels; ticks keep a fixed pitch and squeeze (down to 1px apart) to fit --outline-max-h, then the rail scrolls. The card is position: fixed (set by the component), so overflow: hidden on a parent does not clip it; an ancestor with transform, filter or contain: paint would. */
+.outline { position: relative; display: block; width: 1.5rem; flex: none; }
+.outline-sticky { position: sticky; top: var(--outline-top, var(--sp-4)); align-self: flex-start; }
+.outline-rail { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(1px, calc((var(--outline-max-h, calc(100vh - 2 * var(--sp-6))) - var(--sp-4)) / var(--outline-n, 1) - 2px), var(--outline-pitch, .375rem)); width: 100%; max-height: var(--outline-max-h, calc(100vh - 2 * var(--sp-6))); overflow-y: auto; scrollbar-width: none; padding: var(--sp-2) var(--sp-1); border-radius: var(--radius); cursor: pointer; }
+.outline-rail::-webkit-scrollbar { display: none; }
+.outline-rail:focus-visible { outline: none; box-shadow: var(--shadow-focus-sm); }
+.outline-tick { flex: none; display: block; width: .375rem; height: 2px; border-radius: 1px; background: var(--subtle); opacity: .7; transition: background var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+.outline-tick[data-level="1"] { width: 1rem; }
+.outline-tick[data-level="2"] { width: .75rem; }
+.outline-tick[data-level="3"] { width: .5rem; }
+.outline-rail:hover .outline-tick, .outline.is-open .outline-tick { opacity: 1; }
+.outline-tick.is-active { background: var(--text-strong); opacity: 1; }
+.outline-card { position: absolute; top: 0; left: 0; z-index: var(--z-dropdown); width: max-content; min-width: 11rem; max-width: min(20rem, var(--outline-card-room, calc(100vw - 2 * var(--sp-2)))); max-height: min(28rem, calc(100vh - 2 * var(--sp-2))); overflow-y: auto; overscroll-behavior: contain; background: var(--bg-overlay); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3); opacity: 0; transform: translateX(-.25rem); pointer-events: none; visibility: hidden; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s linear var(--dur); }
+.outline.is-open .outline-card { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.outline-list { position: relative; margin: 0; padding: 0 0 0 var(--sp-2); list-style: none; }
+.outline-list::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; border-radius: 1px; background: var(--border); }
+.outline-item { position: relative; margin: 0; }
+.outline-item.is-active::before { content: ""; position: absolute; top: var(--sp-1); bottom: var(--sp-1); left: calc(-1 * var(--sp-2)); width: 2px; border-radius: 1px; background: var(--text-strong); }
+.outline-link { display: block; width: 100%; padding: var(--sp-1) var(--sp-2) var(--sp-1) calc(var(--sp-2) + (var(--outline-level, 1) - 1) * var(--sp-3)); border: none; border-radius: var(--radius); background: none; color: var(--muted); font: inherit; font-size: var(--fs-sm); line-height: var(--lh-sm); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.outline-link:hover { background: var(--bg-hover); color: var(--text-strong); }
+.outline-link:focus-visible { outline: none; box-shadow: var(--shadow-focus-sm); }
+.outline-item.is-active > .outline-link { color: var(--text-strong); font-weight: var(--fw-semibold); }
+.outline-compact { --outline-pitch: .25rem; }
+.outline-compact .outline-link { padding-top: .125rem; padding-bottom: .125rem; }
+.outline-compact .outline-item.is-active::before { top: .125rem; bottom: .125rem; }
+@media (prefers-reduced-motion: reduce) { .outline-card { transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;

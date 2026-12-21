@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Button, Modal, Drawer, Popover, Menu, Alert, Tooltip, Icon, Spinner } from "../react/index.js";
+import { useState, useRef } from "react";
+import { Button, Modal, Drawer, Popover, Menu, Alert, Tooltip, Icon, Spinner, Outline } from "../react/index.js";
 
 export default { title: "Overlays/Feedback", tags: ["autodocs"] };
 
@@ -143,3 +143,27 @@ export const ContextMenu = {
     );
   },
 };
+
+const OUTLINE_ITEMS = [
+  { id: "o0", text: "Agent 记忆系统设计", level: 1 },
+  ...["背景", "业界怎么做", "记忆是什么，不是什么", "分层和作用域", "写入：谁写、什么时候写、怎么写", "检索和按需加载", "整理、合并和遗忘", "冲突和优先级", "安全：防记忆污染和提示注入", "多 agent 怎么共享", "怎么评测", "分阶段路线", "风险和待定问题"]
+    .flatMap((t, i) => [{ id: `s${i}`, text: t, level: 2 }, ...(i % 3 === 2 ? [{ id: `s${i}a`, text: `${t} · 细节`, level: 3 }] : [])]),
+];
+
+function OutlineDemo() {
+  const [active, setActive] = useState("s7");
+  const scroller = useRef(null);
+  const go = (id) => { const el = scroller.current?.querySelector(`[data-h="${id}"]`); if (el) scroller.current.scrollTop = el.offsetTop - scroller.current.offsetTop - 8; setActive(id); };
+  return (
+    <div style={{ width: 400, height: 420, overflow: "hidden", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", background: "var(--bg-elev)" }}>
+      <div ref={scroller} style={{ height: "100%", overflow: "auto", display: "flex", gap: 12, padding: "16px 16px 16px 8px" }}>
+        <Outline sticky items={OUTLINE_ITEMS} activeId={active} onSelect={go} label="目录" style={{ "--outline-max-h": "388px" }} />
+        <div className="prose" style={{ flex: 1, minWidth: 0 }}>
+          {OUTLINE_ITEMS.map((h) => { const T = `h${Math.min(h.level + 1, 4)}`; return <div key={h.id}><T data-h={h.id}>{h.text}</T><p>所有写入都经过同一个入口，原始日志是整理和回放的依据。</p></div>; })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const OutlineRail = { render: () => <OutlineDemo /> };
