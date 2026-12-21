@@ -19,6 +19,7 @@ export { default as Modal } from "./Modal.jsx";
 export { default as Drawer } from "./Drawer.jsx";
 export { default as Popover } from "./Popover.jsx";
 export { default as Menu } from "./Menu.jsx";
+export { default as Outline } from "./Outline.jsx";
 export { default as Table } from "./Table.jsx";
 export { default as DataTable } from "./DataTable.jsx";
 export { default as Tree } from "./Tree.jsx";

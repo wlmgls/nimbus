@@ -168,6 +168,7 @@ npm run build-storybook  # 构建静态站
 | Accordion | `.accordion` | `<Accordion>` | 折叠面板,可多开 |
 | Drawer | `.drawer` | `<Drawer>` | 侧边抽屉,焦点陷阱 |
 | Popover / Menu | `.popover` `.menu` | `<Popover> <Menu>` | 浮层 / 动作菜单 |
+| Outline | `.outline` `.outline-rail` `.outline-card` | `<Outline>` | 长文档目录导航（刻度条，悬停展开标题列表） |
 | Icon | `.icon` | `<Icon>` | token 尺寸图标集 |
 | DataTable | `.datatable` | `<DataTable>` | 排序 + 筛选 + 分页 |
 | Tree | `.tree` | `<Tree>` | 层级展开/选中 |

@@ -165,6 +165,9 @@ export interface MenuProps {
   label?: string;
 }
 export const Menu: React.FC<MenuProps>;
+export interface OutlineItem { id: string; text: string; level: 1 | 2 | 3 | 4 | 5 | 6; }
+export interface OutlineProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> { items: OutlineItem[]; activeId?: string | null; onSelect?: (id: string) => void; label?: string; density?: "comfortable" | "compact"; sticky?: boolean; closeOnSelect?: boolean; openDelay?: number; closeDelay?: number; }
+export const Outline: React.FC<OutlineProps>;
 
 export interface TableColumn<T = any> {
   key: string;
