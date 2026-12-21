@@ -937,6 +937,8 @@ button.chip-main { cursor: pointer; }
 /* Outline: document table of contents as a narrow tick rail that opens a heading list on hover or focus. One tick per heading, longer for higher levels; ticks keep a fixed pitch and squeeze (down to 1px apart) to fit --outline-max-h, then the rail scrolls. The card is position: fixed (set by the component), so overflow: hidden on a parent does not clip it; an ancestor with transform, filter or contain: paint would. */
 .outline { position: relative; display: block; width: 1.5rem; flex: none; }
 .outline-sticky { position: sticky; top: var(--outline-top, var(--sp-4)); align-self: flex-start; }
+/* While open, lift the whole Outline above later positioned siblings (z-index auto or below --z-dropdown). Sticky makes .outline its own stacking context, so the card's own z-index cannot reach past it. */
+.outline.is-open { z-index: var(--z-dropdown); }
 .outline-rail { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(1px, calc((var(--outline-max-h, calc(100vh - 2 * var(--sp-6))) - var(--sp-4)) / var(--outline-n, 1) - 2px), var(--outline-pitch, .375rem)); width: 100%; max-height: var(--outline-max-h, calc(100vh - 2 * var(--sp-6))); overflow-y: auto; scrollbar-width: none; padding: var(--sp-2) var(--sp-1); border-radius: var(--radius); cursor: pointer; }
 .outline-rail::-webkit-scrollbar { display: none; }
 .outline-rail:focus-visible { outline: none; box-shadow: var(--shadow-focus-sm); }

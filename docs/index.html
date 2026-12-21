@@ -542,7 +542,7 @@
 
     <section>
       <h2>目录导航 Outline</h2>
-      <p class="sub">长文档左侧的刻度条：一个标题一根横线，级别越高越长，当前章节高亮。鼠标移上去或用 Tab 聚焦时，在原位置浮出标题列表；上下键移动、Enter 跳转、Esc 收起。下面是一个 400px 宽、带 overflow: hidden 的预览栏，展开的卡片不会被它裁掉；当前章节在中段。</p>
+      <p class="sub">长文档左侧的刻度条：一个标题一根横线，级别越高越长，当前章节高亮。鼠标移上去或用 Tab 聚焦时，在原位置浮出标题列表；上下键移动、Enter 跳转、Esc 收起。下面是一个 400px 宽、带 overflow: hidden 的预览栏，展开的卡片不会被它裁掉；当前章节在中段，正文里有几块 position: relative 的「页面」，展开的卡片会盖在它们上面。</p>
       <div class="demo" style="display:flex;gap:var(--sp-4);flex-wrap:wrap;align-items:flex-start">
         <div id="olPane" style="width:400px;max-width:100%;height:26rem;overflow:hidden;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-lg)">
           <div id="olScroll" style="height:100%;overflow:auto;display:flex;gap:var(--sp-3);padding:var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-2)">
@@ -1023,7 +1023,8 @@
     var heads=[['h0',1,'Agent 记忆系统设计'],['a1',2,'背景'],['a2',2,'业界怎么做'],['a2a',3,'Claude Code 的做法'],['a2b',3,'其他产品的做法，以及它们在长对话里的表现'],['a3',2,'记忆是什么，不是什么'],['a4',2,'分层和作用域'],['a4a',3,'四个层次'],['a4b',3,'作用域'],['a5',2,'写入：谁写、什么时候写、怎么写'],['a6',2,'检索和按需加载'],['a7',2,'整理、合并和遗忘'],['a8',2,'冲突和优先级'],['a8a',3,'谁说了算'],['a9',2,'安全：防记忆污染和提示注入'],['a10',2,'多 agent 怎么共享'],['a11',2,'怎么评测'],['a12',2,'分阶段路线'],['a13',2,'风险和待定问题'],['a14',2,'参考来源']];
     var ol=document.getElementById('ol'),doc=document.getElementById('olDoc'),sc=document.getElementById('olScroll');
     var lvl=function(l){return Math.max(1,Math.min(4,l));};
-    doc.innerHTML=heads.map(function(h){var t='h'+Math.min(h[1]+1,4);return '<'+t+' data-h="'+h[0]+'">'+h[2]+'</'+t+'><p>所有写入都经过同一个入口，原始日志是整理和回放的依据。这一段是示例正文，用来撑出文档长度。</p>';}).join('');
+    var paged=['a6','a7','a8','a8a','a9','a10'];
+    doc.innerHTML=heads.map(function(h){var t='h'+Math.min(h[1]+1,4);var page=paged.indexOf(h[0])<0?'':'<div class="card" style="position:relative;padding:var(--sp-3) 4.5rem var(--sp-3) var(--sp-4);margin:var(--sp-3) 0">带定位的块（position: relative），用来检查展开卡片不会被正文盖住。<span class="badge" style="position:absolute;top:var(--sp-2);right:var(--sp-2)">第 '+(paged.indexOf(h[0])+3)+' 页</span></div>';return '<'+t+' data-h="'+h[0]+'">'+h[2]+'</'+t+'><p>所有写入都经过同一个入口，原始日志是整理和回放的依据。这一段是示例正文，用来撑出文档长度。</p>'+page;}).join('');
     ol.style.setProperty('--outline-n',heads.length);
     ol.innerHTML='<div class="outline-rail" role="button" tabindex="0" aria-label="目录" aria-expanded="false" aria-controls="olList">'+heads.map(function(h){return '<span class="outline-tick" aria-hidden="true" data-level="'+lvl(h[1])+'" data-id="'+h[0]+'"></span>';}).join('')+'</div>'+
       '<div class="outline-card" inert><nav aria-label="目录"><ul class="outline-list" id="olList">'+heads.map(function(h){return '<li class="outline-item" data-id="'+h[0]+'"><button type="button" class="outline-link" tabindex="-1" title="'+h[2]+'" style="--outline-level:'+lvl(h[1])+'">'+h[2]+'</button></li>';}).join('')+'</ul></nav></div>';
