@@ -34,8 +34,21 @@ export default function Outline({ items = [], activeId = null, onSelect, label =
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const links = () => Array.from(cardRef.current?.querySelectorAll(".outline-link") ?? []);
-  const focusLink = (i) => { const all = links(); if (all.length) all[(i + all.length) % all.length].focus(); };
-  const backToRail = () => { quietFocus.current = true; railRef.current?.focus(); };
+  // Focus moves inside the Outline never scroll anything (preventScroll): a plain focus() would
+  // cancel a smooth scroll the consumer just started in onSelect. The card keeps the focused row
+  // in view by adjusting its own scrollTop.
+  const focusLink = (i) => {
+    const all = links(), card = cardRef.current;
+    if (!all.length) return;
+    const el = all[(i + all.length) % all.length];
+    el.focus({ preventScroll: true });
+    if (card) {
+      const r = el.getBoundingClientRect(), c = card.getBoundingClientRect();
+      if (r.top < c.top) card.scrollTop -= c.top - r.top + MARGIN;
+      else if (r.bottom > c.bottom) card.scrollTop += r.bottom - c.bottom + MARGIN;
+    }
+  };
+  const backToRail = () => { quietFocus.current = true; railRef.current?.focus({ preventScroll: true }); };
 
   // Place the card over the rail with position: fixed, inside the viewport.
   const place = () => {
@@ -55,7 +68,10 @@ export default function Outline({ items = [], activeId = null, onSelect, label =
     if (!open) return;
     place();
     const card = cardRef.current, act = card?.querySelector(".outline-item.is-active");
-    if (card && act) card.scrollTop = act.offsetTop - (card.clientHeight - act.offsetHeight) / 2;
+    if (card && act) {
+      const r = act.getBoundingClientRect(), c = card.getBoundingClientRect();
+      card.scrollTop += r.top - c.top - (card.clientHeight - r.height) / 2;
+    }
   }, [open]);
 
   useEffect(() => {
