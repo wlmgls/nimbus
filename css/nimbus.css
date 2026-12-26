@@ -862,6 +862,11 @@ button.chip-main { cursor: pointer; }
 .app-rail-lg .app-rail-item.has-label { width: var(--rail-lg-label-item-w); height: var(--rail-lg-item-h); flex-direction: column; gap: var(--rail-lg-label-gap); padding: 0 var(--rail-lg-label-inset); }
 .app-rail-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--rail-lg-label-size); line-height: var(--rail-lg-label-line); font-weight: var(--fw-medium); letter-spacing: 0; }
 .app-rail-item.is-active .app-rail-label { font-weight: var(--fw-semibold); }
+/* Icon-only items in a labelled rail (showLabel={false} inside railLabels): same 26px icon and 1.5 line as the labelled items, in a 72 × 44 button whose fill lines up with theirs. A rail with no labels at all keeps 52px buttons and 32px icons. */
+.app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) { width: var(--rail-lg-label-item-w); height: var(--rail-lg-label-solo-h); }
+.app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) > svg, .app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) .app-rail-icon > svg { width: var(--rail-lg-label-icon); height: var(--rail-lg-label-icon); }
+.app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) svg[viewBox="0 0 24 24"] > path { stroke-width: var(--rail-lg-label-stroke); }
+.app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) svg[viewBox="0 0 16 16"] > path { stroke-width: calc(var(--rail-lg-label-stroke) * 16 / 24); }
 .app-sidebar { --surface-bg: var(--bg-elev); width: 17.5rem; flex: none; display: flex; flex-direction: column; min-height: 0; overflow: auto; background: var(--bg-elev); border: 1px solid var(--border-strong); border-right-color: var(--divider); border-radius: var(--radius-xl) 0 0 var(--radius-xl); box-shadow: var(--shadow-panel); clip-path: inset(-2rem 0 -2rem -2rem); }
 .app-sidebar .list-item.is-selected, .app-sidebar .nav-item.is-active { background: var(--bg-selected); box-shadow: none; }
 .app-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); box-shadow: var(--shadow-panel); overflow: hidden; }
