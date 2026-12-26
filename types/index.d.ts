@@ -256,7 +256,8 @@ export type IconName =
   | "pin" | "bookmark" | "tag" | "archive" | "log-in" | "log-out"
   | "zoom-in" | "zoom-out" | "list" | "grid" | "clipboard" | "move"
   | "file-sheet" | "file-text" | "file-pdf" | "file-slides" | "volume" | "volume-off"
-  | "circle-bolt" | "circle-dashed" | "circle-pause" | "circle-stop" | "circle-limit";
+  | "circle-bolt" | "circle-dashed" | "circle-pause" | "circle-stop" | "circle-limit"
+  | "money-bag";
 export const Icon: React.FC<IconProps>;
 export interface IconSvgOptions {
   /** Same as Icon size: "xl" = big nav icon; a number (px) or CSS length sets width and height. */
