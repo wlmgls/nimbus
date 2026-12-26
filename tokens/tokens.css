@@ -54,9 +54,9 @@
   --rail-lg-w: 80px; --rail-lg-item: 52px; --rail-lg-icon: 32px; --rail-lg-gap: 8px; --rail-lg-pad: 12px;
   /* Big rail with text labels (railLabels / showLabel): a 72 × 56 button (4px from each rail edge) holds a 26px icon,
      a 4px gap and one 12/16px line up to 68px wide; items sit 8px apart, like the unlabeled rail. The label is fixed px like the rest of the rail.
-     Count badge: 18px, 6px past the icon's top right. */
+     An icon-only item in a labelled rail is 72 × 44 with the same 26px icon and 1.5 line. Count badge: 18px, 6px past the icon's top right. */
   --rail-lg-label-item-w: 72px; --rail-lg-label-inset: 2px; --rail-lg-label-icon: 26px; --rail-lg-label-stroke: 1.5; --rail-lg-item-h: 56px; --rail-lg-label-gap: 4px; --rail-lg-label-size: 12px; --rail-lg-label-line: 16px;
-  --rail-lg-label-item-gap: 8px; --rail-lg-badge-size: 18px; --rail-lg-badge-offset: 6px; --rail-lg-badge-pad: 5px;
+  --rail-lg-label-item-gap: 8px; --rail-lg-label-solo-h: 44px; --rail-lg-badge-size: 18px; --rail-lg-badge-offset: 6px; --rail-lg-badge-pad: 5px;
   /* Window controls of a frameless window (used with data-platform). macOS 26 buttons: 3 × 14px, 9px apart = 60px
      (23px left edge to left edge).
      Windows caption buttons (minimise, maximise, close): 3 × 46px = 138px wide, 32px tall at 100%. */
