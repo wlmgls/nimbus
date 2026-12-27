@@ -697,8 +697,8 @@ button.list-item-main:focus-visible::after { box-shadow: var(--shadow-focus-sm);
 .list-item-end > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--sp-1); }
 .list-item-trailing { font-size: var(--fs-xs); color: var(--muted); }
 .list-item-actions { opacity: 0; pointer-events: auto; transition: opacity var(--dur) var(--ease); }
-.list-item:hover .list-item-actions, .list-item:focus-within .list-item-actions { opacity: 1; }
-.list-item.has-actions:hover .list-item-trailing, .list-item.has-actions:focus-within .list-item-trailing { visibility: hidden; }
+.list-item:hover .list-item-actions, .list-item:has(:focus-visible) .list-item-actions { opacity: 1; }
+.list-item.has-actions:hover .list-item-trailing, .list-item.has-actions:has(:focus-visible) .list-item-trailing { visibility: hidden; }
 .section-label { display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-4) var(--sp-2) var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--muted); }
 .section-label-count { color: var(--muted); font-variant-numeric: tabular-nums; }
 .section-label-actions { display: inline-flex; align-items: center; gap: var(--sp-1); margin-left: auto; opacity: 0; transition: opacity var(--dur) var(--ease); }
