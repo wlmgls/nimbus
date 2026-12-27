@@ -416,6 +416,8 @@ export interface AppRailItemProps extends React.HTMLAttributes<HTMLElement> {
   /** Count badge on the icon's top right corner, e.g. an unread count. Hidden when null, false or 0. */
   badge?: React.ReactNode;
   badgeTone?: "unread" | "running" | "attention" | "error" | "paused" | "done";
+  /** Spinner in the badge's place while something behind this entry is running. A shown badge wins. */
+  busy?: boolean;
   as?: React.ElementType;
   href?: string;
 }

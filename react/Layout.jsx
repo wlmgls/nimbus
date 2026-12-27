@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { IconSizeContext } from "./Icon.jsx";
+import StatusDot from "./StatusDot.jsx";
 
 /** True inside AppShell railLabels: rail items show their label under the icon. */
 export const RailLabelsContext = createContext(false);
@@ -81,20 +82,23 @@ export function AppShell({ rail, sidebar, header, layout = "panel", railSize = "
  * @param {boolean} showLabel  show the label under the icon (big rail only); defaults to AppShell railLabels
  * @param {React.ReactNode} badge  count badge on the icon's top right corner (e.g. unread count); hidden when null, false or 0
  * @param {"unread"|"running"|"attention"|"error"|"paused"|"done"} badgeTone  badge colour, default unread
+ * @param {boolean} busy  spinner in the badge's place while something behind this entry is running; a shown badge wins
  */
-export function AppRailItem({ active = false, label, showLabel, badge, badgeTone = "unread", as: Tag = "button", className = "", children, ...props }) {
+export function AppRailItem({ active = false, label, showLabel, badge, badgeTone = "unread", busy = false, as: Tag = "button", className = "", children, ...props }) {
   const railLabels = useContext(RailLabelsContext);
   const withLabel = showLabel ?? railLabels;
   const hasBadge = badge != null && badge !== false && badge !== 0;
   const extra = Tag === "button" ? { type: "button" } : {};
-  const wrap = withLabel || hasBadge;
+  const showBusy = busy && !hasBadge;
+  const wrap = withLabel || hasBadge || showBusy;
   return (
     <Tag className={cx("app-rail-item", active && "is-active", withLabel && "has-label", className)} aria-label={label} title={label}
       aria-current={active ? "page" : undefined} {...extra} {...props}>
       {wrap ? (
-        <span className="app-rail-icon">
+        <span className={cx("app-rail-icon", showBusy && "is-busy")}>
           {children}
           {hasBadge && <span className={cx("count-badge", badgeTone !== "unread" && `count-badge-${badgeTone}`)} aria-hidden="true">{badge}</span>}
+          {showBusy && <span className="app-rail-busy" aria-hidden="true"><StatusDot status="running" variant="spin" /></span>}
         </span>
       ) : children}
       {withLabel && <span className="app-rail-label" aria-hidden="true">{label}</span>}

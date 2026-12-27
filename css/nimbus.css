@@ -697,8 +697,8 @@ button.list-item-main:focus-visible::after { box-shadow: var(--shadow-focus-sm);
 .list-item-end > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--sp-1); }
 .list-item-trailing { font-size: var(--fs-xs); color: var(--muted); }
 .list-item-actions { opacity: 0; pointer-events: auto; transition: opacity var(--dur) var(--ease); }
-.list-item:hover .list-item-actions, .list-item:focus-within .list-item-actions { opacity: 1; }
-.list-item.has-actions:hover .list-item-trailing, .list-item.has-actions:focus-within .list-item-trailing { visibility: hidden; }
+.list-item:hover .list-item-actions, .list-item:has(:focus-visible) .list-item-actions { opacity: 1; }
+.list-item.has-actions:hover .list-item-trailing, .list-item.has-actions:has(:focus-visible) .list-item-trailing { visibility: hidden; }
 .section-label { display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-4) var(--sp-2) var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--muted); }
 .section-label-count { color: var(--muted); font-variant-numeric: tabular-nums; }
 .section-label-actions { display: inline-flex; align-items: center; gap: var(--sp-1); margin-left: auto; opacity: 0; transition: opacity var(--dur) var(--ease); }
@@ -857,6 +857,12 @@ button.chip-main { cursor: pointer; }
 .app-rail-lg .app-rail-item.has-label .app-rail-icon > svg[viewBox="0 0 16 16"] > path { stroke-width: calc(var(--rail-lg-label-stroke) * 16 / 24); }
 .app-rail-icon > .count-badge { position: absolute; top: calc(-1 * var(--sp-1)); right: calc(-1 * var(--sp-2)); }
 .app-rail-lg .app-rail-icon > .count-badge { top: calc(-1 * var(--rail-lg-badge-offset)); right: calc(-1 * var(--rail-lg-badge-offset)); min-width: var(--rail-lg-badge-size); height: var(--rail-lg-badge-size); padding: 0 var(--rail-lg-badge-pad); font-size: calc(var(--rail-lg-label-size) - 1px); }
+/* Busy: a spinner where the badge goes. The icon gets a round cut-out behind it, so it works on any item background. */
+.app-rail-busy { position: absolute; top: calc(-1 * var(--sp-1)); right: calc(-1 * var(--sp-2)); box-sizing: border-box; width: .875rem; height: .875rem; padding: 1px; }
+.app-rail-busy > .status-dot-spin { display: block; width: 100%; height: 100%; }
+.app-rail-icon.is-busy > svg { mask: radial-gradient(circle at calc(100% + var(--sp-2) - .4375rem) calc(.4375rem - var(--sp-1)), transparent .4375rem, currentColor calc(.4375rem + .5px)); }
+.app-rail-lg .app-rail-busy { top: calc(-1 * var(--rail-lg-badge-offset)); right: calc(-1 * var(--rail-lg-badge-offset)); width: var(--rail-lg-badge-size); height: var(--rail-lg-badge-size); padding: 2px; }
+.app-rail-lg .app-rail-icon.is-busy > svg { mask: radial-gradient(circle at calc(100% + var(--rail-lg-badge-offset) - var(--rail-lg-badge-size) / 2) calc(var(--rail-lg-badge-size) / 2 - var(--rail-lg-badge-offset)), transparent calc(var(--rail-lg-badge-size) / 2), currentColor calc(var(--rail-lg-badge-size) / 2 + .5px)); }
 /* Big rail with labels: icon over one line of text, one fill for both. Long labels end in an ellipsis (full text stays in the tooltip). */
 .app-rail-lg.app-rail-labels { gap: var(--rail-lg-label-item-gap); }
 .app-rail-lg .app-rail-item.has-label { width: var(--rail-lg-label-item-w); height: var(--rail-lg-item-h); flex-direction: column; gap: var(--rail-lg-label-gap); padding: 0 var(--rail-lg-label-inset); }
@@ -865,8 +871,8 @@ button.chip-main { cursor: pointer; }
 /* Icon-only items in a labelled rail (showLabel={false} inside railLabels): same 26px icon and 1.5 line as the labelled items, in a 72 × 44 button whose fill lines up with theirs. A rail with no labels at all keeps 52px buttons and 32px icons. */
 .app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) { width: var(--rail-lg-label-item-w); height: var(--rail-lg-label-solo-h); }
 .app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) > svg, .app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) .app-rail-icon > svg { width: var(--rail-lg-label-icon); height: var(--rail-lg-label-icon); }
-.app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) svg[viewBox="0 0 24 24"] > path { stroke-width: var(--rail-lg-label-stroke); }
-.app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) svg[viewBox="0 0 16 16"] > path { stroke-width: calc(var(--rail-lg-label-stroke) * 16 / 24); }
+.app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) > svg[viewBox="0 0 24 24"] > path, .app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) .app-rail-icon > svg[viewBox="0 0 24 24"] > path { stroke-width: var(--rail-lg-label-stroke); }
+.app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) > svg[viewBox="0 0 16 16"] > path, .app-rail-lg.app-rail-labels .app-rail-item:not(.has-label) .app-rail-icon > svg[viewBox="0 0 16 16"] > path { stroke-width: calc(var(--rail-lg-label-stroke) * 16 / 24); }
 .app-sidebar { --surface-bg: var(--bg-elev); width: 17.5rem; flex: none; display: flex; flex-direction: column; min-height: 0; overflow: auto; background: var(--bg-elev); border: 1px solid var(--border-strong); border-right-color: var(--divider); border-radius: var(--radius-xl) 0 0 var(--radius-xl); box-shadow: var(--shadow-panel); clip-path: inset(-2rem 0 -2rem -2rem); }
 .app-sidebar .list-item.is-selected, .app-sidebar .nav-item.is-active { background: var(--bg-selected); box-shadow: none; }
 .app-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); box-shadow: var(--shadow-panel); overflow: hidden; }
