@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Button, Modal, Drawer, Popover, Menu, Alert, Tooltip, Icon, Spinner, Outline } from "../react/index.js";
+import { Button, Input, Modal, Drawer, Popover, Menu, Alert, Tooltip, Icon, Spinner, Outline } from "../react/index.js";
 
 export default { title: "Overlays/Feedback", tags: ["autodocs"] };
 
@@ -9,7 +9,7 @@ export const Modals = {
     return (
       <>
         <Button onClick={() => setOpen(true)}>打开弹窗</Button>
-        <Modal open={open} onClose={() => setOpen(false)} title="删除项目？"
+        <Modal open={open} size="sm" onClose={() => setOpen(false)} title="删除项目？"
           footer={<><Button variant="secondary" onClick={() => setOpen(false)}>取消</Button><Button variant="danger" onClick={() => setOpen(false)}>确认删除</Button></>}>
           此操作不可撤销。项目及其全部数据将被永久删除。
         </Modal>
@@ -18,18 +18,30 @@ export const Modals = {
   },
 };
 
+// sm 确认一件事,md 填写或选择,lg 看内容。
 export const ModalSizes = {
   render: () => {
     const [size, setSize] = useState(null);
+    const close = () => setSize(null);
+    const footer = (label, variant) => (
+      <><Button variant="secondary" onClick={close}>取消</Button><Button variant={variant} onClick={close}>{label}</Button></>
+    );
     return (
       <>
         <div style={{ display: "flex", gap: 12 }}>
-          <Button variant="secondary" onClick={() => setSize("sm")}>sm 弹窗</Button>
-          <Button variant="secondary" onClick={() => setSize("lg")}>lg 弹窗</Button>
+          <Button variant="secondary" onClick={() => setSize("sm")}>sm 确认</Button>
+          <Button variant="secondary" onClick={() => setSize("md")}>md 填写</Button>
+          <Button variant="secondary" onClick={() => setSize("lg")}>lg 看内容</Button>
         </div>
-        <Modal open={size !== null} size={size ?? "md"} onClose={() => setSize(null)} title={`size="${size ?? "md"}"`}
-          footer={<Button onClick={() => setSize(null)}>关闭</Button>}>
-          宽度取自 --modal-sm / --modal-md / --modal-lg。
+        <Modal open={size === "sm"} size="sm" onClose={close} title="退出登录？" footer={footer("退出", "primary")}>
+          <p>退出后要重新输入密码。</p>
+        </Modal>
+        <Modal open={size === "md"} onClose={close} title="邀请成员" description="对方用邀请码设好密码就能登录。" footer={footer("邀请", "primary")}>
+          <Input label="姓名" />
+          <Input label="登录名" hint="字母、数字和短横线" />
+        </Modal>
+        <Modal open={size === "lg"} size="lg" onClose={close} title="更新说明" footer={<Button onClick={close}>知道了</Button>}>
+          {Array.from({ length: 6 }, (_, i) => <p key={i}>内容多、主要是看的弹窗用这一档。高过窗口时随遮罩一起滚动。</p>)}
         </Modal>
       </>
     );

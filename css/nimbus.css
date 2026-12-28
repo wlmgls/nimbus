@@ -316,14 +316,20 @@ body {
 .empty p { margin: 0 0 var(--sp-4); font-size: var(--fs-sm); }
 
 /* ---------------- Modal ---------------- */
-.overlay { position: fixed; inset: 0; background: var(--scrim); display: grid; place-items: center; z-index: var(--z-overlay); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease); }
+.overlay { position: fixed; inset: 0; background: var(--scrim); display: grid; place-items: safe center center; overflow-y: auto; padding-block: var(--sp-4); z-index: var(--z-overlay); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease); }
 .overlay.open { opacity: 1; pointer-events: auto; -webkit-app-region: no-drag; }
 .modal { background: var(--bg-overlay); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-pop); width: var(--modal-md); max-width: calc(100vw - 2rem); transform: translateY(.5rem) scale(.98); transition: transform var(--dur) var(--ease); }
 .overlay.open .modal { transform: none; }
-.modal-head { padding: var(--sp-5) var(--sp-6) var(--sp-3); }
+.modal-head { padding: var(--sp-6) var(--sp-6) 0; }
 .modal-head h3 { margin: 0; font-size: var(--fs-lg); line-height: var(--lh-lg); color: var(--text-strong); font-weight: var(--fw-semibold); }
-.modal-body { padding: 0 var(--sp-6) var(--sp-5); color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh-sm); }
-.modal-foot { padding: var(--sp-4) var(--sp-6); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: var(--sp-2); }
+.modal-head p { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--muted); }
+/* The body spaces its direct children itself, so dialogs of one size always have the same rhythm. */
+.modal-body { padding: var(--sp-5) var(--sp-6) var(--sp-6); color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.modal-body > * { margin-block: 0; }
+.modal-body > * + * { margin-top: var(--sp-5); }
+.modal-sm .modal-body { padding-top: var(--sp-2); }
+.modal-sm .modal-body > * + * { margin-top: var(--sp-3); }
+.modal-foot { padding: 0 var(--sp-6) var(--sp-6); display: flex; justify-content: flex-end; gap: var(--sp-2); }
 .modal-sm { width: var(--modal-sm); }
 .modal-lg { width: var(--modal-lg); }
 

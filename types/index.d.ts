@@ -149,7 +149,8 @@ export const Accordion: React.FC<AccordionProps>;
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: AlertTone; title?: React.ReactNode; size?: "sm" | "md"; shape?: "rect" | "pill"; icon?: React.ReactNode | false; action?: React.ReactNode; elevated?: boolean; bodyTitle?: string; }
 export const Alert: React.FC<AlertProps>;
 
-export interface ModalProps { open: boolean; onClose?: () => void; title?: React.ReactNode; footer?: React.ReactNode; size?: Size; children?: React.ReactNode; }
+/** size: sm confirms one thing, md is for filling in or choosing, lg is for long content to read. */
+export interface ModalProps { open: boolean; onClose?: () => void; title?: React.ReactNode; description?: React.ReactNode; footer?: React.ReactNode; size?: Size; children?: React.ReactNode; }
 export const Modal: React.FC<ModalProps>;
 
 export interface DrawerProps { open: boolean; onClose?: () => void; side?: "right" | "left"; title?: React.ReactNode; footer?: React.ReactNode; children?: React.ReactNode; }

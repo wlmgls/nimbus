@@ -156,7 +156,7 @@ npm run build-storybook  # 构建静态站
 | Card | `.card` | `<Card>` | 头/体/脚插槽 |
 | Tabs | `.tabs .tab` | `<Tabs>` | 受控切换 |
 | Alert | `.alert .alert-*` | `<Alert>` | info / success / warning / danger |
-| Modal | `.overlay .modal` | `<Modal>` | 遮罩 + Esc 关闭 |
+| Modal | `.overlay .modal` | `<Modal>` | 遮罩 + Esc 关闭;`sm` 确认、`md` 填写或选择、`lg` 看内容 |
 | Toast | `.toast` | — | 见 docs 示例(命令式) |
 | Tooltip | `.tooltip` | `<Tooltip>` | 悬停或键盘聚焦时提示,读屏可读 |
 | Table | `.table-wrap table.data` | `<Table>` | 主色表头 · 斑马纹 · 行 hover |
