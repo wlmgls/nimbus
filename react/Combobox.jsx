@@ -28,7 +28,7 @@ export default function Combobox({ options = [], value, defaultValue = "", onCha
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((i) => Math.min(filtered.length - 1, i + 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((i) => Math.max(0, i - 1)); }
     else if (e.key === "Enter" && open && filtered[active]) { e.preventDefault(); commit(filtered[active]); }
-    else if (e.key === "Escape") setOpen(false);
+    else if (e.key === "Escape" && open) { e.stopPropagation(); setOpen(false); }
   };
 
   const highlight = (label) => {

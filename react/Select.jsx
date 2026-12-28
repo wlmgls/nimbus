@@ -39,7 +39,9 @@ export default function Select({ options = [], value, defaultValue, onChange, pl
       e.preventDefault(); setOpen(true); setActive(Math.max(0, opts.findIndex((o) => o.value === current))); return;
     }
     if (!open) return;
-    if (e.key === "Escape" || e.key === "Tab") { setOpen(false); return; }
+    // Only the list closes: a Modal or Drawer around it listens for Escape on document.
+    if (e.key === "Escape") { e.stopPropagation(); setOpen(false); return; }
+    if (e.key === "Tab") { setOpen(false); return; }
     if (e.key === "ArrowDown") { e.preventDefault(); setActive((i) => nextEnabled(i, 1) ?? i); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((i) => nextEnabled(i, -1) ?? i); }
     else if (e.key === "Home") { e.preventDefault(); setActive((i) => nextEnabled(-1, 1) ?? i); }
