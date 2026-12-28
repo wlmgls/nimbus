@@ -378,7 +378,9 @@
         <div class="alert alert-warning"><span class="ico">⚠</span><div><b>注意</b>额度已使用 85%。</div></div>
         <div class="alert alert-danger"><span class="ico">✕</span><div><b>错误</b>无法连接数据库。</div></div>
         <div class="row" style="margin-top:var(--sp-1)">
-          <button class="btn btn-primary" onclick="document.getElementById('ov').classList.add('open')">打开弹窗</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('ov').classList.add('open')">sm 确认</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('ovMd').classList.add('open')">md 填写</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('ovLg').classList.add('open')">lg 看内容</button>
           <button class="btn btn-secondary" onclick="toast('操作已完成')">触发 Toast</button>
           <span class="tooltip"><button class="btn btn-ghost">悬停看提示<span class="bubble">这是 Tooltip</span></button></span>
         </div>
@@ -903,9 +905,21 @@
   </div>
 
   <div class="overlay" id="ov" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal"><div class="modal-head"><h3>删除项目？</h3></div>
-      <div class="modal-body">此操作不可撤销。</div>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-label="删除项目？"><div class="modal-head"><h3>删除项目？</h3></div>
+      <div class="modal-body"><p>此操作不可撤销。</p></div>
       <div class="modal-foot"><button class="btn btn-secondary" onclick="document.getElementById('ov').classList.remove('open')">取消</button><button class="btn btn-danger" onclick="document.getElementById('ov').classList.remove('open');toast('已删除')">确认删除</button></div>
+    </div>
+  </div>
+  <div class="overlay" id="ovMd" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="邀请成员"><div class="modal-head"><h3>邀请成员</h3><p>对方用邀请码设好密码就能登录。</p></div>
+      <div class="modal-body"><div class="field"><label for="ovName">姓名</label><input class="input" id="ovName"></div><div class="field"><label for="ovLogin">登录名</label><input class="input" id="ovLogin"></div></div>
+      <div class="modal-foot"><button class="btn btn-secondary" onclick="document.getElementById('ovMd').classList.remove('open')">取消</button><button class="btn btn-primary" onclick="document.getElementById('ovMd').classList.remove('open')">邀请</button></div>
+    </div>
+  </div>
+  <div class="overlay" id="ovLg" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="更新说明"><div class="modal-head"><h3>更新说明</h3></div>
+      <div class="modal-body"><p>内容多、主要是看的弹窗用这一档。</p><p>高过窗口时随遮罩一起滚动。</p></div>
+      <div class="modal-foot"><button class="btn btn-primary" onclick="document.getElementById('ovLg').classList.remove('open')">知道了</button></div>
     </div>
   </div>
   <div class="toast-wrap" id="tw"></div>

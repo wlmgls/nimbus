@@ -243,8 +243,16 @@ classes `.count-badge .count-badge-{running|attention|error|paused|done}` (no mo
 ## Overlays & feedback
 
 ### Modal / Drawer / Popover / Menu
-`<Modal open onClose title footer size>` · `<Drawer open onClose side>` · `<Popover trigger align>` · `<Menu trigger items align open onOpenChange anchorPoint label className>` · classes `.overlay .modal .modal-{sm|lg}` · `.menu-wrap .menu .menu-end .menu-fixed .menu-item .menu-item.danger .menu-item.is-selected .menu-ic .menu-sep`
-- **V**: Modal `size` sm / md (default) / lg → width `--modal-sm|md|lg`.
+`<Modal open onClose title description footer size>` · `<Drawer open onClose side>` · `<Popover trigger align>` · `<Menu trigger items align open onOpenChange anchorPoint label className>` · classes `.overlay .modal .modal-{sm|lg}` · `.menu-wrap .menu .menu-end .menu-fixed .menu-item .menu-item.danger .menu-item.is-selected .menu-ic .menu-sep`
+- **V**: Modal `size` picks both the width and the use. Choose by what the dialog asks, not by how much fits:
+
+  | size | width | use for | content |
+  |---|---|---|---|
+  | `sm` | 420 | confirming one thing (delete, sign out, discard changes) | the question as title, one or two sentences on what happens; no inputs |
+  | `md` (default) | 520 | filling in or choosing (add, rename, change password), even with a single field | fields, one per row |
+  | `lg` | 720 | long content that is mainly read (preview, detail) | anything |
+
+- **Layout**: 24px padding on every side, title 16/24, an optional muted `description` line under it, footer right-aligned with cancel first and the main button last, no divider. `.modal-body` spaces its direct children (md / lg 20px, sm 12px): pass fields as direct children and add no wrapper, gap or width of your own. Height follows the content; a dialog taller than the window scrolls with the overlay. A dialog that goes through several steps keeps one size and one height.
 - **Menu V**: items are `{label, onSelect?, danger?, disabled?, icon?, selected?}` or `{separator: true}` (`.menu-sep`); `icon` renders in `.menu-ic` before the label, `selected` adds `.is-selected` (neutral `--bg-selected` fill, `--text-strong`). Hover and keyboard focus use `--bg-hover`. `align` start (default) / end (`.menu-end`, right edge of the trigger). · **S**: default, hover, focus-visible, disabled, danger, selected.
 - **Menu open state**: uncontrolled, or controlled via `open` + `onOpenChange(open)`; trigger click, outside click, Esc and item click all go through `onOpenChange`. The document `click` / `keydown` listeners are attached only while the menu is open. A closed menu is `visibility: hidden` (switched only after the fade-out, via a delayed `visibility` transition), so its items cannot be reached with Tab.
 - **Context menu**: pass `anchorPoint={{x, y}}` (viewport coordinates) with `open` and no `trigger`; the menu becomes `position: fixed` (`.menu-fixed`, `align` ignored) at that point and is shifted to stay 8px inside the viewport. Usage: listen to `contextmenu` yourself, call `preventDefault()`, then set `anchorPoint` from `clientX` / `clientY` and `open={true}`; close via `onOpenChange`. Known limit: inside an ancestor with `transform` (e.g. `.modal`) `position: fixed` is relative to that ancestor, so the point is off.

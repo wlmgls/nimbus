@@ -6,11 +6,16 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **Modal `description`**: one muted line under the title (`.modal-head p`).
 - **Busy rail items**: `<AppRailItem busy>` (`.app-rail-icon.is-busy` + `.app-rail-busy`) shows a running spinner in the badge's place, for an entry with work going on behind another page. A shown `badge` wins. The icon is masked with a round cut-out behind the spinner instead of a backing disc, so it fits every item background and theme.
 - **`money-bag` icon**: a tied, round-bellied money bag with ¥ on it, drawn on both grids (16-grid `PATHS` and 24-grid `PATHS_24` for `size="xl"`), for a usage / points entry. In `IconName`, `ICON_NAMES` and `iconSvg()`; the docs show it in the icon set, the big icon row and the labelled rail (用量). 155 icons in all.
 - **Outline** (`<Outline>`, `.outline`): a document table of contents for long content. A narrow tick rail (one tick per heading, longer for higher levels, the current section highlighted) opens a card with the heading list on hover or keyboard focus: left track with a marker beside the current heading, hover rows, one-line ellipsis, indent by level, inner scroll that opens on the current heading. Props `items`, `activeId`, `onSelect`, `label`, `density` (`compact`), `sticky`, `closeOnSelect`, `openDelay`, `closeDelay`. Ticks squeeze to fit `--outline-max-h`, then the rail scrolls. The card is `position: fixed` inside the viewport, so a parent's `overflow: hidden` does not clip it and it fits a 400px side pane. Keyboard: Tab, ↓ / ↑, Home / End, Enter, Esc. Docs: a long-document example in a 400px pane.
 
 - **Docs page navigation**: `docs/index.html` gets a sticky left table of contents (built with `.sidenav` / `.nav-item`) generated from the section headings, with each example under "More components" listed on its own. The current section is highlighted while scrolling; every section has a stable anchor (`#button`, `#feedback`, `#outline`…). Hidden below 56rem width. The intro now describes Oat as beige + cocoa.
+
+### Changed
+
+- **Modal sizes have a defined use**: `sm` confirms one thing, `md` is for filling in or choosing, `lg` is for long content. Widths are now 420 / 520 / 720 (were 360 / 420 / 600), padding is 24px on every side, the footer divider is gone, and `.modal-body` spaces its direct children (md / lg 20px, sm 12px), so consumers no longer add their own wrapper or gap. A dialog taller than the window scrolls with the overlay. Migration: dialogs with inputs move from `sm` to `md`.
 
 ### Fixed
 
