@@ -19,6 +19,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Fixed
 
+- **Escape inside a dialog**: with a `Select` or `Combobox` list open in a Modal or Drawer, Escape closed the whole dialog. It now closes the list only; a second Escape closes the dialog.
 - **List row actions stuck after a click**: a clicked row keeps focus, and `:focus-within` kept its actions shown and its trailing text or status hidden after the pointer had left. Actions now show on hover and on keyboard focus only (`:has(:focus-visible)`).
 - **Icon-only items in a labelled big rail**: in a rail with `.app-rail-labels`, an item without a label (`showLabel={false}`) used the unlabeled 32px icon, 1.75 line and 52px button, so it looked bigger and bolder than the labelled items. It now uses the same 26px icon and 1.5 line, in a 72 × 44 button (new token `--rail-lg-label-solo-h`) whose fill lines up with the labelled items; the badge follows the icon. A rail with no labels at all is unchanged.
 - **Outline cancelled smooth scrolling in `onSelect`**: after a heading was chosen the Outline moved focus back to the rail with a plain `focus()`, which made Chrome stop a smooth `scrollTo` the consumer had just started, so the page did not move. All focus moves inside the Outline (back to the rail, arrow keys in the list, Esc) now use `preventScroll`, and the card keeps the focused row in view itself. The docs and Storybook examples now jump with `behavior: "smooth"` as a regression case.

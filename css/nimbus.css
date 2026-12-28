@@ -325,8 +325,8 @@ body {
 .modal-head p { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--muted); }
 /* The body spaces its direct children itself, so dialogs of one size always have the same rhythm. */
 .modal-body { padding: var(--sp-5) var(--sp-6) var(--sp-6); color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh-sm); }
-.modal-body > * { margin-block: 0; }
-.modal-body > * + * { margin-top: var(--sp-5); }
+.modal .modal-body > * { margin-block: 0; }
+.modal .modal-body > * + * { margin-top: var(--sp-5); }
 .modal-sm .modal-body { padding-top: var(--sp-2); }
 .modal-sm .modal-body > * + * { margin-top: var(--sp-3); }
 .modal-foot { padding: 0 var(--sp-6) var(--sp-6); display: flex; justify-content: flex-end; gap: var(--sp-2); }
