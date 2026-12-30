@@ -6,6 +6,7 @@ All notable changes to the Nimbus Design System. Follows [Semantic Versioning](h
 
 ### Added
 
+- **Switch `disabled`**: dimmed, not focusable, ignores clicks and keys (`aria-disabled="true"` on `.switch`).
 - **Modal `description`**: one muted line under the title (`.modal-head p`).
 - **Busy rail items**: `<AppRailItem busy>` (`.app-rail-icon.is-busy` + `.app-rail-busy`) shows a running spinner in the badge's place, for an entry with work going on behind another page. A shown `badge` wins. The icon is masked with a round cut-out behind the spinner instead of a backing disc, so it fits every item background and theme.
 - **`money-bag` icon**: a tied, round-bellied money bag with ¥ on it, drawn on both grids (16-grid `PATHS` and 24-grid `PATHS_24` for `size="xl"`), for a usage / points entry. In `IconName`, `ICON_NAMES` and `iconSvg()`; the docs show it in the icon set, the big icon row and the labelled rail (用量). 155 icons in all.

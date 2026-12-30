@@ -46,6 +46,7 @@ export const Controls = {
         <Radio name="p" label="年付" />
       </div>
       <Switch label="双重验证" defaultChecked />
+      <Switch label="双重验证（不可改）" checked disabled />
     </div>
   ),
 };
