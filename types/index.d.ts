@@ -99,7 +99,7 @@ export interface CheckboxGroupProps<V = any> extends Omit<React.HTMLAttributes<H
   className?: string;
 }
 export function CheckboxGroup<V = any>(props: CheckboxGroupProps<V> & React.RefAttributes<HTMLDivElement>): React.ReactElement;
-export interface SwitchProps { checked?: boolean; defaultChecked?: boolean; onChange?: (v: boolean) => void; label?: React.ReactNode; }
+export interface SwitchProps { checked?: boolean; defaultChecked?: boolean; onChange?: (v: boolean) => void; label?: React.ReactNode; disabled?: boolean; }
 export const Switch: React.FC<SwitchProps>;
 
 export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange"> {

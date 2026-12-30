@@ -227,13 +227,14 @@ CheckboxGroup.displayName = "CheckboxGroup";
  * Switch — controlled or uncontrolled toggle.
  * @param {boolean} checked
  * @param {(v:boolean)=>void} onChange
+ * @param {boolean} disabled  dimmed, not focusable, ignores clicks and keys
  */
-export function Switch({ checked, defaultChecked = false, onChange, label }) {
+export function Switch({ checked, defaultChecked = false, onChange, label, disabled = false }) {
   const [internal, setInternal] = useState(defaultChecked);
   const on = checked ?? internal;
-  const toggle = () => { const next = !on; setInternal(next); onChange?.(next); };
+  const toggle = () => { if (disabled) return; const next = !on; setInternal(next); onChange?.(next); };
   return (
-    <div className={`switch${on ? " on" : ""}`} role="switch" aria-checked={on} tabIndex={0}
+    <div className={`switch${on ? " on" : ""}`} role="switch" aria-checked={on} aria-disabled={disabled || undefined} tabIndex={disabled ? undefined : 0}
       onClick={toggle} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}>
       <span className="track"><span className="thumb" /></span>
       {label}
